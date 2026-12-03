@@ -1,8 +1,105 @@
-# tools
+<div align="center">
 
-一个网页工具集合 —— 为开发者提供的实用在线工具箱，体验友好、开箱即用。
+# TOOLS · 开发者在线工具箱
 
-参考 [it-tools](https://github.com/CorentinTh/it-tools) 的架构与页面风格搭建。
+一个开箱即用的网页工具箱，收集开发者日常会用到的小工具。
+所有计算都在**浏览器本地**完成，输入的内容不会发送到任何服务器。
+
+架构与页面风格参考 [it-tools](https://github.com/CorentinTh/it-tools)，用 Vue 3 + TypeScript 重写，界面文案中英双语。
+
+[![license](https://img.shields.io/badge/license-AGPL--3.0-2080f0.svg)](./LICENSE)
+![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6.svg)
+![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)
+![tools](https://img.shields.io/badge/tools-13-2080f0.svg)
+
+</div>
+
+---
+
+<details>
+<summary>English summary</summary>
+
+A self-hosted, privacy-first collection of 13 developer utilities (crypto, converters, web).
+Everything runs locally in the browser — no data ever leaves your machine.
+Built with Vue 3 + TypeScript + Vite + Naive UI, bilingual UI (中文 / English), light & dark themes.
+Structure and visual style are inspired by [it-tools](https://github.com/CorentinTh/it-tools).
+
+</details>
+
+## 预览
+
+| 首页（浅色） | 首页（暗色） |
+| :---: | :---: |
+| ![首页（浅色）](./public/screenshots/home-light.png) | ![首页（暗色）](./public/screenshots/home-dark.png) |
+
+### 工具页面
+
+| Base64 编码/解码（左右分栏） | AES 加密解密（三栏） | URL 编码/解码 |
+| :---: | :---: | :---: |
+| ![Base64 编码/解码](./public/screenshots/tool-base64.png) | ![AES 加密解密](./public/screenshots/tool-aes.png) | ![URL 编码/解码](./public/screenshots/tool-url.png) |
+
+| JWT 解析器 | OTP 动态口令生成器 | 日期时间转换器（English 界面） |
+| :---: | :---: | :---: |
+| ![JWT 解析器](./public/screenshots/tool-jwt.png) | ![OTP 动态口令生成器](./public/screenshots/tool-otp.png) | ![日期时间转换器](./public/screenshots/tool-datetime.png) |
+
+> 截图取自 `pnpm dev` 起的本地实例，1280 px 宽视口、2x 缩放，未做任何修饰。
+
+## 特性
+
+- **纯前端**：无后端、无数据库、无埋点，构建产物是纯静态文件，任何静态托管都能跑。
+- **注册即上线**：新工具只需在 `src/tools/index.ts` 注册，路由、侧边栏菜单、首页卡片、命令面板搜索项全部自动生成。
+- **每个工具自带语言包**：`src/tools/<工具>/locales/zh.json`、`en.json` 由插件自动发现并深合并，加工具不用改公共语言文件。
+- **中英双语**：优先跟随浏览器语言，用户手动切换后记住选择。
+- **明暗双主题**：默认蓝色主色 `#2080f0`，主题、收藏、菜单折叠状态持久化在 localStorage。
+- **命令面板搜索**：顶栏搜索框或 `Ctrl / Cmd + K`，fuse.js 模糊匹配，中文关键词可直接搜。
+- **响应式布局**：窄屏自动折叠侧边栏，工具内容区支持标准宽度与 `wide`（左右分栏 / 三栏）两种。
+
+## 内置工具
+
+共 13 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
+
+### 加密（Crypto）
+
+| 工具 | 说明 |
+| --- | --- |
+| [MD5 加密](src/tools/md5-encryption/) | 一次算出 32 位大写 / 32 位小写 / 16 位大写 / 16 位小写四种结果 |
+| [HMAC 生成器](src/tools/hmac-generator/) | 内容与密钥支持 String / Hex / Base64，字符集 UTF-8 / ISO-8859-1，算法可选 MD5、SHA1、SHA256、SHA384、SHA512 |
+| [DES / 3DES 加密解密](src/tools/des-cipher/) | DES / 3DES，ECB / CBC / CFB / OFB / CTR 模式，PKCS7 / PKCS5 / ZeroPadding / AnsiX923 / Iso10126 / NoPadding 填充，Hex / Base64 输出 |
+| [AES 加密解密](src/tools/aes-cipher/) | 128 / 192 / 256 位密钥，模式与填充同上，明文 / 参数 / 结果三栏布局 |
+| [RSA 加密/解密](src/tools/rsa-cipher/) | PEM 密钥（PKCS#1 / PKCS#8），PKCS1 v1.5 与 OAEP 填充，UTF-8 / ISO-8859-1，Hex / Base64 输出，超长文本可分段 |
+| [RSA 签名/验签](src/tools/rsa-signature/) | 私钥签名、公钥验签（SHA1 / SHA256 / SHA384 / SHA512，PKCS#1 v1.5），另提供「私钥加密 → 公钥解密」 |
+| [RSA 密钥对生成](src/tools/rsa-key-pair-generator/) | 256 ~ 16384 位（须为 8 的倍数），输出公钥 / 私钥 PEM，生成过程放在 Web Worker 里避免卡界面 |
+| [Ed25519 密钥对生成](src/tools/ed25519-key-pair-generator/) | 固定 32 字节密钥，输出 PEM / Hex / Base64，并支持签名与验签 |
+| [OTP 动态口令生成器](src/tools/otp-code-generator/) | TOTP，Base32 密钥，可配位数（6 / 7 / 8）、周期与算法（SHA1 / SHA256 / SHA512），带倒计时进度、`otpauth://` 链接与验证码校验 |
+
+### 转换器（Converter）
+
+| 工具 | 说明 |
+| --- | --- |
+| [Base64 编码/解码](src/tools/base64-string-converter/) | 左右分栏，文本 ↔ Base64 双向同时展示，支持 UTF-8 |
+| [日期时间转换器](src/tools/date-time-converter/) | 10 种格式互转：本地化字符串、ISO 8601、ISO 9075、RFC 3339、RFC 7231、Unix 秒、毫秒时间戳、UTC、Mongo ObjectID、Excel 序列值 |
+
+### Web
+
+| 工具 | 说明 |
+| --- | --- |
+| [URL 编码/解码](src/tools/url-encoder/) | `encodeURIComponent` / `encodeURI` / `escape` 及对应解码，编码解码两卡并排 |
+| [JWT 解析器](src/tools/jwt-parser/) | 解析 Header 与 Payload，标注标准声明含义、时间类声明转可读日期、是否过期 |
+
+## 快速开始
+
+环境要求：**Node ≥ 18**（本项目在 Node 22.16 上开发验证）、**pnpm**（仓库锁定 `pnpm@10.12.1`，建议先 `corepack enable` 自动对齐版本）。
+
+```bash
+pnpm install      # 安装依赖
+pnpm dev          # 启动开发服务器（默认 http://localhost:5173）
+pnpm build        # 构建生产版本，产物在 dist/
+pnpm preview      # 本地预览构建结果（端口 5050）
+pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.node.json）
+```
+
+用 npm / yarn 也可以，把 `pnpm` 换成对应命令即可。
 
 ## 技术栈
 
@@ -13,141 +110,66 @@
 - [Vue Router](https://router.vuejs.org/) 路由（工具路由自动生成）
 - [Vue I18n](https://vue-i18n.intlify.dev/) 多语言（内置中文 / English）
 - [fuse.js](https://fusejs.io/) 模糊搜索（命令面板）
-- [crypto-js](https://github.com/brix/crypto-js) 对称加密与哈希（MD5 / HMAC / AES / DES）
+- [crypto-js](https://github.com/brix/crypto-js) 哈希与对称加密（MD5 / HMAC / AES / DES）
 - [node-forge](https://github.com/digitalbazaar/forge) RSA 加解密、签名与密钥对生成
-- [@noble/curves](https://github.com/paulmillr/noble-curves) ed25519 密钥与签名
+- [@noble/curves](https://github.com/paulmillr/noble-curves) + [@noble/hashes](https://github.com/paulmillr/noble-hashes) Ed25519 与 TOTP
 - [jwt-decode](https://github.com/auth0/jwt-decode) JWT 解析
-- [@vueuse](https://vueuse.org/) 工具集
-- [@tabler/icons-vue](https://github.com/tabler/tabler-icons) 图标
+- [@vueuse/core](https://vueuse.org/) 组合式工具集、[Tabler Icons](https://github.com/tabler/tabler-icons) 图标
 
-## 快速开始
-
-```bash
-# 安装依赖（或使用 npm / yarn）
-pnpm install
-
-# 启动开发服务器
-pnpm dev
-
-# 构建生产版本
-pnpm build
-
-# 预览构建结果
-pnpm preview
-```
-
-## 内置工具
-
-| 分类 | 工具 | 说明 |
-| --- | --- | --- |
-| 加密 | MD5 加密 | 输出 32 位[大/小]、16 位[大/小]四种结果 |
-| 加密 | HMAC 计算 | 内容/密钥支持 String、Hex、Base64，算法可选 MD5 / SHA1 / SHA2 / SHA3 系列 |
-| 加密 | DES 加密/解密 | DES / 3DES，ECB / CBC / CFB / OFB / CTR，多种填充方式，Hex / Base64 输出 |
-| 加密 | AES 加密/解密 | 128 / 192 / 256 位密钥，模式与填充同上，左右分栏 |
-| 加密 | RSA 加密/解密 | PEM 密钥，PKCS1 v1.5 / OAEP，支持长文本分段加解密 |
-| 加密 | RSA 签名/验签 | 私钥签名、公钥验签，另支持公钥解密 |
-| 加密 | RSA 密钥生成 | 256 ~ 16384 位，输出公钥 / 私钥 PEM（Web Worker 加速） |
-| 加密 | ed25519 密钥对 | 输出 PEM / Hex / Base64，并支持签名与验签 |
-| 加密 | 动态口令（TOTP） | Base32 密钥，可配置位数 / 周期 / 算法，含倒计时与 otpauth URI |
-| 转换器 | Base64 编码/解码 | 左右分栏，文本 ↔ Base64 双向转换 |
-| 转换器 | 日期时间转换 | 时间戳 / ISO 8601 / RFC 3339 / RFC 7231 / Excel / Mongo ObjectID 等互转 |
-| Web | Web 编码/解码 | `encodeURIComponent` / `encodeURI` / `escape` 与对应解码 |
-| Web | JWT 解析 | 解析 Header 与 Payload，标注标准声明、过期时间与可读日期 |
+加解密类库体积较大且只有部分工具用到，构建时通过 `manualChunks` 单独拆成 `vendor-crypto` chunk（约 400 kB，gzip 119 kB），只有打开相关工具才会加载。
 
 ## 目录结构
 
 ```
-├── locales/                     # ★ 语言包（zh.json / en.json）
-├── public/                      # 静态资源
+├── locales/                     # ★ 公共语言包（zh.json / en.json）
+├── public/                      # 静态资源（favicon、赞赏二维码、README 截图）
 ├── src/
 │   ├── assets/                  # 图片、SVG 等资源
 │   ├── components/              # 通用组件（工具卡片、菜单、语言切换、赞赏按钮、可复制输入框等）
 │   ├── composable/              # 组合式函数（useCopy、useFuzzySearch、useQueryParam 等）
-│   ├── layouts/                 # 布局（基础布局：侧边栏+顶栏；工具布局：工具页头部）
+│   ├── layouts/                 # 布局（基础布局：侧边栏 + 顶栏；工具布局：工具页头部）
 │   ├── modules/
 │   │   └── command-palette/     # ★ 命令面板搜索（面板组件 + store + 选项组件）
 │   ├── pages/                   # 页面（首页、关于、404）
-│   ├── plugins/                 # 插件（naive-ui discrete API）
+│   ├── plugins/                 # 插件（i18n、naive-ui discrete API）
 │   ├── stores/                  # 全局状态（主题、菜单折叠等）
 │   ├── tools/                   # ★ 工具目录（每个工具一个文件夹）
 │   │   ├── index.ts             # ★ 工具注册表（新增工具在这里注册）
 │   │   ├── tool.ts              # defineTool 工具定义辅助函数
 │   │   ├── tools.types.ts       # Tool / ToolCategory 类型
-│   │   ├── tools.store.ts       # 工具 store（收藏功能）
-│   │   ├── md5-encryption/      # 工具示例：自带 locales/zh.json + en.json
+│   │   ├── tools.store.ts       # 工具 store（收藏、按分类分组）
+│   │   ├── md5-encryption/      # 工具示例：index.ts + vue + service.ts + locales/
 │   │   ├── aes-cipher/
 │   │   ├── rsa-cipher/
 │   │   └── base64-string-converter/
-│   ├── ui/                      # c-* 前缀的基础 UI 组件库
-│   │   ├── c-button/
-│   │   ├── c-card/
-│   │   ├── c-input-text/
-│   │   ├── c-link/
-│   │   ├── c-modal/
-│   │   ├── c-select/
-│   │   └── c-tooltip/
+│   ├── ui/                      # c-* 前缀的基础 UI 组件（c-button / c-card / c-input-text / c-select …）
 │   ├── App.vue                  # 根组件（主题、布局切换）
 │   ├── config.ts                # 应用配置
 │   ├── main.ts                  # 入口
 │   ├── router.ts                # 路由（根据工具注册表自动生成）
-│   └── themes.ts                # Naive UI 明/暗主题覆盖
+│   └── themes.ts                # Naive UI 明 / 暗主题覆盖
 ├── unocss.config.ts             # UnoCSS 配置
-└── vite.config.ts               # Vite 配置
+└── vite.config.ts               # Vite 配置（base、alias、manualChunks）
 ```
 
-## 配置
-
-`src/config.ts`：
-
-- `app.version` —— 侧边栏底部显示的版本号
-- `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
-- `links.github` —— 顶栏 GitHub 按钮、命令面板「GitHub 仓库」命令跳转的地址（改自己仓库只需改这一处）
-
-顶栏「赞赏」按钮弹出二维码窗口，图片放在 `public/reward-wepay.png`（微信）与 `public/reward-alipay.png`（支付宝），组件为 `src/components/RewardButton.vue`，文案在语言包的 `reward.*`。
-
-## 多语言（i18n）
-
-- 语言包位于 `locales/zh.json` 与 `locales/en.json`，在 `src/plugins/i18n.plugin.ts` 中注册。
-- 语言选择优先级：**用户手动切换过（localStorage）> 浏览器/系统语言检测 > 中文兜底**。
-  - 首次访问时按 `navigator.languages` / `navigator.language` 的主语言子标签匹配（`zh-CN` → `zh`、`en-US` → `en`），匹配不到受支持的语言则用中文；
-  - 自动检测结果不会写入 localStorage，只有用户在语言切换器里手动选择后才记住，之后始终跟随该选择。
-- 新增语言：在 `locales/` 下新建 `<lang>.json`，并在 `src/plugins/i18n.plugin.ts` 的 `messages` 与 `availableLocales` 中登记即可（检测与兜底逻辑会自动纳入）。
-- 文案 key 约定：
-  - 界面通用文案：`home.*`、`about.*`、`404.*`、`favoriteButton.*`、`toolCard.*`、`copy.*`、`common.*`、`search.*`
-  - 工具标题/描述：`tools.<工具路径去掉斜杠>.title` / `tools.<工具路径去掉斜杠>.description`
-  - 工具内部文案：`tools.<工具路径去掉斜杠>.*`
-  - 分类名：`tools.categories.<分类英文名小写>`
-- 组件中用 `$t('key')` 或 `const { t } = useI18n()`；工具注册表等非组件环境用 `translate('key')`（找不到 key 时原样返回，作为回退文案）。
-
-## 工具搜索（命令面板）
-
-参考 it-tools 的 command palette 实现，位于 `src/modules/command-palette/`：
-
-- 入口：顶栏的搜索框（点击或 `Ctrl / Cmd + K` 打开，`Esc` 关闭，点击遮罩也可关闭）。
-- 搜索范围：全部工具（名称 / 描述 / keywords / 分类）+ 内置命令（随机工具、切换深色模式、GitHub 仓库、关于页）。
-- 模糊匹配：`src/composable/fuzzySearch.ts` 封装 fuse.js（`threshold: 0.4`、`ignoreLocation: true`，名称权重 2），中文关键词可直接搜（工具的 `keywords` 里记得带上中文词）。
-- 结果按分类分组展示（工具 / 操作 / 外部链接 / 页面），每组最多 5 条；`↑` `↓` 移动选中项，`Enter` 执行，鼠标点击同样可用。
-- 新增命令：在 `command-palette.store.ts` 的 `searchOptions` 里加一项（`name` / `description` / `keywords` / `icon` / `category`，再给 `to`、`href` 或 `action` 三者之一）；`action` 类命令默认执行后不关闭面板，需要关闭时加 `closeOnSelect: true`。
-- 新工具无需额外配置即可被搜索到（自动来自工具注册表）。
-
-## 如何添加一个新工具
-
-1. 在 `src/tools/` 下新建文件夹，例如 `src/tools/hash-text/`：
+每个工具目录的约定：
 
 ```
-src/tools/hash-text/
-├── index.ts            # 工具定义（元数据）
-├── hash-text.vue       # 工具页面组件
-├── hash-text.service.ts    # （可选）纯逻辑，方便复用与测试
-└── locales/            # ★ 本工具的多语言文案（自动合并进全局语言包）
+src/tools/<tool-name>/
+├── index.ts                 # 工具元数据（name / path / description / keywords / icon / 选项）
+├── <tool-name>.vue          # 页面组件
+├── <tool-name>.service.ts   # （可选）纯逻辑，便于复用与单独验证
+└── locales/                 # （可选）本工具的文案，自动合并进全局语言包
     ├── zh.json
     └── en.json
 ```
 
-2. 编写 `index.ts`：
+## 如何添加一个新工具
+
+1. 新建目录 `src/tools/hash-text/`，按下例写 `index.ts`：
 
 ```ts
-import { IconEyeOff } from '@tabler/icons-vue';
+import { IconHash } from '@tabler/icons-vue';
 import { defineTool } from '../tool';
 import { translate } from '@/plugins/i18n.plugin';
 
@@ -155,16 +177,17 @@ export const tool = defineTool({
   name: translate('tools.hash-text.title'),
   path: '/hash-text',
   description: translate('tools.hash-text.description'),
-  keywords: ['hash', 'md5', 'sha', '哈希'],
+  keywords: ['hash', 'md5', 'sha', '哈希', '摘要'],
   component: () => import('./hash-text.vue'),
-  icon: IconEyeOff,
-  redirectFrom: ['/hash'],   // 可选：旧路径重定向
-  wide: true,                // 可选：内容区放宽到 1000px（左右分栏的工具需要）
-  createdAt: new Date('2024-01-01'),  // 可选：两周内自动标记 NEW
+  icon: IconHash,
+  redirectFrom: ['/hash'],                // 可选：旧路径重定向
+  wide: true,                            // 可选：内容区放宽到 1000px（左右分栏的工具需要）
+  createdAt: new Date('2026-12-03'),     // 可选：两周内首页自动标记 NEW
 });
 ```
 
-3. 编写本工具的语言包 `src/tools/hash-text/locales/zh.json`（`en.json` 的 key 必须完全一致）：
+2. 写页面 `hash-text.vue` 与（可选）`hash-text.service.ts`。
+3. 写本工具的语言包 `src/tools/hash-text/locales/zh.json`（`en.json` 的 key 必须完全一致）：
 
 ```json
 {
@@ -178,7 +201,7 @@ export const tool = defineTool({
 }
 ```
 
-`src/plugins/i18n.plugin.ts` 会用 `import.meta.glob` 自动发现 `src/tools/*/locales/*.json` 并深合并进全局语言包，因此**新增工具不需要改动公共 `locales/zh.json`**。组件内文案统一用 `$t('tools.hash-text.xxx')`，非组件环境用 `translate()`。
+`src/plugins/i18n.plugin.ts` 用 `import.meta.glob` 自动发现 `src/tools/*/locales/*.json` 并深合并进全局语言包，**新增工具不需要改动公共 `locales/zh.json`**。
 
 4. 在 `src/tools/index.ts` 注册：
 
@@ -187,23 +210,118 @@ import { tool as hashText } from './hash-text';
 
 export const toolsByCategory: ToolCategory[] = [
   {
-    name: 'Crypto',                 // 分类标识符，展示名走 tools.categories.<小写标识符>
+    name: 'Crypto',            // 分类标识符，展示名走 tools.categories.<小写标识符>
     components: [hashText],
   },
 ];
 ```
 
-完成。路由、侧边栏菜单项、首页工具卡片、命令面板搜索都会自动生成。
+完成。路由、侧边栏菜单项、首页工具卡片、命令面板搜索都会自动生成。提交前跑一次 `pnpm typecheck && pnpm build`。
 
-## 页面风格
+## 多语言（i18n）
 
-- 左侧 240px 侧边栏：渐变 Logo、按分类折叠的工具菜单、版本信息
-- 顶栏：菜单折叠、返回首页、工具搜索（命令面板）、语言切换、GitHub、关于、明暗主题切换、赞赏按钮（弹窗展示微信 / 支付宝收款码）
-- 首页：收藏工具 / 最新工具 / 全部工具的卡片网格
-- 工具页：大标题 + 描述 + 内容区（默认最大宽度 600px；注册时标记 `wide: true` 的工具放宽到 1000px，用于左右分栏）
-- 支持明暗双主题（默认蓝色主色 `#2080f0`），收藏状态、菜单折叠状态等持久化到 localStorage
-- 换主色：改 `src/themes.ts` 的 `primaryColor` / `primaryOverrides`，再同步 `unocss.config.ts` 的 `theme.colors.primary`、`index.html` 的 `theme-color`、`public/favicon.svg`，以及 `src/assets/HeroGradient.vue` 与 `RewardButton.vue` 的渐变
+- 公共语言包位于 `locales/zh.json` 与 `locales/en.json`，在 `src/plugins/i18n.plugin.ts` 中注册；工具私有文案放工具目录（见上）。
+- 语言选择优先级：**用户手动切换过（localStorage）> 浏览器 / 系统语言检测 > 中文兜底**。
+  - 首次访问按 `navigator.languages` / `navigator.language` 的主语言子标签匹配（`zh-CN` → `zh`、`en-US` → `en`）；
+  - 自动检测结果不写入 localStorage，只有用户在语言切换器里手动选择后才会记住。
+- 新增语言：在 `locales/` 下新建 `<lang>.json`，并在 `src/plugins/i18n.plugin.ts` 的 `messages` 与 `availableLocales` 中登记（检测与兜底逻辑会自动纳入）。
+- 文案 key 约定：
+  - 界面通用文案：`home.*`、`about.*`、`404.*`、`footer.*`、`localeSelector.*`、`favoriteButton.*`、`toolCard.*`、`copy.*`、`common.*`、`search.*`、`reward.*`
+  - 工具标题 / 描述：`tools.<工具目录名>.title` / `.description`
+  - 工具内部文案：`tools.<工具目录名>.*`
+  - 分类名：`tools.categories.<分类标识符小写>`
+- 组件中用 `$t('key')` 或 `const { t } = useI18n()`；注册表等非组件环境用 `translate('key')`（找不到 key 时原样返回，作为回退文案）。
+
+## 工具搜索（命令面板）
+
+参考 it-tools 的 command palette，位于 `src/modules/command-palette/`：
+
+- 入口：顶栏搜索框（点击或 `Ctrl / Cmd + K` 打开，`Esc` 或点击遮罩关闭）。
+- 范围：全部工具（名称 / 描述 / keywords / 分类）+ 内置命令（随机工具、切换深色模式、GitHub 仓库、关于页）。
+- 模糊匹配：`src/composable/fuzzySearch.ts` 封装 fuse.js，参数配在 `command-palette.store.ts`（`threshold: 0.4`、`ignoreLocation: true`，名称权重 2），中文关键词可直接搜，工具的 `keywords` 里记得带上中文词。
+- 结果按分类分组（工具 / 操作 / 外部链接 / 页面），每组最多 5 条；`↑` `↓` 移动，`Enter` 执行，鼠标点击同样可用。
+- 新增命令：在 `command-palette.store.ts` 的 `searchOptions` 里加一项（`name` / `description` / `keywords` / `icon` / `category`，再给 `to`、`href` 或 `action` 三者之一）；`action` 类命令默认执行后不关闭面板，需要关闭时加 `closeOnSelect: true`。
+- 新工具无需额外配置即可被搜索到。
+
+## 配置
+
+`src/config.ts`：
+
+- `app.version` —— 侧边栏底部显示的版本号
+- `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
+- `links.github` —— 顶栏 GitHub 按钮与命令面板「GitHub 仓库」命令跳转的地址，改自己仓库只需改这一处
+
+顶栏「赞赏」按钮弹出二维码窗口，图片放在 `public/reward-wepay.png`（微信）与 `public/reward-alipay.png`（支付宝），组件为 `src/components/RewardButton.vue`，文案在语言包的 `reward.*`。不需要就直接删掉 `NavbarButtons.vue` 里的 `<RewardButton />` 与这两张图。
+
+## 构建与部署
+
+```bash
+# 部署在域名根路径
+pnpm build
+
+# 部署在子路径（如 GitHub Pages 项目页 /tools/）
+BASE_URL=/tools/ pnpm build
+```
+
+`dist/` 是纯静态文件，扔到任意静态托管（Nginx、Caddy、Vercel、Netlify、Cloudflare Pages、对象存储）即可。
+
+路由用的是 History 模式，需要把未命中的路径回退到 `index.html`：
+
+```nginx
+location / {
+  root /srv/tools/dist;
+  try_files $uri $uri/ /index.html;
+}
+```
+
+Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json` 的 rewrites；Cloudflare Pages 用 `_redirects` 同样的写法。GitHub Pages 不支持自定义回退规则，直接访问子路由会落到 404 页，常见做法是复制一份 `index.html` 命名为 `404.html`（配合 `BASE_URL=/仓库名/` 构建），或者干脆部署到上面任意一个支持回退的静态托管。
+
+## 正确性与已知限制
+
+实现时做过外部交叉验证（OpenSSL 命令行、Node `crypto`、RFC 测试向量），而非只依赖前端库自身：
+
+- MD5 与业界常见结果一致；16 位 MD5 取 32 位结果的第 9~24 位（这是通行做法，并非标准定义）。
+- HMAC 对齐 RFC 4231 测试向量。
+- DES / AES 抽样模式（ECB、CBC）的密文与 OpenSSL 逐字节一致，且解密可往返还原、非法密文会给出可读的错误提示。
+- RSA 加解密、签名验签与 Node `crypto` 双向互通；Ed25519 生成的 PEM 可被 Node 直接导入并验签。
+- TOTP 与独立实现（HMAC-SHA1 + RFC 6238 测试向量）在同一计数器下结果一致。
+
+需要注意的限制：
+
+- **OAEP 参数**：使用 SHA-256 摘要 + MGF1(SHA-1)，等价于 Java 的 `OAEPWithSHA-256AndMGF1Padding` 默认配置；与 OpenSSL / Node 的 `oaepHash: 'sha256'`（MGF1 也用 SHA-256）**不互通**，跨端请两端选同一套参数。
+- **分段模式**是 it-tools 风格的分块约定（按 `密钥长度 - 填充开销` 切块），不是标准方案，只适合与本工具或同类实现互通；长文本才需要开启。
+- **DES / AES 的密钥与 IV** 按所选字符集编码后，不足分组长度补 `0x00`、超出则截断；加解密两端必须使用相同的模式、填充与字符集。
+- `NoPadding` 不处理非整数倍分组的尾部字节（crypto-js 的已知行为），无填充时请保证明文长度对齐。
+- 加密强度取决于浏览器环境，敏感密钥请勿在生产环境用网页生成、复制、粘贴。
+
+## 路线图
+
+按 it-tools 的分类继续补齐，优先级从高到低：
+
+- [ ] 开发分组：UUID / NanoID 生成、JSON ↔ YAML / XML、正则测试、时间戳批量转换、Diff 对比
+- [ ] 文本分组：大小写与命名风格转换、字数统计、文本去重与排序、Slugify
+- [ ] 网络分组：HTTP 状态码查询、User-Agent 解析、Base32 / Hex 编解码
+- [ ] 图片与视频：图片格式转换、二维码生成与解析、颜色转换（HEX / RGB / HSL）
+- [ ] 工程化：单元测试（Vitest）、CI（构建 + 类型检查）、Docker 镜像与一键部署示例
+
+想推哪个可以先开 issue 或直接提 PR。
+
+## 参与贡献
+
+1. Fork 本仓库，新建分支。
+2. `pnpm install`，改动后确保 `pnpm typecheck` 与 `pnpm build` 通过。
+3. 新增或修改文案时，`zh.json` 与 `en.json` 的 key 必须保持一致（两边都要补）。
+4. 代码风格遵循 `.prettierrc`（含分号、单引号、120 列），提交前可用编辑器格式化。
+5. 提 PR 时说明动机与影响的工具，界面改动请附截图。
+
+## 致谢
+
+- [it-tools](https://github.com/CorentinTh/it-tools) —— 架构与交互设计的参考来源
+- [Naive UI](https://www.naiveui.com/)、[UnoCSS](https://unocss.dev/)、[VueUse](https://vueuse.org/)、[Tabler Icons](https://tabler.io/icons)
+- [crypto-js](https://github.com/brix/crypto-js)、[node-forge](https://github.com/digitalbazaar/forge)、[@noble](https://github.com/paulmillr) 系列密码学库
 
 ## License
 
-MIT
+[AGPL-3.0](./LICENSE)
+
+本项目沿用了 [it-tools](https://github.com/CorentinTh/it-tools) 的 AGPL-3.0 许可证。如果你希望改成 MIT，请替换 `LICENSE` 文件并同步更新本节。

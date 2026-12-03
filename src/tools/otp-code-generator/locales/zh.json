@@ -2,7 +2,7 @@
   "tools": {
     "otp-code-generator": {
       "title": "OTP 动态口令生成器",
-      "description": "在线 TOTP / HOTP 动态口令生成与校验工具，支持 Base32 密钥、6/8 位、SHA1/SHA256/SHA512，并可生成 otpauth:// 链接，全部在浏览器本地计算。",
+      "description": "在线 TOTP 动态口令生成与校验工具，支持 Base32 密钥、6 / 7 / 8 位、SHA1 / SHA256 / SHA512，并可生成 otpauth:// 链接，全部在浏览器本地计算。",
       "formCardTitle": "验证器参数",
       "secretLabel": "密钥（Base32）：",
       "secretPlaceholder": "粘贴你的 TOTP 密钥（Base32）...",
