@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "jwt-parser": {
+      "title": "JWT parser",
+      "description": "Decode a JWT (JSON Web Token) and inspect its header and payload claims, their meanings and the expiration status.",
+      "inputLabel": "JWT to decode:",
+      "inputPlaceholder": "Put your token here...",
+      "invalidJwt": "This is not a valid JWT",
+      "headerCardTitle": "Header",
+      "payloadCardTitle": "Payload",
+      "expiryLabel": "Validity:",
+      "expiry": {
+        "none": "No exp claim (never expires)",
+        "valid": "Not expired · expires in {time}",
+        "expired": "Expired · expired {time} ago"
+      },
+      "units": {
+        "day": "{n} day | {n} days",
+        "hour": "{n} hour | {n} hours",
+        "minute": "{n} minute | {n} minutes",
+        "second": "{n} second | {n} seconds"
+      },
+      "columns": {
+        "claim": "Claim",
+        "value": "Value",
+        "description": "Description"
+      },
+      "claims": {
+        "iss": "Issuer",
+        "sub": "Subject",
+        "aud": "Audience",
+        "exp": "Expiration time",
+        "nbf": "Not before",
+        "iat": "Issued at",
+        "jti": "JWT ID",
+        "scope": "Scope values",
+        "alg": "Algorithm",
+        "typ": "Type"
+      },
+      "rawPayloadLabel": "Raw payload JSON:"
+    }
+  }
+}

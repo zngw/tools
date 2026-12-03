@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "ed25519-key-pair-generator": {
+      "title": "Ed25519 key pair generator",
+      "description": "Generate an Ed25519 key pair locally in your browser, exported as PEM (PKCS#8 private key / SPKI public key) plus raw hex and Base64 bytes, with signing and verification included.",
+      "generateCardTitle": "Generate key pair",
+      "generateButton": "Generate key pair",
+      "generateHint": "Ed25519 always uses 32-byte keys, no key size to choose.",
+      "publicKeyLabel": "Public key (PEM)",
+      "privateKeyLabel": "Private key (PEM)",
+      "publicKeyHexLabel": "Public key (hex)",
+      "publicKeyBase64Label": "Public key (Base64)",
+      "privateKeyHexLabel": "Private key (hex)",
+      "privateKeyBase64Label": "Private key (Base64)",
+      "emptyResult": "The result will appear here once you generate a key pair",
+      "signCardTitle": "Sign / verify",
+      "useGeneratedKeys": "Use the keys generated above",
+      "messageLabel": "Message:",
+      "messagePlaceholder": "The text to sign / verify…",
+      "privateKeyInputLabel": "Private key (PEM / hex / Base64):",
+      "privateKeyInputPlaceholder": "Paste an Ed25519 private key: PKCS#8 PEM, 32-byte hex or Base64…",
+      "publicKeyInputLabel": "Public key (PEM / hex / Base64):",
+      "publicKeyInputPlaceholder": "Paste an Ed25519 public key: SPKI PEM, 32-byte hex or Base64…",
+      "signatureInputLabel": "Signature to verify (Base64 / hex):",
+      "signatureInputPlaceholder": "Paste the signature you want to verify…",
+      "signButton": "Sign with private key",
+      "verifyButton": "Verify with public key",
+      "resultLabel": "Result:",
+      "signatureLabel": "Signature (Base64):",
+      "signatureHexLabel": "Signature (hex):",
+      "verifyPass": "Signature is valid: it matches this message and public key",
+      "verifyFail": "Signature is invalid: it does not match the message or the public key",
+      "resultPlaceholder": "Use “Sign with private key” or “Verify with public key” to see the result here",
+      "hint": "Signatures use standard Ed25519 (EdDSA, always 64 bytes). Key inputs accept PEM, hex and Base64 so the output interoperates with other tools.",
+      "errors": {
+        "generateFailed": "Key pair generation failed, this browser may not provide the required crypto support",
+        "emptyMessage": "Please provide the message",
+        "emptyPrivateKey": "Please provide the private key first",
+        "emptyPublicKey": "Please provide the public key first",
+        "emptySignature": "Please provide the signature to verify",
+        "invalidPrivateKey": "Invalid private key, a 32-byte seed is expected (PEM / hex / Base64)",
+        "invalidPublicKey": "Invalid public key, 32 key bytes are expected (PEM / hex / Base64)",
+        "invalidSignature": "Invalid signature, Ed25519 signatures are 64 bytes",
+        "signFailed": "Signing failed, please check the private key"
+      }
+    }
+  }
+}

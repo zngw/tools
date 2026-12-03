@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "otp-code-generator": {
+      "title": "OTP 动态口令生成器",
+      "description": "在线 TOTP / HOTP 动态口令生成与校验工具，支持 Base32 密钥、6/8 位、SHA1/SHA256/SHA512，并可生成 otpauth:// 链接，全部在浏览器本地计算。",
+      "formCardTitle": "验证器参数",
+      "secretLabel": "密钥（Base32）：",
+      "secretPlaceholder": "粘贴你的 TOTP 密钥（Base32）...",
+      "randomSecretButton": "随机生成密钥",
+      "invalidSecret": "密钥不是合法的 Base32 字符串",
+      "issuerLabel": "应用名（Issuer）：",
+      "issuerPlaceholder": "应用名称",
+      "accountLabel": "账户名（Account）：",
+      "accountPlaceholder": "账户名称",
+      "digitsLabel": "位数",
+      "digits6": "6 位",
+      "digits7": "7 位",
+      "digits8": "8 位",
+      "periodLabel": "周期（秒）",
+      "period30": "30 秒",
+      "period60": "60 秒",
+      "algorithmLabel": "算法",
+      "algorithmSha1": "SHA1",
+      "algorithmSha256": "SHA256",
+      "algorithmSha512": "SHA512",
+      "tokenCardTitle": "当前验证码",
+      "copyButton": "复制验证码",
+      "expiresIn": "{seconds} 秒后更新",
+      "uriCardTitle": "otpauth 链接",
+      "verifyCardTitle": "校验验证码",
+      "tokenPlaceholder": "输入要校验的验证码...",
+      "verifyButton": "校验",
+      "verifySuccess": "校验通过",
+      "verifyFailed": "校验失败",
+      "verifyError": "无法校验该验证码",
+      "emptyToken": "请输入要校验的验证码"
+    }
+  }
+}

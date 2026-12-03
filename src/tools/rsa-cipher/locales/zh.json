@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "rsa-cipher": {
+      "title": "RSA 加密/解密",
+      "description": "使用 RSA 公钥加密、私钥解密文本，支持 PKCS#1 v1.5 与 OAEP 填充、分段加解密与 Base64 / Hex 输出，全部在浏览器本地完成。",
+      "keyLabel": "PEM 格式密钥：",
+      "keyPlaceholder": "粘贴 RSA 公钥（加密）或私钥（解密），支持 PKCS#1 与 PKCS#8 PEM…",
+      "contentLabel": "需要加密或解密的内容：",
+      "contentPlaceholder": "加密时输入明文，解密时输入上面得到的密文…",
+      "charsetLabel": "字符集",
+      "charsetUtf8": "UTF-8",
+      "charsetIso88591": "ISO-8859-1",
+      "modeLabel": "模式",
+      "modeNormal": "正常",
+      "modeSegmented": "分段",
+      "paddingLabel": "填充",
+      "paddingPkcs1": "PKCS1_v1.5",
+      "paddingOaep": "OAEP(SHA-256)",
+      "outputFormatLabel": "输出格式",
+      "outputBase64": "Base64",
+      "outputHex": "Hex",
+      "encryptButton": "公钥加密",
+      "decryptButton": "私钥解密",
+      "outputLabel": "输出结果：",
+      "hint": "加密请使用公钥（BEGIN PUBLIC KEY），解密请使用私钥（BEGIN PRIVATE KEY 或 BEGIN RSA PRIVATE KEY）；字符集、模式、填充与输出格式在加解密两端必须保持一致，分段模式可用于超过密钥长度的长文本。OAEP 采用 SHA-256 摘要 + MGF1(SHA-1)，与 Java 的 OAEPWithSHA-256AndMGF1Padding 默认配置一致。",
+      "errors": {
+        "emptyKey": "请先输入 PEM 格式的密钥",
+        "emptyContent": "请输入需要加密的内容",
+        "emptyCipher": "请输入需要解密的密文",
+        "invalidKey": "密钥格式不正确，请粘贴有效的 RSA PEM 密钥",
+        "invalidBase64": "密文不是有效的 Base64 字符串",
+        "invalidHex": "密文不是有效的 Hex 十六进制字符串",
+        "contentTooLong": "内容过长，单次加密超出密钥可承载长度，请改用「分段」模式或更换更长的密钥",
+        "unsupportedCharset": "内容包含超出 ISO-8859-1 范围的字符，请改用 UTF-8 字符集",
+        "encryptFailed": "加密失败，请检查密钥与参数",
+        "decryptFailed": "解密失败，请确认密钥、密文与字符集 / 模式 / 填充 / 输出格式是否匹配"
+      }
+    }
+  }
+}

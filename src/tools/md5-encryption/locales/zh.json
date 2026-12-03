@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "md5-encryption": {
+      "title": "MD5 加密",
+      "description": "在线 MD5 加密工具，一次算出 32 位大写、32 位小写、16 位大写、16 位小写四种 MD5 结果，全程在浏览器本地计算。",
+      "inputCardTitle": "待加密内容",
+      "inputLabel": "请输入需要加密的内容：",
+      "inputPlaceholder": "请把你需要加密的内容粘贴在这里",
+      "encryptButton": "加密",
+      "clearButton": "清空",
+      "resultsCardTitle": "加密结果",
+      "label32Upper": "32位[大]",
+      "label32Lower": "32位[小]",
+      "label16Upper": "16位[大]",
+      "label16Lower": "16位[小]",
+      "resultPlaceholder32Upper": "32位[大]的结果",
+      "resultPlaceholder32Lower": "32位[小]的结果",
+      "resultPlaceholder16Upper": "16位[大]的结果",
+      "resultPlaceholder16Lower": "16位[小]的结果",
+      "emptyInput": "请先输入需要加密的内容",
+      "encryptError": "MD5 加密失败，请检查输入内容后重试"
+    }
+  }
+}

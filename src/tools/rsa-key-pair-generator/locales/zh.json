@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "rsa-key-pair-generator": {
+      "title": "RSA 密钥对生成",
+      "description": "在浏览器本地生成 RSA 公私钥对，输出 PEM 格式（公钥为 X.509 SubjectPublicKeyInfo，私钥为 PKCS#1）。",
+      "configCardTitle": "生成设置",
+      "bitsLabel": "密钥长度（bits）：",
+      "generateButton": "生成密钥对",
+      "generatingButton": "生成中…",
+      "bitsHint": "可填 256 - 16384 且需为 8 的倍数，推荐使用 2048 位及以上；位数越高生成越慢。",
+      "publicKeyLabel": "公钥（Public key）",
+      "privateKeyLabel": "私钥（Private key）",
+      "emptyResult": "点击「生成密钥对」后在此显示 PEM 内容",
+      "errors": {
+        "invalidBits": "密钥长度需为 256 - 16384 之间且是 8 的倍数",
+        "generateFailed": "密钥对生成失败，请降低密钥长度或更换浏览器后重试"
+      }
+    }
+  }
+}

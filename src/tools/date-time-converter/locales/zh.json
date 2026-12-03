@@ -1,0 +1,25 @@
+{
+  "tools": {
+    "date-time-converter": {
+      "title": "日期时间转换器",
+      "description": "在各种日期时间格式之间相互转换：时间戳、Unix 秒、ISO 8601 / 9075、RFC 3339 / 7231、UTC、Excel 日期、Mongo ObjectID 等。",
+      "inputLabel": "待转换的日期：",
+      "inputPlaceholder": "请输入日期字符串 / 时间戳…",
+      "inputFormatLabel": "输入格式",
+      "invalidDate": "无法按所选输入格式解析该日期",
+      "invalidPlaceholder": "无效的日期…",
+      "formats": {
+        "jsLocale": "JS locale 日期字符串",
+        "iso8601": "ISO 8601",
+        "iso9075": "ISO 9075",
+        "rfc3339": "RFC 3339",
+        "rfc7231": "RFC 7231",
+        "unixTimestamp": "Unix 时间戳（秒）",
+        "timestamp": "时间戳（毫秒）",
+        "utc": "UTC 格式",
+        "mongoObjectId": "Mongo ObjectID",
+        "excel": "Excel 日期/时间"
+      }
+    }
+  }
+}

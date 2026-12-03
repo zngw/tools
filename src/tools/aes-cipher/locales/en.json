@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "aes-cipher": {
+      "title": "AES Cipher",
+      "description": "Encrypt and decrypt with AES entirely in the browser, with 128 / 192 / 256-bit keys, ECB / CBC / CFB / OFB / CTR modes, several padding schemes and Hex / Base64 output.",
+      "encryptInputLabel": "Plaintext (text to encrypt):",
+      "decryptInputLabel": "Ciphertext (text to decrypt):",
+      "encryptInputPlaceholder": "Enter the text to encrypt…",
+      "decryptInputPlaceholder": "Paste the ciphertext (must match the output format above)…",
+      "encryptOutputLabel": "Encryption result:",
+      "decryptOutputLabel": "Decryption result:",
+      "charsetLabel": "Charset:",
+      "modeLabel": "Mode:",
+      "paddingLabel": "Padding:",
+      "keySizeLabel": "Key size:",
+      "outputFormatLabel": "Output format:",
+      "keyLabel": "Key:",
+      "keyPlaceholder": "Enter the key",
+      "ivLabel": "IV:",
+      "ivPlaceholder": "Enter the IV",
+      "ivDisabledHint": "ECB mode does not use an IV",
+      "encrypt": "Encrypt",
+      "decrypt": "Decrypt",
+      "encryptError": "Encryption failed: check the key, IV and padding (NoPadding requires a length that is a multiple of the block size)",
+      "decryptError": "Decryption failed: the ciphertext format is invalid, or the key / IV / mode / padding does not match the encryption settings",
+      "notes": "Note: the key and IV are encoded with the selected charset first, then padded with 0x00 when shorter than required and truncated when longer (AES block is 16 bytes, the key is 16 / 24 / 32 bytes depending on the selected size, IV is 16 bytes). Both encrypt and decrypt work on the left input, and the result is shown on the right; paste the ciphertext into the left box to decrypt. Everything runs locally in your browser, no data is uploaded.",
+      "options": {
+        "mode": {
+          "ECB": "ECB (Electronic Codebook)",
+          "CBC": "CBC (Cipher Block Chaining)",
+          "CFB": "CFB (Cipher Feedback)",
+          "OFB": "OFB (Output Feedback)",
+          "CTR": "CTR (Counter)"
+        },
+        "padding": {
+          "PKCS7": "PKCS7",
+          "PKCS5": "PKCS5",
+          "ZeroPadding": "ZeroPadding",
+          "AnsiX923": "AnsiX923",
+          "Iso10126": "Iso10126",
+          "NoPadding": "NoPadding"
+        },
+        "charset": {
+          "utf8": "UTF-8",
+          "latin1": "ISO-8859-1"
+        },
+        "keySize": {
+          "bits128": "128 bits (16 bytes)",
+          "bits192": "192 bits (24 bytes)",
+          "bits256": "256 bits (32 bytes)"
+        },
+        "outputFormat": {
+          "hex": "Hex",
+          "base64": "Base64"
+        }
+      }
+    }
+  }
+}

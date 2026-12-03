@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "rsa-signature": {
+      "title": "RSA sign / verify",
+      "description": "Sign content with an RSA private key and verify it with the public key (PKCS#1 v1.5, SHA1/SHA256/SHA384/SHA512), plus public-key decryption for the private-encrypt / public-decrypt pattern.",
+      "signCardTitle": "Sign with private key",
+      "verifyCardTitle": "Verify with public key",
+      "publicDecryptCardTitle": "Decrypt with public key",
+      "privateKeyLabel": "Private key (PEM):",
+      "privateKeyPlaceholder": "Paste an RSA private key, PKCS#1 or PKCS#8 PEM…",
+      "publicKeyLabel": "Public key (PEM):",
+      "publicKeyPlaceholder": "Paste an RSA public key (BEGIN PUBLIC KEY)…",
+      "contentLabel": "Message:",
+      "contentPlaceholder": "The text to sign / verify…",
+      "digestLabel": "Digest algorithm",
+      "digestSha1": "SHA1",
+      "digestSha256": "SHA256",
+      "digestSha384": "SHA384",
+      "digestSha512": "SHA512",
+      "signButton": "Sign with private key",
+      "signatureLabel": "Signature (Base64):",
+      "signatureHexLabel": "Signature (hex):",
+      "signatureInputLabel": "Signature to verify (Base64):",
+      "signatureInputPlaceholder": "Paste the Base64 encoded signature bytes…",
+      "verifyButton": "Verify with public key",
+      "verifyResultLabel": "Verification result:",
+      "verifyPass": "Signature is valid: it matches the message and the public key",
+      "verifyFail": "Signature is invalid: it does not match the message or the public key",
+      "cipherLabel": "Cipher text (Base64):",
+      "cipherPlaceholder": "Paste the Base64 cipher text produced with the private key…",
+      "publicDecryptButton": "Decrypt with public key",
+      "plainLabel": "Decrypted text:",
+      "resultPlaceholder": "Run the button above to see the result here",
+      "hint": "Signing and verifying use PKCS#1 v1.5 (RSASSA-PKCS1-V1_5); the digest algorithm must be identical on both sides. Public-key decryption covers the private-encrypt / public-decrypt pattern and only supports PKCS#1 v1.5 padding.",
+      "errors": {
+        "emptyPrivateKey": "Please provide the PEM private key first",
+        "emptyPublicKey": "Please provide the PEM public key first",
+        "emptyContent": "Please provide the message",
+        "emptySignature": "Please provide the signature to verify",
+        "invalidPrivateKey": "Invalid private key, please paste a valid RSA private key PEM",
+        "invalidPublicKey": "Invalid public key, please paste a valid RSA public key PEM",
+        "invalidSignature": "The signature is not a valid Base64 string",
+        "invalidCipher": "The cipher text is not a valid Base64 string",
+        "signFailed": "Signing failed, please check the private key and the digest algorithm",
+        "decryptFailed": "Decryption failed, please make sure the cipher text matches this public key"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "md5-encryption": {
+      "title": "MD5 encryption",
+      "description": "Online MD5 hash tool that returns the 32-character uppercase / lowercase and 16-character uppercase / lowercase digests, computed entirely in your browser.",
+      "inputCardTitle": "Text to encrypt",
+      "inputLabel": "Enter the content to encrypt:",
+      "inputPlaceholder": "Paste here the content you need to encrypt",
+      "encryptButton": "Encrypt",
+      "clearButton": "Clear",
+      "resultsCardTitle": "Results",
+      "label32Upper": "32-bit [upper]",
+      "label32Lower": "32-bit [lower]",
+      "label16Upper": "16-bit [upper]",
+      "label16Lower": "16-bit [lower]",
+      "resultPlaceholder32Upper": "The 32-bit uppercase result appears here",
+      "resultPlaceholder32Lower": "The 32-bit lowercase result appears here",
+      "resultPlaceholder16Upper": "The 16-bit uppercase result appears here",
+      "resultPlaceholder16Lower": "The 16-bit lowercase result appears here",
+      "emptyInput": "Please enter the content you want to encrypt first",
+      "encryptError": "Unable to compute the MD5 digest, please check the input and try again"
+    }
+  }
+}

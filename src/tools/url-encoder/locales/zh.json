@@ -1,0 +1,22 @@
+{
+  "tools": {
+    "url-encoder": {
+      "title": "URL 编码/解码",
+      "description": "对 URL 或查询参数做百分号（percent）编码与解码，支持 encodeURIComponent、encodeURI 与 legacy escape/unescape 三种方式。",
+      "modeLabel": "编码方式：",
+      "modes": {
+        "component": "encodeURIComponent（URL 组件编码，默认）",
+        "uri": "encodeURI（保留 URL 结构字符）",
+        "escape": "escape / unescape（已废弃，兼容用）"
+      },
+      "encodeCardTitle": "编码",
+      "decodeCardTitle": "解码",
+      "encodeLabel": "待编码文本：",
+      "decodeLabel": "待解码文本：",
+      "encodePlaceholder": "输入要编码的文本...",
+      "decodePlaceholder": "输入要解码的 URL 编码文本...",
+      "encodeError": "无法编码这段文本（可能包含单独的代理项字符）",
+      "decodeError": "这不是合法的 URL 编码文本，无法解码"
+    }
+  }
+}

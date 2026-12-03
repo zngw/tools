@@ -1,0 +1,25 @@
+{
+  "tools": {
+    "date-time-converter": {
+      "title": "Date-time converter",
+      "description": "Convert between date-time formats: milliseconds timestamp, Unix seconds, ISO 8601 / 9075, RFC 3339 / 7231, UTC, Excel date and Mongo ObjectID.",
+      "inputLabel": "Date to convert:",
+      "inputPlaceholder": "Put your date string or timestamp here...",
+      "inputFormatLabel": "Input format",
+      "invalidDate": "This date is invalid for the selected input format",
+      "invalidPlaceholder": "Invalid date...",
+      "formats": {
+        "jsLocale": "JS locale date string",
+        "iso8601": "ISO 8601",
+        "iso9075": "ISO 9075",
+        "rfc3339": "RFC 3339",
+        "rfc7231": "RFC 7231",
+        "unixTimestamp": "Unix timestamp",
+        "timestamp": "Timestamp (ms)",
+        "utc": "UTC format",
+        "mongoObjectId": "Mongo ObjectID",
+        "excel": "Excel date/time"
+      }
+    }
+  }
+}

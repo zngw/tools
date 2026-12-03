@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "hmac-generator": {
+      "title": "HMAC generator",
+      "description": "Online HMAC calculator with MD5 / SHA1 / SHA256 / SHA384 / SHA512. Pick String, Hex or Base64 for the message and the key, then get both the Hex and Base64 signatures.",
+      "inputCardTitle": "Parameters",
+      "contentLabel": "Message to sign:",
+      "contentPlaceholder": "Enter the content to compute the HMAC of...",
+      "inputFormatLabel": "Message format",
+      "charsetLabel": "Charset",
+      "algorithmLabel": "Hash algorithm",
+      "keyLabel": "Secret key:",
+      "keyPlaceholder": "Enter the secret key...",
+      "keyFormatLabel": "Key format",
+      "formatString": "String",
+      "formatHex": "Hex",
+      "formatBase64": "Base64",
+      "charsetUtf8": "UTF-8",
+      "charsetLatin1": "ISO-8859-1",
+      "algorithmMd5": "MD5",
+      "algorithmSha1": "SHA1",
+      "algorithmSha256": "SHA256",
+      "algorithmSha384": "SHA384",
+      "algorithmSha512": "SHA512",
+      "computeButton": "Compute",
+      "clearButton": "Clear",
+      "randomKeyButton": "Random key",
+      "resultCardTitle": "Result",
+      "outputHexLabel": "Hex",
+      "outputBase64Label": "Base64",
+      "outputHexPlaceholder": "The hexadecimal signature appears here",
+      "outputBase64Placeholder": "The Base64 signature appears here",
+      "invalidContentHex": "The message is not a valid hexadecimal string",
+      "invalidContentBase64": "The message is not a valid Base64 string",
+      "invalidKeyHex": "The key is not a valid hexadecimal string",
+      "invalidKeyBase64": "The key is not a valid Base64 string",
+      "emptyKey": "Please provide a secret key",
+      "computeError": "Unable to compute the HMAC, please check the input and try again"
+    }
+  }
+}

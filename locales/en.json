@@ -1,0 +1,122 @@
+{
+  "home": {
+    "title": "TOOLS",
+    "documentTitle": "Tools - Handy online tools for developers",
+    "subtitle": "Handy online tools for developers",
+    "toggleMenu": "Toggle menu",
+    "home": "Home",
+    "support": "Support this project",
+    "buyMeACoffee": "Sponsor",
+    "categories": {
+      "favoriteTools": "Your favorite tools",
+      "newestTools": "Newest tools",
+      "allTools": "All tools"
+    },
+    "nav": {
+      "github": "GitHub repository",
+      "githubRepository": "GitHub repository",
+      "about": "About Tools",
+      "aboutLabel": "About",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode",
+      "mode": "Color mode"
+    }
+  },
+  "footer": {
+    "copyright": "© {year} Tools"
+  },
+  "localeSelector": {
+    "placeholder": "Select a language"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Type to search a tool or a command...",
+    "noResults": "No matching tool or command found",
+    "hints": "↑ ↓ to select · Enter to open · Esc to close",
+    "categories": {
+      "tools": "Tools",
+      "actions": "Actions",
+      "external": "External",
+      "pages": "Pages"
+    },
+    "options": {
+      "randomTool": {
+        "name": "Random tool",
+        "description": "Open a random tool from the list."
+      },
+      "toggleDarkMode": {
+        "name": "Toggle dark mode",
+        "description": "Switch between the dark and light theme."
+      },
+      "github": {
+        "name": "GitHub repository",
+        "description": "View the source code of this project on GitHub."
+      },
+      "about": {
+        "name": "About",
+        "description": "Learn more about Tools."
+      }
+    }
+  },
+  "reward": {
+    "title": "Buy me a coffee",
+    "description": "If these tools are useful to you, a small reward is warmly welcome.",
+    "wechat": "WeChat reward code",
+    "alipay": "Alipay collection code",
+    "hint": "Open the matching app and scan the code; recognizing a saved screenshot also works."
+  },
+  "about": {
+    "title": "About Tools",
+    "p1": "Tools is an open-source collection of handy online tools for developers and IT professionals - useful, lightweight and ready to use.",
+    "p2": "Every tool runs entirely in your browser. No data is ever sent to any server, so you can use them with confidence.",
+    "p3": "Built with Vue 3 + Naive UI + UnoCSS, using a tool-registry architecture: each tool is a standalone folder, and registering it automatically generates its route, menu entry and home page card."
+  },
+  "404": {
+    "notFound": "404 Page not found",
+    "sorry": "Sorry, the page you are looking for does not seem to exist.",
+    "maybe": "It may have been moved, deleted, or it never existed.",
+    "backHome": "Back to home"
+  },
+  "favoriteButton": {
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
+  },
+  "toolCard": {
+    "new": "New"
+  },
+  "copy": {
+    "copyToClipboard": "Copy to clipboard",
+    "copied": "Copied!"
+  },
+  "common": {
+    "inputPlaceholder": "Input text",
+    "selectPlaceholder": "Select an option",
+    "close": "Close"
+  },
+  "tools": {
+    "categories": {
+      "converter": "Converter",
+      "crypto": "Crypto",
+      "web": "Web",
+      "development": "Development",
+      "text": "Text",
+      "network": "Network",
+      "math": "Math",
+      "measurement": "Measurement",
+      "data": "Data",
+      "images and videos": "Images & Videos"
+    },
+    "base64-string-converter": {
+      "title": "Base64 string encoder / decoder",
+      "description": "Encode a string to base64 or decode a base64 string to plain text (UTF-8 supported).",
+      "encodeCardTitle": "Text -> Base64",
+      "decodeCardTitle": "Base64 -> Text",
+      "encodeLabel": "Your string to encode:",
+      "decodeLabel": "Your base64 string to decode:",
+      "encodePlaceholder": "Your string to encode...",
+      "decodePlaceholder": "Your base64 string to decode...",
+      "encodeError": "Unable to encode this text",
+      "decodeError": "This is not a valid base64 string"
+    }
+  }
+}

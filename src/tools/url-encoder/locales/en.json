@@ -1,0 +1,22 @@
+{
+  "tools": {
+    "url-encoder": {
+      "title": "URL encoder / decoder",
+      "description": "Percent-encode and decode URLs or query parameters with encodeURIComponent, encodeURI or the legacy escape/unescape functions.",
+      "modeLabel": "Encoding mode:",
+      "modes": {
+        "component": "encodeURIComponent (URL component, default)",
+        "uri": "encodeURI (keeps URL structure characters)",
+        "escape": "escape / unescape (deprecated, legacy)"
+      },
+      "encodeCardTitle": "Encode",
+      "decodeCardTitle": "Decode",
+      "encodeLabel": "Text to encode:",
+      "decodeLabel": "Text to decode:",
+      "encodePlaceholder": "Your string to encode...",
+      "decodePlaceholder": "Your URL encoded string to decode...",
+      "encodeError": "Unable to encode this text (it may contain a lone surrogate character)",
+      "decodeError": "This is not a valid percent-encoded string"
+    }
+  }
+}

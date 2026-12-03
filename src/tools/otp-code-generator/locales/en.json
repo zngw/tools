@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "otp-code-generator": {
+      "title": "OTP code generator",
+      "description": "Online TOTP generator and validator: create time-based one-time passwords from a Base32 secret, with 6 to 8 digits, SHA1 / SHA256 / SHA512 and an otpauth:// URI. Everything runs locally in your browser.",
+      "formCardTitle": "Authenticator settings",
+      "secretLabel": "Secret (Base32):",
+      "secretPlaceholder": "Paste your TOTP secret (Base32)...",
+      "randomSecretButton": "Generate a random secret",
+      "invalidSecret": "The secret is not a valid Base32 string",
+      "issuerLabel": "Issuer:",
+      "issuerPlaceholder": "Application name",
+      "accountLabel": "Account:",
+      "accountPlaceholder": "Account name",
+      "digitsLabel": "Digits",
+      "digits6": "6 digits",
+      "digits7": "7 digits",
+      "digits8": "8 digits",
+      "periodLabel": "Period (sec)",
+      "period30": "30 sec",
+      "period60": "60 sec",
+      "algorithmLabel": "Algorithm",
+      "algorithmSha1": "SHA1",
+      "algorithmSha256": "SHA256",
+      "algorithmSha512": "SHA512",
+      "tokenCardTitle": "Current code",
+      "copyButton": "Copy the code",
+      "expiresIn": "Renews in {seconds}s",
+      "uriCardTitle": "otpauth URI",
+      "verifyCardTitle": "Validate a code",
+      "tokenPlaceholder": "Enter the code to validate...",
+      "verifyButton": "Validate",
+      "verifySuccess": "The code is valid",
+      "verifyFailed": "The code is invalid",
+      "verifyError": "Unable to validate this code",
+      "emptyToken": "Please enter the code you want to validate"
+    }
+  }
+}

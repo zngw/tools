@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "jwt-parser": {
+      "title": "JWT 解析器",
+      "description": "解析 JWT（JSON Web Token），查看 Header 与 Payload 中的各个 claim 及其含义、有效期状态。",
+      "inputLabel": "待解析的 JWT：",
+      "inputPlaceholder": "在此粘贴你的 token…",
+      "invalidJwt": "这不是一个合法的 JWT",
+      "headerCardTitle": "Header",
+      "payloadCardTitle": "Payload",
+      "expiryLabel": "有效期：",
+      "expiry": {
+        "none": "未包含 exp 声明（永不过期）",
+        "valid": "未过期 · {time}后过期",
+        "expired": "已过期 · {time}前已过期"
+      },
+      "units": {
+        "day": "{n} 天",
+        "hour": "{n} 小时",
+        "minute": "{n} 分钟",
+        "second": "{n} 秒"
+      },
+      "columns": {
+        "claim": "声明",
+        "value": "值",
+        "description": "含义"
+      },
+      "claims": {
+        "iss": "签发者",
+        "sub": "主题",
+        "aud": "受众",
+        "exp": "过期时间",
+        "nbf": "生效时间（不早于）",
+        "iat": "签发时间",
+        "jti": "JWT ID",
+        "scope": "权限范围",
+        "alg": "签名算法",
+        "typ": "令牌类型"
+      },
+      "rawPayloadLabel": "原始 Payload JSON："
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "rsa-key-pair-generator": {
+      "title": "RSA key pair generator",
+      "description": "Generate an RSA public / private key pair locally in your browser, exported as PEM (public key as X.509 SubjectPublicKeyInfo, private key as PKCS#1).",
+      "configCardTitle": "Generation options",
+      "bitsLabel": "Key size (bits):",
+      "generateButton": "Generate key pair",
+      "generatingButton": "Generating…",
+      "bitsHint": "Any multiple of 8 between 256 and 16384; 2048 bits or more is recommended. Larger keys take longer to generate.",
+      "publicKeyLabel": "Public key",
+      "privateKeyLabel": "Private key",
+      "emptyResult": "The PEM output will appear here after you generate a key pair",
+      "errors": {
+        "invalidBits": "The key size must be a multiple of 8 between 256 and 16384",
+        "generateFailed": "Key pair generation failed, please try a smaller key size or another browser"
+      }
+    }
+  }
+}

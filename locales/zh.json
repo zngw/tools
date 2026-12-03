@@ -1,0 +1,122 @@
+{
+  "home": {
+    "title": "TOOLS",
+    "documentTitle": "Tools - 开发者在线工具箱",
+    "subtitle": "开发者在线工具箱",
+    "toggleMenu": "切换菜单",
+    "home": "主页",
+    "support": "支持本项目",
+    "buyMeACoffee": "赞赏",
+    "categories": {
+      "favoriteTools": "我的收藏",
+      "newestTools": "最新工具",
+      "allTools": "全部工具"
+    },
+    "nav": {
+      "github": "GitHub 仓库",
+      "githubRepository": "GitHub 仓库",
+      "about": "关于 Tools",
+      "aboutLabel": "关于",
+      "darkMode": "深色模式",
+      "lightMode": "浅色模式",
+      "mode": "颜色模式"
+    }
+  },
+  "footer": {
+    "copyright": "© {year} Tools"
+  },
+  "localeSelector": {
+    "placeholder": "选择语言"
+  },
+  "search": {
+    "label": "搜索工具",
+    "placeholder": "输入关键词搜索工具或命令…",
+    "noResults": "没有找到匹配的工具或命令",
+    "hints": "↑ ↓ 选择 · Enter 打开 · Esc 关闭",
+    "categories": {
+      "tools": "工具",
+      "actions": "操作",
+      "external": "外部链接",
+      "pages": "页面"
+    },
+    "options": {
+      "randomTool": {
+        "name": "随机工具",
+        "description": "从工具列表中随机打开一个。"
+      },
+      "toggleDarkMode": {
+        "name": "切换深色 / 浅色模式",
+        "description": "在深色与浅色主题之间切换。"
+      },
+      "github": {
+        "name": "GitHub 仓库",
+        "description": "查看本项目的源代码。"
+      },
+      "about": {
+        "name": "关于",
+        "description": "了解更多关于 Tools 的信息。"
+      }
+    }
+  },
+  "reward": {
+    "title": "请作者喝一杯咖啡",
+    "description": "如果这些工具对你有帮助，欢迎扫码赞赏支持。",
+    "wechat": "微信赞赏码",
+    "alipay": "支付宝收款码",
+    "hint": "打开对应的 App 扫一扫即可；保存图片后在 App 中识别同样可以。"
+  },
+  "about": {
+    "title": "关于 Tools",
+    "p1": "Tools 是一个开源的在线工具集合，为开发者与 IT 从业者提供实用、轻量、开箱即用的小工具。",
+    "p2": "所有工具全部在浏览器本地运行，数据不会上传到任何服务器，可以放心使用。",
+    "p3": "项目基于 Vue 3 + Naive UI + UnoCSS 构建，采用「工具注册表」架构：每个工具是一个独立目录，注册后即可自动生成路由、菜单入口与首页卡片。"
+  },
+  "404": {
+    "notFound": "404 页面不存在",
+    "sorry": "抱歉，您访问的页面不存在。",
+    "maybe": "它可能已被移动、删除，或者从未存在过。",
+    "backHome": "返回首页"
+  },
+  "favoriteButton": {
+    "add": "加入收藏",
+    "remove": "取消收藏"
+  },
+  "toolCard": {
+    "new": "新"
+  },
+  "copy": {
+    "copyToClipboard": "复制到剪贴板",
+    "copied": "已复制！"
+  },
+  "common": {
+    "inputPlaceholder": "输入内容",
+    "selectPlaceholder": "请选择",
+    "close": "关闭"
+  },
+  "tools": {
+    "categories": {
+      "converter": "转换器",
+      "crypto": "加密",
+      "web": "Web",
+      "development": "开发",
+      "text": "文本",
+      "network": "网络",
+      "math": "数学",
+      "measurement": "测量",
+      "data": "数据",
+      "images and videos": "图片与视频"
+    },
+    "base64-string-converter": {
+      "title": "Base64 编码/解码",
+      "description": "将文本编码为 Base64，或将 Base64 解码为文本（支持 UTF-8）。",
+      "encodeCardTitle": "文本 -> Base64",
+      "decodeCardTitle": "Base64 -> 文本",
+      "encodeLabel": "待编码文本：",
+      "decodeLabel": "待解码 Base64：",
+      "encodePlaceholder": "输入要编码的文本...",
+      "decodePlaceholder": "输入要解码的 Base64...",
+      "encodeError": "无法编码这段文本",
+      "decodeError": "这不是有效的 Base64 字符串"
+    }
+  }
+}
