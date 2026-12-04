@@ -1,2 +1,4 @@
-# SPA 路由回退：未命中的路径交给 index.html（History 模式）
-/*    /index.html   200
+# SPA 路由回退由 wrangler.toml 的 not_found_handling = "single-page-application" 处理。
+# 注意：Workers 静态资源会先执行本文件中的重定向（即使请求命中静态文件），
+# 因此不要在这里写 `/* /index.html 200`，否则 JS/CSS 也会被改写成 HTML。
+# 如需其它跳转，按 `源路径 目标路径 [状态码]` 逐行添加。
