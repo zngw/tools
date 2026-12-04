@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "json-minifier": {
+      "title": "JSON minifier",
+      "description": "Validate JSON in real time, strip whitespace and newlines outside strings, and minify it to a single line with before / after size.",
+      "inputCardTitle": "Original JSON",
+      "outputCardTitle": "Minified result",
+      "inputLabel": "Original JSON:",
+      "inputPlaceholder": "Paste the JSON to minify…",
+      "outputEmpty": "The minified result will appear here",
+      "compressButton": "Minify",
+      "clearButton": "Clear",
+      "valid": "Valid JSON",
+      "invalid": "Invalid JSON",
+      "stats": "{before} B → {after} B, saved {percent}%",
+      "hint": "Minification only removes whitespace outside strings and does not re-serialize: number literals, key order, duplicate keys and \\u escapes are preserved as-is. A leading BOM is stripped first."
+    }
+  }
+}

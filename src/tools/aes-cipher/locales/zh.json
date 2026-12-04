@@ -2,14 +2,14 @@
   "tools": {
     "aes-cipher": {
       "title": "AES 加密解密",
-      "description": "在浏览器本地完成 AES 对称加密与解密，支持 128 / 192 / 256 位密钥、ECB / CBC / CFB / OFB / CTR 模式、多种填充方式与 Hex / Base64 输出。",
+      "description": "在浏览器本地完成 AES 对称加密与解密，支持 128 / 192 / 256 位密钥、ECB / CBC / CFB / OFB / CTR 模式、多种填充方式，明文支持 UTF-8 / GBK 编码，密文支持 Base64 / Hex。",
       "encryptInputLabel": "明文（待加密文本）：",
       "decryptInputLabel": "密文（待解密文本）：",
       "encryptInputPlaceholder": "输入要加密的明文…",
-      "decryptInputPlaceholder": "粘贴要解密的密文（格式需与上方输出格式一致）…",
+      "decryptInputPlaceholder": "粘贴要解密的密文（格式需与上方「输入格式」一致）…",
       "encryptOutputLabel": "加密结果：",
       "decryptOutputLabel": "解密结果：",
-      "charsetLabel": "字符集：",
+      "inputFormatLabel": "输入格式：",
       "modeLabel": "模式：",
       "paddingLabel": "填充：",
       "keySizeLabel": "密钥长度：",
@@ -23,7 +23,7 @@
       "decrypt": "解密",
       "encryptError": "加密失败：请检查密钥、IV 与填充方式（NoPadding 要求文本长度是分组长度的整数倍）",
       "decryptError": "解密失败：密文格式不正确，或密钥 / IV / 模式 / 填充与加密时不一致",
-      "notes": "说明：密钥与 IV 先按所选字符集编码，长度不足时以 0x00 填充，超出部分直接忽略（AES 分组 16 字节，密钥按所选长度取 16 / 24 / 32 字节，IV 16 字节）。加密与解密都作用于左侧输入框，结果显示在右侧输出框；解密时请把密文粘贴到左侧。全部计算在浏览器本地完成，数据不会上传。",
+      "notes": "说明：「输入格式」与「输出格式」会随加密 / 解密互换——加密时「输入格式」是明文编码（UTF-8 / GBK）、「输出格式」是密文格式（Base64 / Hex）；解密时「输入格式」选密文格式、「输出格式」选明文编码。密钥与 IV 固定按 UTF-8 编码，长度不足时以 0x00 填充、超出截断（AES 密钥按所选长度取 16 / 24 / 32 字节，IV 16 字节）。全部计算在浏览器本地完成，数据不会上传。",
       "options": {
         "mode": {
           "ECB": "ECB（电子密码本）",
@@ -40,18 +40,18 @@
           "Iso10126": "Iso10126",
           "NoPadding": "NoPadding（不填充）"
         },
-        "charset": {
+        "textCharset": {
           "utf8": "UTF-8",
-          "latin1": "ISO-8859-1"
+          "gbk": "GBK"
         },
         "keySize": {
           "bits128": "128 位（16 字节）",
           "bits192": "192 位（24 字节）",
           "bits256": "256 位（32 字节）"
         },
-        "outputFormat": {
-          "hex": "Hex（十六进制）",
-          "base64": "Base64"
+        "cipherFormat": {
+          "base64": "Base64",
+          "hex": "Hex（十六进制）"
         }
       }
     }

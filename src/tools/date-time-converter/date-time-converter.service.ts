@@ -12,6 +12,9 @@ const UNIX_TIMESTAMP_REGEX = /^\d{1,10}$/;
 const MONGO_OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
 const EXCEL_REGEX = /^-?\d+(\.\d+)?$/;
 const ISO_9075_REGEX = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(\.\d{1,6})?(Z|[+-]\d{2}:?\d{2})?$/;
+const ISO_8601_LIKE_REGEX = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/i;
+const RFC_7231_REGEX = /^[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+const DECIMAL_REGEX = /^-?\d+\.\d+$/;
 
 function padNumber(value: number, length = 2): string {
   return String(value).padStart(length, '0');
@@ -107,3 +110,57 @@ export const dateFormats: DateTimeFormatDefinition[] = [
     format: date => String(date.getTime() / 86400000 + 25569),
   },
 ];
+
+/**
+ * 根据输入字符串猜测最可能的时间格式（只在页面自动切换「输入格式」时使用）。
+ * 优先匹配特征明显的格式，数值再按位数区分秒 / 毫秒 / Excel 序列号，最后才回退到 Date.parse。
+ */
+export function detectDateTimeFormatKey(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  if (MONGO_OBJECT_ID_REGEX.test(trimmed)) {
+    return 'mongoObjectId';
+  }
+
+  if (ISO_8601_LIKE_REGEX.test(trimmed)) {
+    if (trimmed.includes('T')) {
+      return /(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed) ? 'rfc3339' : 'iso8601';
+    }
+    // 年-月-日 时:分:秒（用空格分隔）按 ISO 9075 处理，纯日期按 ISO 8601
+    return trimmed.includes(' ') ? 'iso9075' : 'iso8601';
+  }
+
+  if (RFC_7231_REGEX.test(trimmed)) {
+    return 'rfc7231';
+  }
+
+  if (/\bUTC$/i.test(trimmed)) {
+    return 'utc';
+  }
+
+  if (DECIMAL_REGEX.test(trimmed) || trimmed.startsWith('-')) {
+    return 'excel';
+  }
+
+  if (/^\d+$/.test(trimmed)) {
+    if (trimmed.length === 13 || trimmed.length === 11 || trimmed.length === 12) {
+      return 'timestamp';
+    }
+
+    // 5 位整数更可能是 Excel 序列号（20000 ~ 60000 覆盖 1954 ~ 2064）
+    if (trimmed.length === 5) {
+      const serial = Number(trimmed);
+      if (serial >= 20000 && serial <= 60000) {
+        return 'excel';
+      }
+    }
+
+    return trimmed.length <= 10 ? 'unixTimestamp' : 'timestamp';
+  }
+
+  // 其余能交给 Date.parse 的，按 JS locale 字符串处理
+  return parseDateParsable(trimmed) ? 'jsLocale' : null;
+}

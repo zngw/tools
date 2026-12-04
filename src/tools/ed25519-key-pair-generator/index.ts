@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./ed25519-key-pair-generator.vue'),
   icon: IconFingerprint,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });

@@ -61,7 +61,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <div class="footer">
           <div>
-            Tools v{{ version }}
+            Z-TOOLS {{ version }}
           </div>
           <div>
             {{ $t('footer.copyright', { year: new Date().getFullYear() }) }}
@@ -93,7 +93,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <NavbarButtons v-if="!styleStore.isSmallScreen" />
 
-        <RewardButton />
+        <RewardButton v-if="config.app.showRewardButton" />
       </div>
       <slot />
     </template>

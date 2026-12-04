@@ -1,14 +1,14 @@
 {
   "tools": {
     "md5-encryption": {
-      "title": "MD5 加密",
-      "description": "在线 MD5 加密工具，一次算出 32 位大写、32 位小写、16 位大写、16 位小写四种 MD5 结果，全程在浏览器本地计算。",
-      "inputCardTitle": "待加密内容",
-      "inputLabel": "请输入需要加密的内容：",
-      "inputPlaceholder": "请把你需要加密的内容粘贴在这里",
-      "encryptButton": "加密",
+      "title": "MD5 计算工具",
+      "description": "在线 MD5 计算工具，一次算出 32 位大写、32 位小写、16 位大写、16 位小写四种 MD5 结果，全程在浏览器本地计算。",
+      "inputCardTitle": "待计算内容",
+      "inputLabel": "请输入需要计算的内容：",
+      "inputPlaceholder": "请把你需要计算的内容粘贴在这里",
+      "encryptButton": "计算",
       "clearButton": "清空",
-      "resultsCardTitle": "加密结果",
+      "resultsCardTitle": "计算结果",
       "label32Upper": "32位[大]",
       "label32Lower": "32位[小]",
       "label16Upper": "16位[大]",
@@ -17,8 +17,8 @@
       "resultPlaceholder32Lower": "32位[小]的结果",
       "resultPlaceholder16Upper": "16位[大]的结果",
       "resultPlaceholder16Lower": "16位[小]的结果",
-      "emptyInput": "请先输入需要加密的内容",
-      "encryptError": "MD5 加密失败，请检查输入内容后重试",
+      "emptyInput": "请先输入需要计算的内容",
+      "encryptError": "MD5 计算失败，请检查输入内容后重试",
       "notes": "MD5 是一种常见的哈希算法（散列算法），能把任意长度的数据转换成一段固定长度的 128 位（16 字节）哈希值，通常显示为 32 位十六进制字符串。你可以把它理解为数据的“数字指纹”。",
       "securityNoteTitle": "安全提示",
       "securityNote": "MD5 已经被证实存在“碰撞攻击”漏洞（不同输入可能算出相同结果），而且现在算力很高，常见密码容易被查表或暴力破解。因此，它已经不适合用于密码存储、数字签名等高安全场景，现在通常会改用 HMAC、bcrypt 或 Argon2 等更安全的算法。"

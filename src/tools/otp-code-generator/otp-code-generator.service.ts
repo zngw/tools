@@ -118,14 +118,22 @@ export function generateBase32Secret(): string {
 }
 
 export function buildOtpAuthUri({ secret, issuer, account, algorithm, digits, period }: OtpUriOptions): string {
-  const label = encodeURIComponent(`${issuer}:${account}`);
+  const trimmedIssuer = issuer.trim();
+  const trimmedAccount = account.trim();
+  const label = [trimmedIssuer, trimmedAccount].filter(Boolean).join(':') || 'TOTP';
+  // 只编码各段内容，保留 issuer:account 之间的冒号，符合 Key Uri Format 惯例
+  const encodedLabel = label.split(':').map(segment => encodeURIComponent(segment)).join(':');
   const params = new URLSearchParams({
     secret: normalizeBase32(secret),
-    issuer,
     algorithm,
     digits: String(digits),
     period: String(period),
   });
 
-  return `otpauth://totp/${label}?${params.toString()}`;
+  // issuer 为空时不写空参数，扫描端会直接用 label 作为账户名
+  if (trimmedIssuer) {
+    params.set('issuer', trimmedIssuer);
+  }
+
+  return `otpauth://totp/${encodeURIComponent(label)}?${params.toString()}`;
 }

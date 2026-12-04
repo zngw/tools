@@ -2,7 +2,7 @@
   "tools": {
     "otp-code-generator": {
       "title": "OTP 动态口令生成器",
-      "description": "在线 TOTP 动态口令生成与校验工具，支持 Base32 密钥、6 / 7 / 8 位、SHA1 / SHA256 / SHA512，并可生成 otpauth:// 链接，全部在浏览器本地计算。",
+      "description": "在线 TOTP 动态口令生成工具，支持 Base32 密钥、6 / 7 / 8 位、SHA1 / SHA256 / SHA512，并生成 otpauth:// 二维码供验证器应用扫码导入，全部在浏览器本地计算。",
       "formCardTitle": "验证器参数",
       "secretLabel": "密钥（Base32）：",
       "secretPlaceholder": "粘贴你的 TOTP 密钥（Base32）...",
@@ -26,14 +26,8 @@
       "tokenCardTitle": "当前验证码",
       "copyButton": "复制验证码",
       "expiresIn": "{seconds} 秒后更新",
-      "uriCardTitle": "otpauth 链接",
-      "verifyCardTitle": "校验验证码",
-      "tokenPlaceholder": "输入要校验的验证码...",
-      "verifyButton": "校验",
-      "verifySuccess": "校验通过",
-      "verifyFailed": "校验失败",
-      "verifyError": "无法校验该验证码",
-      "emptyToken": "请输入要校验的验证码"
+      "qrCardTitle": "otpauth 链接二维码",
+      "qrPlaceholder": "密钥合法后在此显示二维码，可用验证器应用扫码导入"
     }
   }
 }

@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./jwt-parser.vue'),
   icon: IconBraces,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });

@@ -200,11 +200,11 @@ function useGeneratedKeys() {
             <div>
               {{ $t('tools.ed25519-key-pair-generator.signatureLabel') }}
             </div>
-            <TextareaCopyable :value="signResult.base64" language="txt" />
+            <TextareaCopyable :value="signResult.base64" language="txt" wrap />
             <div>
               {{ $t('tools.ed25519-key-pair-generator.signatureHexLabel') }}
             </div>
-            <InputCopyable :value="signResult.hex" />
+            <TextareaCopyable :value="signResult.hex" language="txt" wrap />
           </template>
 
           <n-alert v-if="verifyError" type="error">

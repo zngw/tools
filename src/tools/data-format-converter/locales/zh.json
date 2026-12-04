@@ -1,0 +1,29 @@
+{
+  "tools": {
+    "data-format-converter": {
+      "title": "JSON/YAML/TOML 互转",
+      "description": "在 JSON、YAML 与 TOML 之间实时互转，支持任意源格式与目标格式组合，全部在浏览器本地完成。",
+      "sourceFormatLabel": "输入格式",
+      "targetFormatLabel": "输出格式",
+      "swapButton": "交换",
+      "inputCardTitle": "输入",
+      "outputCardTitle": "输出",
+      "inputLabel": "待转换内容：",
+      "inputPlaceholder": "粘贴 JSON / YAML / TOML 内容…",
+      "outputEmpty": "转换结果会显示在这里",
+      "hint": "转换以 JavaScript 对象为中间表示：JSON 可表示任意值，YAML 支持对象与数组，TOML 的根节点必须是对象且不支持 null；TOML 中的日期时间会以原生日期形式保留。",
+      "formats": {
+        "json": "JSON",
+        "yaml": "YAML",
+        "toml": "TOML"
+      },
+      "errors": {
+        "parseFailed": "{format} 解析失败：{message}",
+        "serializeFailed": "无法生成 {format}：{message}",
+        "tomlRootNotObject": "TOML 的根节点必须是对象（键值对），无法表示根数组或标量",
+        "tomlNullUnsupported": "TOML 不支持 null，请先移除值为 null 的字段",
+        "unknown": "转换失败，请检查输入内容"
+      }
+    }
+  }
+}

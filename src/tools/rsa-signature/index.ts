@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./rsa-signature.vue'),
   icon: IconCertificate,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });

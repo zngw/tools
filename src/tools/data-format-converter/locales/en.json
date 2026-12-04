@@ -1,0 +1,29 @@
+{
+  "tools": {
+    "data-format-converter": {
+      "title": "JSON/YAML/TOML converter",
+      "description": "Convert between JSON, YAML and TOML in real time, in any source / target combination, entirely in your browser.",
+      "sourceFormatLabel": "Input format",
+      "targetFormatLabel": "Output format",
+      "swapButton": "Swap",
+      "inputCardTitle": "Input",
+      "outputCardTitle": "Output",
+      "inputLabel": "Content to convert:",
+      "inputPlaceholder": "Paste JSON / YAML / TOML here…",
+      "outputEmpty": "The converted result will appear here",
+      "hint": "Conversion goes through a JavaScript object: JSON can represent any value, YAML supports objects and arrays, and TOML requires an object at the root and does not support null. TOML dates and times are kept as native date values.",
+      "formats": {
+        "json": "JSON",
+        "yaml": "YAML",
+        "toml": "TOML"
+      },
+      "errors": {
+        "parseFailed": "Failed to parse {format}: {message}",
+        "serializeFailed": "Unable to generate {format}: {message}",
+        "tomlRootNotObject": "The TOML root must be an object (key/value pairs); root arrays or scalars cannot be represented",
+        "tomlNullUnsupported": "TOML does not support null. Remove any fields whose value is null first",
+        "unknown": "Conversion failed, please check the input"
+      }
+    }
+  }
+}

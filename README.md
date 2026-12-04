@@ -1,6 +1,6 @@
 <div align="center">
 
-# TOOLS · 开发者在线工具箱
+# Z-TOOLS · 开发者在线工具箱
 
 一个开箱即用的网页工具箱，收集开发者日常会用到的小工具。
 所有计算都在**浏览器本地**完成，输入的内容不会发送到任何服务器。
@@ -11,7 +11,7 @@
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6.svg)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)
-![tools](https://img.shields.io/badge/tools-13-2080f0.svg)
+![tools](https://img.shields.io/badge/tools-17-2080f0.svg)
 
 </div>
 
@@ -20,7 +20,7 @@
 <details>
 <summary>English summary</summary>
 
-A self-hosted, privacy-first collection of 13 developer utilities (crypto, converters, web).
+A self-hosted, privacy-first collection of 17 developer utilities (crypto, converters, web).
 Everything runs locally in the browser — no data ever leaves your machine.
 Built with Vue 3 + TypeScript + Vite + Naive UI, bilingual UI (中文 / English), light & dark themes.
 Structure and visual style are inspired by [it-tools](https://github.com/CorentinTh/it-tools).
@@ -31,17 +31,17 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 | 首页（浅色） | 首页（暗色） |
 | :---: | :---: |
-| ![首页（浅色）](./public/screenshots/home-light.png) | ![首页（暗色）](./public/screenshots/home-dark.png) |
+| ![首页（浅色）](./screenshots/home-light.png) | ![首页（暗色）](./screenshots/home-dark.png) |
 
 ### 工具页面
 
 | Base64 编码/解码（左右分栏） | AES 加密解密（三栏） | URL 编码/解码 |
 | :---: | :---: | :---: |
-| ![Base64 编码/解码](./public/screenshots/tool-base64.png) | ![AES 加密解密](./public/screenshots/tool-aes.png) | ![URL 编码/解码](./public/screenshots/tool-url.png) |
+| ![Base64 编码/解码](./screenshots/tool-base64.png) | ![AES 加密解密](./screenshots/tool-aes.png) | ![URL 编码/解码](./screenshots/tool-url.png) |
 
 | JWT 解析器 | OTP 动态口令生成器 | 日期时间转换器（English 界面） |
 | :---: | :---: | :---: |
-| ![JWT 解析器](./public/screenshots/tool-jwt.png) | ![OTP 动态口令生成器](./public/screenshots/tool-otp.png) | ![日期时间转换器](./public/screenshots/tool-datetime.png) |
+| ![JWT 解析器](./screenshots/tool-jwt.png) | ![OTP 动态口令生成器](./screenshots/tool-otp.png) | ![日期时间转换器](./screenshots/tool-datetime.png) |
 
 > 截图取自 `pnpm dev` 起的本地实例，1280 px 宽视口、2x 缩放，未做任何修饰。
 
@@ -57,28 +57,31 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 ## 内置工具
 
-共 13 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
+共 17 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
 
 ### 加密（Crypto）
 
 | 工具 | 说明 |
 | --- | --- |
-| [MD5 加密](src/tools/md5-encryption/) | 一次算出 32 位大写 / 32 位小写 / 16 位大写 / 16 位小写四种结果，页面下方附 MD5 原理说明与「不适合密码存储」的安全提示 |
-| [HMAC 生成器](src/tools/hmac-generator/) | 内容与密钥支持 String / Hex / Base64，字符集 UTF-8 / ISO-8859-1，算法可选 MD5、SHA1、SHA256、SHA384、SHA512 |
-| [DES / 3DES 加密解密](src/tools/des-cipher/) | DES / 3DES，ECB / CBC / CFB / OFB / CTR 模式，PKCS7 / PKCS5 / ZeroPadding / AnsiX923 / Iso10126 / NoPadding 填充，Hex / Base64 输出 |
-| [AES 加密解密](src/tools/aes-cipher/) | 128 / 192 / 256 位密钥，模式与填充同上，明文 / 参数 / 结果三栏布局 |
-| [RSA 加密/解密](src/tools/rsa-cipher/) | PEM 密钥（PKCS#1 / PKCS#8），PKCS1 v1.5 与 OAEP 填充，UTF-8 / ISO-8859-1，Hex / Base64 输出，超长文本可分段 |
-| [RSA 签名/验签](src/tools/rsa-signature/) | 私钥签名、公钥验签（SHA1 / SHA256 / SHA384 / SHA512，PKCS#1 v1.5），另提供「私钥加密 → 公钥解密」 |
-| [RSA 密钥对生成](src/tools/rsa-key-pair-generator/) | 256 ~ 16384 位（须为 8 的倍数），输出公钥 / 私钥 PEM，生成过程放在 Web Worker 里避免卡界面 |
+| [MD5 计算工具](src/tools/md5-encryption/) | 一次算出 32 位大写 / 32 位小写 / 16 位大写 / 16 位小写四种结果，页面下方附 MD5 原理说明与「不适合密码存储」的安全提示 |
+| [HMAC 计算工具](src/tools/hmac-generator/) | 左栏参数右栏结果，内容与密钥支持 String / Hex / Base64，字符集 UTF-8 / GBK / ISO-8859-1，算法可选 MD5、SHA1、SHA256、SHA384、SHA512 |
+| [DES / 3DES 加密解密](src/tools/des-cipher/) | DES / 3DES，ECB / CBC / CFB / OFB / CTR 模式，PKCS7 / PKCS5 / ZeroPadding / AnsiX923 / Iso10126 / NoPadding 填充，明文 UTF-8 / GBK、密文 Base64 / Hex |
+| [AES 加密解密](src/tools/aes-cipher/) | 128 / 192 / 256 位密钥，模式与填充同上，明文支持 UTF-8 / GBK、密文支持 Base64 / Hex |
+| [RSA 加密/解密](src/tools/rsa-cipher/) | PEM 密钥（PKCS#1 / PKCS#8），PKCS1 v1.5 与 OAEP 填充，UTF-8 / GBK / ISO-8859-1，Hex / Base64 输出，超长文本可分段 |
+| [RSA 签名/验签](src/tools/rsa-signature/) | 私钥签名、公钥验签（SHA1 / SHA256 / SHA384 / SHA512，PKCS#1 v1.5） |
+| [RSA 密钥对生成](src/tools/rsa-key-pair-generator/) | 1024 / 2048 / 3072 / 4096 位可选，输出公钥 / 私钥 PEM，生成过程放在 Web Worker 里避免卡界面 |
 | [Ed25519 密钥对生成](src/tools/ed25519-key-pair-generator/) | 固定 32 字节密钥，输出 PEM / Hex / Base64，并支持签名与验签 |
-| [OTP 动态口令生成器](src/tools/otp-code-generator/) | TOTP，Base32 密钥，可配位数（6 / 7 / 8）、周期与算法（SHA1 / SHA256 / SHA512），带倒计时进度、`otpauth://` 链接与验证码校验 |
+| [OTP 动态口令生成器](src/tools/otp-code-generator/) | TOTP，Base32 密钥，可配位数（6 / 7 / 8）、周期与算法（SHA1 / SHA256 / SHA512），带倒计时进度与可扫码导入的 `otpauth://` 二维码 |
 
 ### 转换器（Converter）
 
 | 工具 | 说明 |
 | --- | --- |
 | [Base64 编码/解码](src/tools/base64-string-converter/) | 左右分栏，文本 ↔ Base64 双向同时展示，支持 UTF-8 |
-| [日期时间转换器](src/tools/date-time-converter/) | 10 种格式互转：本地化字符串、ISO 8601、ISO 9075、RFC 3339、RFC 7231、Unix 秒、毫秒时间戳、UTC、Mongo ObjectID、Excel 序列值 |
+| [日期时间转换器](src/tools/date-time-converter/) | 10 种格式互转：本地化字符串、ISO 8601、ISO 9075、RFC 3339、RFC 7231、Unix 秒、毫秒时间戳、UTC、Mongo ObjectID、Excel 序列值；输入时自动识别并切换输入格式 |
+| [JSON/YAML/TOML 互转](src/tools/data-format-converter/) | 任意源格式与目标格式实时互转，支持交换输入输出，TOML 根节点与 null 限制会给出明确错误提示 |
+| [JSON/YAML/TOML 验证](src/tools/data-format-validator/) | 实时校验语法并显示行列位置与代码片段，一键按 2 空格缩进美化；YAML 保留注释与多文档结构 |
+| [JSON 压缩](src/tools/json-minifier/) | 实时校验语法，删除字符串外的空白与换行压缩成单行，并显示压缩前后体积；不改变数字写法、键顺序与转义 |
 
 ### Web
 
@@ -86,6 +89,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 | --- | --- |
 | [URL 编码/解码](src/tools/url-encoder/) | `encodeURIComponent` / `encodeURI` / `escape` 及对应解码，编码解码两卡并排 |
 | [JWT 解析器](src/tools/jwt-parser/) | 解析 Header 与 Payload，标注标准声明含义、时间类声明转可读日期、是否过期 |
+| [SSL 证书检测](src/tools/ssl-certificate-checker/) | 粘贴或上传 PEM / CRT / CER / DER 证书，离线解析主体、颁发者、有效期、SAN、密钥用途与指纹，并检查域名是否被证书覆盖 |
 
 ## 快速开始
 
@@ -101,6 +105,20 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 
 用 npm / yarn 也可以，把 `pnpm` 换成对应命令即可。
 
+## 环境变量
+
+把 `.env.example` 复制为 `.env`（`.env` 已在 `.gitignore` 中，不会提交），按需修改；`pnpm dev` / `pnpm build` 会自动读取。
+
+| 变量 | 说明 | 默认 |
+| --- | --- | --- |
+| `VITE_SHOW_REWARD_BUTTON` | 是否显示顶部「赞赏」按钮，`true` / `1` / `yes` / `on` 开启 | 不显示 |
+| `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
+| `GIT_VERSION` | 覆盖侧边栏底部的编译期 git 版本号 | 自动读取 `git describe` |
+
+部署到 Cloudflare Pages、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
+
+> 只有 `VITE_` 前缀的变量会暴露给浏览器端代码；`BASE_URL`、`GIT_VERSION` 只在构建阶段使用。
+
 ## 技术栈
 
 - [Vue 3](https://vuejs.org/) + TypeScript + [Vite](https://vitejs.dev/)
@@ -114,6 +132,8 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 - [node-forge](https://github.com/digitalbazaar/forge) RSA 加解密、签名与密钥对生成
 - [@noble/curves](https://github.com/paulmillr/noble-curves) + [@noble/hashes](https://github.com/paulmillr/noble-hashes) Ed25519 与 TOTP
 - [jwt-decode](https://github.com/auth0/jwt-decode) JWT 解析
+- [@peculiar/x509](https://github.com/PeculiarVentures/x509) X.509 证书解析（含 EC 证书），[reflect-metadata](https://github.com/rbuckton/reflect-metadata) 为其依赖注入提供元数据支持
+- [yaml](https://eemeli.org/yaml/) + [smol-toml](https://github.com/squirrelchat/smol-toml) YAML / TOML 解析与序列化
 - [@vueuse/core](https://vueuse.org/) 组合式工具集、[Tabler Icons](https://github.com/tabler/tabler-icons) 图标
 
 加解密类库体积较大且只有部分工具用到，构建时通过 `manualChunks` 单独拆成 `vendor-crypto` chunk（约 400 kB，gzip 119 kB），只有打开相关工具才会加载。
@@ -247,11 +267,12 @@ export const toolsByCategory: ToolCategory[] = [
 
 `src/config.ts`：
 
-- `app.version` —— 侧边栏底部显示的版本号
-- `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
+- `app.version` —— 侧边栏底部显示的版本号，构建时由 `git describe --tags --always --dirty` 注入，可用 `GIT_VERSION` 覆盖
+- `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 或 `.env` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
+- `app.showRewardButton` —— 是否显示顶部「赞赏」按钮，由 `VITE_SHOW_REWARD_BUTTON` 控制，默认关闭
 - `links.github` —— 顶栏 GitHub 按钮与命令面板「GitHub 仓库」命令跳转的地址，改自己仓库只需改这一处
 
-顶栏「赞赏」按钮弹出二维码窗口，图片放在 `public/reward-wepay.png`（微信）与 `public/reward-alipay.png`（支付宝），组件为 `src/components/RewardButton.vue`，文案在语言包的 `reward.*`。不需要就直接删掉 `NavbarButtons.vue` 里的 `<RewardButton />` 与这两张图。
+顶栏「赞赏」按钮弹出二维码窗口，图片放在 `public/reward-wepay.png`（微信）与 `public/reward-alipay.png`（支付宝），组件为 `src/components/RewardButton.vue`，文案在语言包的 `reward.*`。默认不显示，设置 `VITE_SHOW_REWARD_BUTTON=true` 开启；条件渲染在 `src/layouts/base.layout.vue`。
 
 ## 构建与部署
 
@@ -263,7 +284,7 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` 是纯静态文件，扔到任意静态托管（Nginx、Caddy、Vercel、Netlify、Cloudflare Pages、对象存储）即可。
+`dist/` 是纯静态文件，扔到任意静态托管（Nginx、Caddy、Vercel、Netlify、Cloudflare Pages、对象存储）即可。Cloudflare Pages / 阿里云 ESA Pages 构建时，在平台设置 `VITE_SHOW_REWARD_BUTTON`、`BASE_URL` 等环境变量即可，无需提交 `.env`。
 
 路由用的是 History 模式，需要把未命中的路径回退到 `index.html`：
 
@@ -290,7 +311,7 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 
 - **OAEP 参数**：使用 SHA-256 摘要 + MGF1(SHA-1)，等价于 Java 的 `OAEPWithSHA-256AndMGF1Padding` 默认配置；与 OpenSSL / Node 的 `oaepHash: 'sha256'`（MGF1 也用 SHA-256）**不互通**，跨端请两端选同一套参数。
 - **分段模式**是 it-tools 风格的分块约定（按 `密钥长度 - 填充开销` 切块），不是标准方案，只适合与本工具或同类实现互通；长文本才需要开启。
-- **DES / AES 的密钥与 IV** 按所选字符集编码后，不足分组长度补 `0x00`、超出则截断；加解密两端必须使用相同的模式、填充与字符集。
+- **DES / AES 的密钥与 IV** 固定按 UTF-8 编码；不足分组长度补 `0x00`、超出则截断。加解密两端必须使用相同的模式、填充与明文编码；两个页面的「输入格式」与「输出格式」都会随加密 / 解密自动互换。
 - `NoPadding` 不处理非整数倍分组的尾部字节（crypto-js 的已知行为），无填充时请保证明文长度对齐。
 - 加密强度取决于浏览器环境，敏感密钥请勿在生产环境用网页生成、复制、粘贴。
 

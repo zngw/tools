@@ -1,6 +1,7 @@
 import { md, pki, util } from 'node-forge';
+import { bytesToText, textToBytes } from '@/utils/text-charset';
 
-export type RsaCipherCharset = 'utf-8' | 'iso-8859-1';
+export type RsaCipherCharset = 'utf-8' | 'gbk' | 'iso-8859-1';
 export type RsaCipherMode = 'normal' | 'segmented';
 export type RsaCipherPadding = 'pkcs1' | 'oaep';
 export type RsaCipherOutputFormat = 'base64' | 'hex';
@@ -63,10 +64,31 @@ function maxChunkLength(keyBytes: number, padding: RsaCipherPadding): number {
     : keyBytes - 2 * OAEP_HASH_LENGTH - 2;
 }
 
+/** number[] 字节 -> forge 使用的二进制字符串 */
+function bytesToBinary(bytes: number[]): string {
+  let result = '';
+  const chunkSize = 0x8000;
+
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    result += String.fromCharCode(...bytes.slice(i, i + chunkSize));
+  }
+
+  return result;
+}
+
+/** forge 的二进制字符串 -> number[] 字节 */
+function binaryToBytes(binary: string): number[] {
+  return Array.from(binary, char => char.charCodeAt(0));
+}
+
 /** forge 处理的是「二进制字符串」，这里按字符集把用户文本转成字节 */
 function encodeContent(content: string, charset: RsaCipherCharset): string {
   if (charset === 'utf-8') {
     return util.encodeUtf8(content);
+  }
+
+  if (charset === 'gbk') {
+    return bytesToBinary(textToBytes(content, 'GBK'));
   }
 
   // ISO-8859-1：每个字符必须落在单字节范围内
@@ -80,7 +102,15 @@ function encodeContent(content: string, charset: RsaCipherCharset): string {
 }
 
 function decodeContent(bytes: string, charset: RsaCipherCharset): string {
-  return charset === 'utf-8' ? util.decodeUtf8(bytes) : bytes;
+  if (charset === 'utf-8') {
+    return util.decodeUtf8(bytes);
+  }
+
+  if (charset === 'gbk') {
+    return bytesToText(binaryToBytes(bytes), 'GBK');
+  }
+
+  return bytes;
 }
 
 function formatCipher(cipherBytes: string, outputFormat: RsaCipherOutputFormat): string {

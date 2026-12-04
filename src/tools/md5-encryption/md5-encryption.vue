@@ -35,16 +35,18 @@ function clearAll() {
 
 <template>
   <div w-full>
-    <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
-      <c-card :title="$t('tools.md5-encryption.inputCardTitle')">
-        <c-input-text
-          v-model:value="textInput"
-          multiline
-          raw-text
-          rows="12"
-          :label="$t('tools.md5-encryption.inputLabel')"
-          :placeholder="$t('tools.md5-encryption.inputPlaceholder')"
-        />
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <c-card class="flex flex-col" :title="$t('tools.md5-encryption.inputCardTitle')">
+        <div>
+          <c-input-text
+            v-model:value="textInput"
+            multiline
+            raw-text
+            rows="10"
+            :label="$t('tools.md5-encryption.inputLabel')"
+            :placeholder="$t('tools.md5-encryption.inputPlaceholder')"
+          />
+        </div>
 
         <n-divider />
 

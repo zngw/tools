@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./aes-cipher.vue'),
   icon: IconLockKey,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });

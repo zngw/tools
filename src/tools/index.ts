@@ -9,8 +9,12 @@ import { tool as rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { tool as ed25519KeyPairGenerator } from './ed25519-key-pair-generator';
 import { tool as otpCodeGenerator } from './otp-code-generator';
 import { tool as dateTimeConverter } from './date-time-converter';
+import { tool as dataFormatConverter } from './data-format-converter';
+import { tool as dataFormatValidator } from './data-format-validator';
+import { tool as jsonMinifier } from './json-minifier';
 import { tool as urlEncoder } from './url-encoder';
 import { tool as jwtParser } from './jwt-parser';
+import { tool as sslCertificateChecker } from './ssl-certificate-checker';
 import type { ToolCategory } from './tools.types';
 
 // 工具注册表：新增工具时在这里注册即可，
@@ -33,11 +37,11 @@ export const toolsByCategory: ToolCategory[] = [
   },
   {
     name: 'Converter',
-    components: [base64StringConverter, dateTimeConverter],
+    components: [base64StringConverter, dateTimeConverter, dataFormatConverter, dataFormatValidator, jsonMinifier],
   },
   {
     name: 'Web',
-    components: [urlEncoder, jwtParser],
+    components: [urlEncoder, jwtParser, sslCertificateChecker],
   },
 ];
 

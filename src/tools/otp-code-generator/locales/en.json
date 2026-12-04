@@ -2,7 +2,7 @@
   "tools": {
     "otp-code-generator": {
       "title": "OTP code generator",
-      "description": "Online TOTP generator and validator: create time-based one-time passwords from a Base32 secret, with 6 to 8 digits, SHA1 / SHA256 / SHA512 and an otpauth:// URI. Everything runs locally in your browser.",
+      "description": "Online TOTP generator: create time-based one-time passwords from a Base32 secret with 6 to 8 digits and SHA1 / SHA256 / SHA512, plus an otpauth:// QR code you can scan into an authenticator app. Everything runs locally in your browser.",
       "formCardTitle": "Authenticator settings",
       "secretLabel": "Secret (Base32):",
       "secretPlaceholder": "Paste your TOTP secret (Base32)...",
@@ -26,14 +26,8 @@
       "tokenCardTitle": "Current code",
       "copyButton": "Copy the code",
       "expiresIn": "Renews in {seconds}s",
-      "uriCardTitle": "otpauth URI",
-      "verifyCardTitle": "Validate a code",
-      "tokenPlaceholder": "Enter the code to validate...",
-      "verifyButton": "Validate",
-      "verifySuccess": "The code is valid",
-      "verifyFailed": "The code is invalid",
-      "verifyError": "Unable to validate this code",
-      "emptyToken": "Please enter the code you want to validate"
+      "qrCardTitle": "otpauth QR code",
+      "qrPlaceholder": "The QR code appears here once the secret is valid; scan it with an authenticator app"
     }
   }
 }

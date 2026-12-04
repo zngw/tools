@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "TOOLS",
-    "documentTitle": "Tools - Handy online tools for developers",
+    "title": "Z-TOOLS",
+    "documentTitle": "Z-TOOLS - Handy online tools for developers",
     "subtitle": "Handy online tools for developers",
     "toggleMenu": "Toggle menu",
     "home": "Home",
@@ -9,7 +9,6 @@
     "buyMeACoffee": "Sponsor",
     "categories": {
       "favoriteTools": "Your favorite tools",
-      "newestTools": "Newest tools",
       "allTools": "All tools"
     },
     "nav": {
@@ -23,7 +22,7 @@
     }
   },
   "footer": {
-    "copyright": "© {year} Tools"
+    "copyright": "© 2026 - {year} 过客"
   },
   "localeSelector": {
     "placeholder": "Select a language"
@@ -80,9 +79,6 @@
   "favoriteButton": {
     "add": "Add to favorites",
     "remove": "Remove from favorites"
-  },
-  "toolCard": {
-    "new": "New"
   },
   "copy": {
     "copyToClipboard": "Copy to clipboard",

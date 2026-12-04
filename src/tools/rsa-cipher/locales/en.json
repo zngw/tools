@@ -2,13 +2,14 @@
   "tools": {
     "rsa-cipher": {
       "title": "RSA encrypt / decrypt",
-      "description": "Encrypt text with an RSA public key and decrypt it with the private key. Supports PKCS#1 v1.5 and OAEP padding, segmented mode and Base64 / hex output, all running locally in your browser.",
+      "description": "Encrypt text with an RSA public key and decrypt it with the private key. Supports PKCS#1 v1.5 and OAEP padding, UTF-8 / GBK / ISO-8859-1 charsets, segmented mode and Base64 / hex output, all running locally in your browser.",
       "keyLabel": "PEM key:",
       "keyPlaceholder": "Paste an RSA public key (to encrypt) or private key (to decrypt), PKCS#1 or PKCS#8 PEM…",
       "contentLabel": "Content to encrypt or decrypt:",
       "contentPlaceholder": "Plain text when encrypting, the cipher text produced above when decrypting…",
       "charsetLabel": "Charset",
       "charsetUtf8": "UTF-8",
+      "charsetGbk": "GBK",
       "charsetIso88591": "ISO-8859-1",
       "modeLabel": "Mode",
       "modeNormal": "Normal",
@@ -31,7 +32,7 @@
         "invalidBase64": "The cipher text is not a valid Base64 string",
         "invalidHex": "The cipher text is not a valid hex string",
         "contentTooLong": "Content is too long for a single RSA block, switch to segmented mode or use a longer key",
-        "unsupportedCharset": "The content has characters outside ISO-8859-1, please use the UTF-8 charset",
+        "unsupportedCharset": "The content has characters outside ISO-8859-1, please use the UTF-8 or GBK charset",
         "encryptFailed": "Encryption failed, please check the key and the options",
         "decryptFailed": "Decryption failed, please check the key, the cipher text and that charset / mode / padding / output format match"
       }

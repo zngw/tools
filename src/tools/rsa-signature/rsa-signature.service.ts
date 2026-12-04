@@ -10,9 +10,7 @@ export type RsaSignatureErrorCode =
   | 'invalidPrivateKey'
   | 'invalidPublicKey'
   | 'invalidSignature'
-  | 'invalidCipher'
-  | 'signFailed'
-  | 'decryptFailed';
+  | 'signFailed';
 
 export class RsaSignatureError extends Error {
   code: RsaSignatureErrorCode;
@@ -37,22 +35,10 @@ export interface RsaVerifyParams {
   algorithm: RsaDigestAlgorithm
 }
 
-export interface RsaPublicDecryptParams {
-  publicKeyPem: string
-  cipher: string
-}
-
 export interface RsaSignatureResult {
   base64: string
   hex: string
 }
-
-// node-forge 的原始 RSA 公钥运算（pki.rsa.decrypt）没有写进 @types/node-forge，这里补一个本地声明
-interface RsaRawOperations {
-  decrypt: (data: string, key: pki.rsa.PublicKey, pub: boolean, messageLength: false) => string
-}
-
-const rsa = pki.rsa as unknown as RsaRawOperations;
 
 function createDigest(algorithm: RsaDigestAlgorithm): md.MessageDigest {
   if (algorithm === 'sha1') {
@@ -144,64 +130,5 @@ export function rsaVerify({ publicKeyPem, content, signature, algorithm }: RsaVe
   }
   catch {
     return false;
-  }
-}
-
-/** 去掉 PKCS#1 v1.5 的 0x00 0x01 0xFF.. 0x00（兼容 0x02 随机填充）前缀 */
-function stripPkcs1Padding(encoded: string): string {
-  const body = encoded.charCodeAt(0) === 0 ? encoded.slice(1) : encoded;
-  const blockType = body.charCodeAt(0);
-  if (blockType !== 1 && blockType !== 2) {
-    throw new RsaSignatureError('decryptFailed');
-  }
-
-  const data = body.slice(1);
-  const separator = data.indexOf('\u0000');
-  if (separator < 1 || separator === data.length - 1) {
-    throw new RsaSignatureError('decryptFailed');
-  }
-
-  if (blockType === 1) {
-    for (const byte of data.slice(0, separator)) {
-      if (byte.charCodeAt(0) !== 0xff) {
-        throw new RsaSignatureError('decryptFailed');
-      }
-    }
-  }
-
-  return data.slice(separator + 1);
-}
-
-/** 部分实现会把密文的前导 0x00 字节丢掉，这里补齐到密钥长度再运算 */
-function padToBlockSize(cipherBytes: string, blockSize: number): string {
-  if (cipherBytes.length >= blockSize || cipherBytes.length < blockSize - 8) {
-    return cipherBytes;
-  }
-  return '\u0000'.repeat(blockSize - cipherBytes.length) + cipherBytes;
-}
-
-/**
- * 公钥解密（对应「私钥加密、公钥解密」的用法）：
- * node-forge 的公钥对象上没有 decrypt 方法，这里用原始 RSA 公钥运算 + 手工去填充实现。
- */
-export function rsaDecryptWithPublicKey({ publicKeyPem, cipher }: RsaPublicDecryptParams): string {
-  const publicKey = readPublicKey(publicKeyPem);
-  const cipherBytes = decodeBase64(cipher, 'invalidCipher');
-  const blockSize = Math.ceil(publicKey.n.bitLength() / 8);
-
-  try {
-    const plain = stripPkcs1Padding(rsa.decrypt(padToBlockSize(cipherBytes, blockSize), publicKey, true, false));
-    try {
-      return util.decodeUtf8(plain);
-    }
-    catch {
-      return plain;
-    }
-  }
-  catch (error) {
-    if (error instanceof RsaSignatureError) {
-      throw error;
-    }
-    throw new RsaSignatureError('decryptFailed');
   }
 }

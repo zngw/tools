@@ -11,6 +11,9 @@ const props = withDefaults(
     disabled?: boolean
     clearable?: boolean
     searchable?: boolean
+    labelPosition?: 'top' | 'left'
+    labelWidth?: string
+    labelAlign?: 'left' | 'right'
   }>(),
   {
     value: null,
@@ -20,28 +23,33 @@ const props = withDefaults(
     disabled: false,
     clearable: true,
     searchable: false,
+    labelPosition: 'top',
+    labelWidth: 'auto',
+    labelAlign: 'left',
   },
 );
 const emit = defineEmits(['update:value']);
 
 const value = useVModel(props, 'value', emit);
 
-const { label, placeholder, options, disabled, clearable, searchable } = toRefs(props);
+const { label, placeholder, options, disabled, clearable, searchable, labelPosition, labelWidth, labelAlign } = toRefs(props);
 </script>
 
 <template>
-  <div class="c-select">
+  <div class="c-select" :class="{ 'label-left': labelPosition === 'left' }">
     <div v-if="label" class="label">
       {{ label }}
     </div>
-    <n-select
-      v-model:value="value"
-      :options="options"
-      :placeholder="placeholder"
-      :disabled="disabled"
-      :clearable="clearable"
-      :filterable="searchable"
-    />
+    <div class="select-wrapper">
+      <n-select
+        v-model:value="value"
+        :options="options"
+        :placeholder="placeholder"
+        :disabled="disabled"
+        :clearable="clearable"
+        :filterable="searchable"
+      />
+    </div>
   </div>
 </template>
 
@@ -51,6 +59,24 @@ const { label, placeholder, options, disabled, clearable, searchable } = toRefs(
 .c-select {
   .label {
     margin-bottom: 5px;
+  }
+
+  &.label-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    & > .label {
+      margin-bottom: 0;
+      flex: 0 0 v-bind('labelWidth');
+      text-align: v-bind('labelAlign');
+      padding-right: 12px;
+    }
+
+    & > .select-wrapper {
+      flex: 1 1 0;
+      min-width: 0;
+    }
   }
 
   :deep(.n-select) {

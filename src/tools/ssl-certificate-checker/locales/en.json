@@ -1,0 +1,103 @@
+{
+  "tools": {
+    "ssl-certificate-checker": {
+      "title": "SSL certificate checker",
+      "description": "Paste or upload a PEM / CRT / CER / DER certificate to inspect its subject, issuer, validity, SAN, key usages, fingerprints and more — entirely offline.",
+      "inputCardTitle": "Certificate input",
+      "selectFile": "Choose certificate file",
+      "clearButton": "Clear",
+      "inputLabel": "Certificate content (PEM / CRT / CER / DER):",
+      "inputPlaceholder": "Paste the certificate starting with -----BEGIN CERTIFICATE-----...",
+      "chainSelectLabel": "Viewing:",
+      "invalid": "Failed to parse certificate",
+      "invalidPem": "No valid certificate found. Make sure the content starts with -----BEGIN CERTIFICATE-----, or upload a .pem / .crt / .cer / .der file.",
+      "parsed": "{count} certificate(s) parsed",
+      "unnamed": "Unnamed certificate",
+      "overviewCardTitle": "Overview",
+      "status": {
+        "valid": "Valid",
+        "expired": "Expired",
+        "notYetValid": "Not yet valid",
+        "today": "Expires today",
+        "validDays": "Expires in {days} day(s)",
+        "expiredDays": "Expired {days} day(s) ago",
+        "startsIn": "Starts in {days} day(s)"
+      },
+      "fields": {
+        "subject": "Subject",
+        "issuer": "Issuer",
+        "commonName": "Common name (CN)",
+        "serialNumber": "Serial number",
+        "notBefore": "Not before",
+        "notAfter": "Not after",
+        "signatureAlgorithm": "Signature algorithm",
+        "publicKey": "Public key",
+        "basicConstraints": "Basic constraints",
+        "subjectKeyIdentifier": "Subject key identifier",
+        "authorityKeyIdentifier": "Authority key identifier",
+        "sha256Fingerprint": "SHA-256 fingerprint",
+        "sha1Fingerprint": "SHA-1 fingerprint",
+        "keyUsage": "Key usage",
+        "extendedKeyUsage": "Extended key usage",
+        "certificatePolicies": "Certificate policies"
+      },
+      "basicConstraints": {
+        "ca": "CA certificate",
+        "caPath": "CA certificate · path length {n}",
+        "leaf": "End-entity certificate (not a CA)"
+      },
+      "bits": "{n} bits",
+      "dnCardTitle": "Subject & issuer",
+      "sanCardTitle": "Subject alternative names (SAN)",
+      "sanEmpty": "No subject alternative names in this certificate",
+      "sanTypes": {
+        "dns": "DNS",
+        "ip": "IP",
+        "email": "Email",
+        "url": "URL",
+        "other": "Other"
+      },
+      "usageCardTitle": "Key usages & policies",
+      "usageEmpty": "Not specified by this certificate",
+      "keyUsages": {
+        "digitalSignature": "Digital signature",
+        "nonRepudiation": "Content commitment",
+        "keyEncipherment": "Key encipherment",
+        "dataEncipherment": "Data encipherment",
+        "keyAgreement": "Key agreement",
+        "keyCertSign": "Certificate signing",
+        "cRLSign": "CRL signing",
+        "encipherOnly": "Encipher only",
+        "decipherOnly": "Decipher only"
+      },
+      "extendedKeyUsages": {
+        "serverAuth": "TLS server authentication",
+        "clientAuth": "TLS client authentication",
+        "codeSigning": "Code signing",
+        "emailProtection": "Email protection",
+        "timeStamping": "Time stamping",
+        "ocspSigning": "OCSP signing",
+        "anyExtendedKeyUsage": "Any extended key usage",
+        "microsoftServerGatedCrypto": "Microsoft SGC",
+        "microsoftEncryptedFileSystem": "Microsoft EFS"
+      },
+      "certificatePolicies": {
+        "ev": "Extended validation (EV)",
+        "dv": "Domain validated (DV)",
+        "ov": "Organization validated (OV)",
+        "iv": "Individual validated (IV)"
+      },
+      "chainCardTitle": "Certificate chain ({count})",
+      "chainItem": "Certificate {index}",
+      "pemCardTitle": "Raw PEM",
+      "empty": "Parsed certificate details will appear here",
+      "domainLabel": "Domain match:",
+      "domainPlaceholder": "Enter a domain, e.g. example.com",
+      "domainMatch": "Matches {name}",
+      "domainIpMatch": "Matches IP {name}",
+      "domainNotMatch": "This certificate does not cover the domain",
+      "domainHint": "Enter a domain to check whether this certificate covers it. A wildcard covers exactly one label.",
+      "hint": "Everything is parsed locally in your browser; the certificate is never uploaded. Browsers cannot read a remote site's TLS certificate directly, so to inspect a website, export its certificate with the command below, then paste or upload it:"
+    }
+  }
+}

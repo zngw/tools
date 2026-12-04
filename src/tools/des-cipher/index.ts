@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./des-cipher.vue'),
   icon: IconLockAccess,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });

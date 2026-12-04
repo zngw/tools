@@ -2,14 +2,14 @@
   "tools": {
     "des-cipher": {
       "title": "DES / 3DES Cipher",
-      "description": "Encrypt and decrypt with DES or 3DES entirely in the browser, with ECB / CBC / CFB / OFB / CTR modes, several padding schemes and Hex / Base64 output.",
-      "encryptInputLabel": "Plaintext (text to encrypt):",
-      "decryptInputLabel": "Ciphertext (text to decrypt):",
+      "description": "Encrypt and decrypt with DES or 3DES entirely in the browser, with ECB / CBC / CFB / OFB / CTR modes, several padding schemes, UTF-8 / GBK plaintext and Hex / Base64 ciphertext.",
+      "encryptInputLabel": "Plaintext to encrypt:",
+      "decryptInputLabel": "Ciphertext to decrypt:",
       "encryptInputPlaceholder": "Enter the text to encrypt…",
-      "decryptInputPlaceholder": "Paste the ciphertext (must match the output format above)…",
+      "decryptInputPlaceholder": "Paste the ciphertext (must match the input format above)…",
       "encryptOutputLabel": "Encryption result:",
       "decryptOutputLabel": "Decryption result:",
-      "charsetLabel": "Charset:",
+      "inputFormatLabel": "Input format:",
       "algorithmLabel": "Algorithm:",
       "modeLabel": "Mode:",
       "paddingLabel": "Padding:",
@@ -18,12 +18,12 @@
       "keyPlaceholder": "Enter the key",
       "ivLabel": "IV:",
       "ivPlaceholder": "Enter the IV",
-      "ivDisabledHint": "ECB mode does not use an IV",
+      "ivDisabledHint": "Unused in ECB mode",
       "encrypt": "Encrypt",
       "decrypt": "Decrypt",
       "encryptError": "Encryption failed: check the key, IV and padding (NoPadding requires a length that is a multiple of the block size)",
       "decryptError": "Decryption failed: the ciphertext format is invalid, or the key / IV / mode / padding does not match the encryption settings",
-      "notes": "Note: the key and IV are encoded with the selected charset first, then padded with 0x00 when shorter than required and truncated when longer (DES key 8 bytes, 3DES key 24 bytes, IV 8 bytes). Both encrypt and decrypt work on the left input, and the result is shown on the right; paste the ciphertext into the left box to decrypt. Everything runs locally in your browser, no data is uploaded.",
+      "notes": "Note: the \"Input format\" and \"Output format\" selects swap when you switch between encrypt and decrypt — when encrypting, \"Input format\" is the plaintext encoding (UTF-8 / GBK) and \"Output format\" is the ciphertext format (Base64 / Hex); when decrypting, \"Input format\" selects the ciphertext format and \"Output format\" selects the plaintext encoding. The key and IV are always encoded as UTF-8, padded with 0x00 when shorter than required and truncated when longer (DES key 8 bytes, 3DES key 24 bytes, IV 8 bytes). Everything runs locally in your browser, no data is uploaded.",
       "options": {
         "algorithm": {
           "des": "DES",
@@ -44,13 +44,13 @@
           "Iso10126": "Iso10126",
           "NoPadding": "NoPadding"
         },
-        "charset": {
+        "textCharset": {
           "utf8": "UTF-8",
-          "latin1": "ISO-8859-1"
+          "gbk": "GBK"
         },
-        "outputFormat": {
-          "hex": "Hex",
-          "base64": "Base64"
+        "cipherFormat": {
+          "base64": "Base64",
+          "hex": "Hex"
         }
       }
     }

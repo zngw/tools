@@ -10,8 +10,6 @@ export interface Tool {
   redirectFrom?: string[]
   /** 内容区使用宽版布局（左右分栏的工具需要更宽的画布） */
   wide?: boolean
-  isNew: boolean
-  createdAt?: Date
 }
 
 export interface ToolCategory {

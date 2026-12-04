@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { dateFormats } from './date-time-converter.service';
+import { dateFormats, detectDateTimeFormatKey } from './date-time-converter.service';
 import type { DateTimeFormatDefinition } from './date-time-converter.service';
 
 const { t } = useI18n();
@@ -9,6 +9,14 @@ const inputDate = ref('');
 const inputFormatKey = ref('timestamp');
 
 const now = useNow();
+
+// 输入内容变化时自动识别格式，并同步右侧的「输入格式」下拉框
+watch(inputDate, (value) => {
+  const detected = detectDateTimeFormatKey(value);
+  if (detected && detected !== inputFormatKey.value) {
+    inputFormatKey.value = detected;
+  }
+});
 
 const formatOptions = computed(() =>
   dateFormats.map(({ key }) => ({ label: t(`tools.date-time-converter.formats.${key}`), value: key })),

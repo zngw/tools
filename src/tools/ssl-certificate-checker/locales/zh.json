@@ -1,0 +1,103 @@
+{
+  "tools": {
+    "ssl-certificate-checker": {
+      "title": "SSL 证书检测",
+      "description": "粘贴或上传 PEM / CRT / CER / DER 证书，离线解析主体、颁发者、有效期、SAN、密钥用途、指纹等详细信息。",
+      "inputCardTitle": "证书输入",
+      "selectFile": "选择证书文件",
+      "clearButton": "清空",
+      "inputLabel": "证书内容（PEM / CRT / CER / DER）：",
+      "inputPlaceholder": "粘贴 -----BEGIN CERTIFICATE----- 开头的证书内容…",
+      "chainSelectLabel": "当前查看：",
+      "invalid": "证书解析失败",
+      "invalidPem": "未找到有效的证书内容，请确认以 -----BEGIN CERTIFICATE----- 开头，或直接上传 .pem / .crt / .cer / .der 文件。",
+      "parsed": "已解析 {count} 张证书",
+      "unnamed": "未命名证书",
+      "overviewCardTitle": "证书概览",
+      "status": {
+        "valid": "有效",
+        "expired": "已过期",
+        "notYetValid": "尚未生效",
+        "today": "今天到期",
+        "validDays": "剩余 {days} 天",
+        "expiredDays": "已过期 {days} 天",
+        "startsIn": "{days} 天后生效"
+      },
+      "fields": {
+        "subject": "主体",
+        "issuer": "颁发者",
+        "commonName": "常用名称（CN）",
+        "serialNumber": "序列号",
+        "notBefore": "生效时间",
+        "notAfter": "到期时间",
+        "signatureAlgorithm": "签名算法",
+        "publicKey": "公钥",
+        "basicConstraints": "基本约束",
+        "subjectKeyIdentifier": "主体密钥标识",
+        "authorityKeyIdentifier": "颁发者密钥标识",
+        "sha256Fingerprint": "SHA-256 指纹",
+        "sha1Fingerprint": "SHA-1 指纹",
+        "keyUsage": "密钥用途",
+        "extendedKeyUsage": "扩展密钥用途",
+        "certificatePolicies": "证书策略"
+      },
+      "basicConstraints": {
+        "ca": "CA 证书",
+        "caPath": "CA 证书 · 路径长度 {n}",
+        "leaf": "终端证书（非 CA）"
+      },
+      "bits": "{n} 位",
+      "dnCardTitle": "主体与颁发者",
+      "sanCardTitle": "主体备用名称（SAN）",
+      "sanEmpty": "证书未包含主体备用名称",
+      "sanTypes": {
+        "dns": "DNS",
+        "ip": "IP",
+        "email": "邮箱",
+        "url": "URL",
+        "other": "其他"
+      },
+      "usageCardTitle": "密钥用途与证书策略",
+      "usageEmpty": "证书未声明该用途",
+      "keyUsages": {
+        "digitalSignature": "数字签名",
+        "nonRepudiation": "不可否认",
+        "keyEncipherment": "密钥加密",
+        "dataEncipherment": "数据加密",
+        "keyAgreement": "密钥协商",
+        "keyCertSign": "证书签名",
+        "cRLSign": "CRL 签名",
+        "encipherOnly": "仅加密",
+        "decipherOnly": "仅解密"
+      },
+      "extendedKeyUsages": {
+        "serverAuth": "TLS 服务器认证",
+        "clientAuth": "TLS 客户端认证",
+        "codeSigning": "代码签名",
+        "emailProtection": "电子邮件保护",
+        "timeStamping": "时间戳",
+        "ocspSigning": "OCSP 签名",
+        "anyExtendedKeyUsage": "任意扩展用途",
+        "microsoftServerGatedCrypto": "Microsoft SGC",
+        "microsoftEncryptedFileSystem": "Microsoft EFS"
+      },
+      "certificatePolicies": {
+        "ev": "扩展验证（EV）",
+        "dv": "域名验证（DV）",
+        "ov": "组织验证（OV）",
+        "iv": "个人验证（IV）"
+      },
+      "chainCardTitle": "证书链（{count} 张）",
+      "chainItem": "第 {index} 张",
+      "pemCardTitle": "原始 PEM",
+      "empty": "解析结果会显示在这里",
+      "domainLabel": "域名匹配：",
+      "domainPlaceholder": "输入域名，例如 example.com",
+      "domainMatch": "匹配 {name}",
+      "domainIpMatch": "匹配 IP {name}",
+      "domainNotMatch": "证书不覆盖此域名",
+      "domainHint": "输入域名可检查当前证书是否覆盖它；通配符只匹配一级子域名。",
+      "hint": "全部在浏览器本地解析，证书内容不会上传。浏览器无法直接读取远程网站的 TLS 证书，如需检测网站证书，请先用下面的命令导出后再粘贴或上传："
+    }
+  }
+}

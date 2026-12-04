@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "TOOLS",
-    "documentTitle": "Tools - 开发者在线工具箱",
+    "title": "Z-TOOLS",
+    "documentTitle": "Z-TOOLS - 开发者在线工具箱",
     "subtitle": "开发者在线工具箱",
     "toggleMenu": "切换菜单",
     "home": "主页",
@@ -9,7 +9,6 @@
     "buyMeACoffee": "赞赏",
     "categories": {
       "favoriteTools": "我的收藏",
-      "newestTools": "最新工具",
       "allTools": "全部工具"
     },
     "nav": {
@@ -23,7 +22,7 @@
     }
   },
   "footer": {
-    "copyright": "© {year} Tools"
+    "copyright": "© 2026 - {year} 过客"
   },
   "localeSelector": {
     "placeholder": "选择语言"
@@ -80,9 +79,6 @@
   "favoriteButton": {
     "add": "加入收藏",
     "remove": "取消收藏"
-  },
-  "toolCard": {
-    "new": "新"
   },
   "copy": {
     "copyToClipboard": "复制到剪贴板",

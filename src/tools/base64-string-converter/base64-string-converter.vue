@@ -42,7 +42,7 @@ const base64ToText = computed(() => {
 
       <n-divider />
 
-      <TextareaCopyable :value="textToBase64" language="txt" />
+      <TextareaCopyable :value="textToBase64" language="txt" wrap />
     </c-card>
 
     <c-card :title="$t('tools.base64-string-converter.decodeCardTitle')">
@@ -58,7 +58,7 @@ const base64ToText = computed(() => {
 
       <n-divider />
 
-      <TextareaCopyable :value="base64ToText" language="txt" />
+      <TextareaCopyable :value="base64ToText" language="txt" wrap />
     </c-card>
   </div>
 </template>

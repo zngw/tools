@@ -9,5 +9,5 @@ export const tool = defineTool({
   keywords: ['otp', 'totp', '动态口令', '两步验证', '2fa', '验证器', 'authenticator', 'google auth'],
   component: () => import('./otp-code-generator.vue'),
   icon: IconNumbers,
-  createdAt: new Date('2026-12-03'),
+  wide: true,
 });

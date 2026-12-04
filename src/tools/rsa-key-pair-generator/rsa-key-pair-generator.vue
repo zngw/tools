@@ -5,30 +5,27 @@ import { generateKeyPair } from './rsa-key-pair-generator.service';
 
 const { t } = useI18n();
 
-const MIN_BITS = 256;
-const MAX_BITS = 16384;
-const DEFAULT_BITS = 2048;
+const bitsOptions = computed(() => [
+  { label: t('tools.rsa-key-pair-generator.bits1024'), value: 1024 },
+  { label: t('tools.rsa-key-pair-generator.bits2048'), value: 2048 },
+  { label: t('tools.rsa-key-pair-generator.bits3072'), value: 3072 },
+  { label: t('tools.rsa-key-pair-generator.bits4096'), value: 4096 },
+]);
 
-const bits = ref<number | null>(DEFAULT_BITS);
+const bits = ref<number>(2048);
 const isGenerating = ref(false);
 const keyPair = ref<RsaKeyPairPem | null>(null);
 const failed = ref(false);
 
-// 与 it-tools 一致：位数需在 256-16384 之间且为 8 的倍数
-const isValidBits = computed<boolean>(() => {
-  const value = bits.value;
-  return typeof value === 'number' && Number.isInteger(value) && value % 8 === 0 && value >= MIN_BITS && value <= MAX_BITS;
-});
-
 async function handleGenerate() {
-  if (isGenerating.value || !isValidBits.value) {
+  if (isGenerating.value) {
     return;
   }
 
   isGenerating.value = true;
   failed.value = false;
   try {
-    keyPair.value = await generateKeyPair({ bits: bits.value ?? DEFAULT_BITS });
+    keyPair.value = await generateKeyPair({ bits: bits.value });
   }
   catch {
     keyPair.value = null;
@@ -45,20 +42,16 @@ async function handleGenerate() {
     <c-card :title="$t('tools.rsa-key-pair-generator.configCardTitle')">
       <div flex flex-col items-start gap-3 sm:flex-row sm:items-end>
         <div>
-          <div mb-5px>
-            {{ $t('tools.rsa-key-pair-generator.bitsLabel') }}
-          </div>
-          <n-input-number
+          <c-select
             v-model:value="bits"
-            :min="MIN_BITS"
-            :max="MAX_BITS"
-            :step="8"
-            :show-button="false"
-            w-160px
+            :clearable="false"
+            :label="$t('tools.rsa-key-pair-generator.bitsLabel')"
+            :options="bitsOptions"
+            w-200px
           />
         </div>
 
-        <c-button type="primary" :loading="isGenerating" :disabled="!isValidBits" @click="handleGenerate">
+        <c-button type="primary" :loading="isGenerating" @click="handleGenerate">
           {{ isGenerating ? $t('tools.rsa-key-pair-generator.generatingButton') : $t('tools.rsa-key-pair-generator.generateButton') }}
         </c-button>
       </div>
@@ -66,10 +59,6 @@ async function handleGenerate() {
       <div mt-3 text-13px op-70>
         {{ $t('tools.rsa-key-pair-generator.bitsHint') }}
       </div>
-
-      <n-alert v-if="!isValidBits" mt-3 type="warning" :show-icon="false">
-        {{ $t('tools.rsa-key-pair-generator.errors.invalidBits') }}
-      </n-alert>
 
       <n-alert v-if="failed" mt-3 type="error">
         {{ $t('tools.rsa-key-pair-generator.errors.generateFailed') }}

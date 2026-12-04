@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./date-time-converter.vue'),
   icon: IconCalendarTime,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });

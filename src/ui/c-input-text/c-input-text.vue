@@ -109,7 +109,7 @@ onMounted(() => {
     <label v-if="label" :for="id" class="label"> {{ label }} </label>
 
     <div class="feedback-wrapper">
-      <div class="input-wrapper">
+      <div class="input-wrapper" :class="{ multiline }">
         <slot name="prefix" />
 
         <textarea
@@ -218,12 +218,9 @@ onMounted(() => {
     }
 
     &.multiline {
-      resize: vertical;
-      overflow: hidden;
-
       & > textarea {
         height: 100%;
-        resize: none;
+        resize: vertical;
         word-break: break-word;
         white-space: pre-wrap;
         overflow-wrap: break-word;

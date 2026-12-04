@@ -1,17 +1,23 @@
 import CryptoJS from 'crypto-js';
+import { bytesToText, textToBytes } from '@/utils/text-charset';
+import type { TextCharset } from '@/utils/text-charset';
+
+export type { TextCharset };
 
 export type AesKeySize = 128 | 192 | 256;
 export type AesMode = 'ECB' | 'CBC' | 'CFB' | 'OFB' | 'CTR';
 export type AesPadding = 'PKCS7' | 'PKCS5' | 'ZeroPadding' | 'AnsiX923' | 'Iso10126' | 'NoPadding';
-export type AesCharset = 'UTF-8' | 'ISO-8859-1';
-export type AesOutputFormat = 'Hex' | 'Base64';
+export type AesTextCharset = TextCharset;
+export type AesCipherFormat = 'Hex' | 'Base64';
 
 export interface AesCipherOptions {
   keySize: AesKeySize
   mode: AesMode
   padding: AesPadding
-  charset: AesCharset
-  outputFormat: AesOutputFormat
+  /** 明文编码：加密时用于编码输入，解密时用于解码输出 */
+  textCharset: AesTextCharset
+  /** 密文格式：加密时用于序列化输出，解密时用于解析输入 */
+  cipherFormat: AesCipherFormat
   key: string
   iv: string
 }
@@ -39,6 +45,9 @@ const keyByteLengths: Record<AesKeySize, number> = {
 
 const ivByteLength = 16;
 
+/** 密钥与 IV 固定按 UTF-8 编码，与明文的字符集选择无关 */
+const keyCharset: TextCharset = 'UTF-8';
+
 const modeStrategies: Record<AesMode, CipherConfig['mode']> = {
   ECB: CryptoJS.mode.ECB,
   CBC: CryptoJS.mode.CBC,
@@ -57,10 +66,6 @@ const paddingStrategies: Record<AesPadding, CipherConfig['padding']> = {
   NoPadding: CryptoJS.pad.NoPadding,
 };
 
-function parseByCharset(text: string, charset: AesCharset): WordArray {
-  return charset === 'ISO-8859-1' ? CryptoJS.enc.Latin1.parse(text) : CryptoJS.enc.Utf8.parse(text);
-}
-
 function wordArrayToBytes(wordArray: WordArrayLike): number[] {
   const bytes: number[] = [];
   for (let index = 0; index < wordArray.sigBytes; index++) {
@@ -77,9 +82,9 @@ function bytesToWordArray(bytes: number[]): WordArray {
   return CryptoJS.lib.WordArray.create(words, bytes.length);
 }
 
-// 密钥与 IV：按字符集编码后固定为指定字节长度，不足补 0x00，超出截断
-function fitKey(text: string, charset: AesCharset, byteLength: number): WordArray {
-  const bytes = wordArrayToBytes(parseByCharset(text, charset)).slice(0, byteLength);
+/** 密钥与 IV：按 UTF-8 编码后固定为指定字节长度，不足补 0x00，超出截断 */
+function fitKey(text: string, byteLength: number): WordArray {
+  const bytes = textToBytes(text, keyCharset).slice(0, byteLength);
   while (bytes.length < byteLength) {
     bytes.push(0x00);
   }
@@ -100,17 +105,17 @@ function buildConfig(options: AesCipherOptions, iv: WordArray): CipherConfig {
   return cfg;
 }
 
-function stringifyCiphertext(ciphertext: WordArray, outputFormat: AesOutputFormat): string {
-  return outputFormat === 'Hex'
+function stringifyCiphertext(ciphertext: WordArray, cipherFormat: AesCipherFormat): string {
+  return cipherFormat === 'Hex'
     ? CryptoJS.enc.Hex.stringify(ciphertext)
     : CryptoJS.enc.Base64.stringify(ciphertext);
 }
 
-// 把左栏文本按输出格式还原成密文 WordArray；格式非法时直接抛错交给页面提示
-function parseCiphertext(ciphertext: string, outputFormat: AesOutputFormat): WordArray {
+// 把左栏文本按密文格式还原成 WordArray；格式非法时直接抛错交给页面提示
+function parseCiphertext(ciphertext: string, cipherFormat: AesCipherFormat): WordArray {
   const trimmed = ciphertext.trim();
 
-  if (outputFormat === 'Hex') {
+  if (cipherFormat === 'Hex') {
     if (!/^[0-9a-fA-F]+$/.test(trimmed) || trimmed.length % 2 !== 0) {
       throw new Error('Invalid hex ciphertext');
     }
@@ -128,27 +133,26 @@ function parseCiphertext(ciphertext: string, outputFormat: AesOutputFormat): Wor
   return CryptoJS.lib.WordArray.create(parsed.words, parsed.sigBytes);
 }
 
-function stringifyPlaintext(plaintext: WordArray, charset: AesCharset): string {
-  return charset === 'ISO-8859-1'
-    ? plaintext.toString(CryptoJS.enc.Latin1)
-    : plaintext.toString(CryptoJS.enc.Utf8);
-}
-
 export function aesEncrypt(plaintext: string, options: AesCipherOptions): string {
-  const key = fitKey(options.key, options.charset, keyByteLengths[options.keySize]);
-  const iv = fitKey(options.iv, options.charset, ivByteLength);
-  const params = CryptoJS.AES.encrypt(parseByCharset(plaintext, options.charset), key, buildConfig(options, iv));
+  const key = fitKey(options.key, keyByteLengths[options.keySize]);
+  const iv = fitKey(options.iv, ivByteLength);
 
-  return stringifyCiphertext(params.ciphertext, options.outputFormat);
+  const params = CryptoJS.AES.encrypt(
+    bytesToWordArray(textToBytes(plaintext, options.textCharset)),
+    key,
+    buildConfig(options, iv),
+  );
+
+  return stringifyCiphertext(params.ciphertext, options.cipherFormat);
 }
 
 export function aesDecrypt(ciphertext: string, options: AesCipherOptions): string {
-  const key = fitKey(options.key, options.charset, keyByteLengths[options.keySize]);
-  const iv = fitKey(options.iv, options.charset, ivByteLength);
+  const key = fitKey(options.key, keyByteLengths[options.keySize]);
+  const iv = fitKey(options.iv, ivByteLength);
 
   // crypto-js 运行时接受 { ciphertext } 这种裸结构（内部只读取 .ciphertext），
   // CipherParams 类型未导出，集中在这里做一次断言
-  const raw = { ciphertext: parseCiphertext(ciphertext, options.outputFormat) } as unknown as DecryptPayload;
+  const raw = { ciphertext: parseCiphertext(ciphertext, options.cipherFormat) } as unknown as DecryptPayload;
 
-  return stringifyPlaintext(CryptoJS.AES.decrypt(raw, key, buildConfig(options, iv)), options.charset);
+  return bytesToText(wordArrayToBytes(CryptoJS.AES.decrypt(raw, key, buildConfig(options, iv))), options.textCharset);
 }

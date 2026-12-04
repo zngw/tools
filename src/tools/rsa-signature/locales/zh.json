@@ -2,10 +2,9 @@
   "tools": {
     "rsa-signature": {
       "title": "RSA 签名/验签",
-      "description": "使用 RSA 私钥对内容签名、用公钥验证签名（PKCS#1 v1.5，支持 SHA1/SHA256/SHA384/SHA512），并支持「私钥加密、公钥解密」的公钥解密用法。",
+      "description": "使用 RSA 私钥对内容签名、用公钥验证签名（PKCS#1 v1.5，支持 SHA1/SHA256/SHA384/SHA512），全部在浏览器本地完成。",
       "signCardTitle": "私钥签名",
       "verifyCardTitle": "公钥验签",
-      "publicDecryptCardTitle": "公钥解密",
       "privateKeyLabel": "私钥（PEM 格式）：",
       "privateKeyPlaceholder": "粘贴 RSA 私钥，支持 PKCS#1 与 PKCS#8 PEM…",
       "publicKeyLabel": "公钥（PEM 格式）：",
@@ -26,12 +25,8 @@
       "verifyResultLabel": "验签结果：",
       "verifyPass": "验签通过：签名与原文、公钥匹配",
       "verifyFail": "验签失败：签名与原文或公钥不匹配",
-      "cipherLabel": "Base64 密文：",
-      "cipherPlaceholder": "粘贴由私钥加密得到的 Base64 密文…",
-      "publicDecryptButton": "公钥解密",
-      "plainLabel": "解密结果：",
       "resultPlaceholder": "点击上方按钮后在此显示结果",
-      "hint": "签名与验签使用 PKCS#1 v1.5（RSASSA-PKCS1-V1_5），摘要算法必须两端一致；公钥解密对应「私钥加密、公钥解密」的验签式用法，仅支持 PKCS#1 v1.5 填充。",
+      "hint": "签名与验签使用 PKCS#1 v1.5（RSASSA-PKCS1-V1_5），摘要算法必须两端一致。",
       "errors": {
         "emptyPrivateKey": "请先输入 PEM 格式的私钥",
         "emptyPublicKey": "请先输入 PEM 格式的公钥",
@@ -40,9 +35,7 @@
         "invalidPrivateKey": "私钥格式不正确，请粘贴有效的 RSA 私钥 PEM",
         "invalidPublicKey": "公钥格式不正确，请粘贴有效的 RSA 公钥 PEM",
         "invalidSignature": "签名不是有效的 Base64 字符串",
-        "invalidCipher": "密文不是有效的 Base64 字符串",
-        "signFailed": "签名失败，请检查私钥与摘要算法",
-        "decryptFailed": "解密失败，请确认密文与该公钥匹配"
+        "signFailed": "签名失败，请检查私钥与摘要算法"
       }
     }
   }

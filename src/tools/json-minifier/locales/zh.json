@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "json-minifier": {
+      "title": "JSON 压缩",
+      "description": "实时校验 JSON 语法，删除字符串外的空白与换行，压缩成单行并显示压缩前后体积。",
+      "inputCardTitle": "原始 JSON",
+      "outputCardTitle": "压缩结果",
+      "inputLabel": "原始 JSON：",
+      "inputPlaceholder": "粘贴要压缩的 JSON…",
+      "outputEmpty": "压缩结果会显示在这里",
+      "compressButton": "压缩",
+      "clearButton": "清空",
+      "valid": "JSON 格式正确",
+      "invalid": "JSON 格式错误",
+      "stats": "原始 {before} B → 压缩后 {after} B，节省 {percent}%",
+      "hint": "压缩只删除字符串外的空白字符，不会重新序列化：数字写法、键顺序、重复键与 \\u 转义都会原样保留。带 BOM 的文件会先去掉 BOM。"
+    }
+  }
+}

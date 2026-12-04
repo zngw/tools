@@ -1,8 +1,8 @@
 {
   "tools": {
     "hmac-generator": {
-      "title": "HMAC generator",
-      "description": "Online HMAC calculator with MD5 / SHA1 / SHA256 / SHA384 / SHA512. Pick String, Hex or Base64 for the message and the key, then get both the Hex and Base64 signatures.",
+      "title": "HMAC calculator",
+      "description": "Online HMAC calculator with MD5 / SHA1 / SHA256 / SHA384 / SHA512. Pick String, Hex or Base64 for the message and the key, choose UTF-8 / GBK / ISO-8859-1 as the charset, then get both the Hex and Base64 signatures.",
       "inputCardTitle": "Parameters",
       "contentLabel": "Message to sign:",
       "contentPlaceholder": "Enter the content to compute the HMAC of...",
@@ -16,6 +16,7 @@
       "formatHex": "Hex",
       "formatBase64": "Base64",
       "charsetUtf8": "UTF-8",
+      "charsetGbk": "GBK",
       "charsetLatin1": "ISO-8859-1",
       "algorithmMd5": "MD5",
       "algorithmSha1": "SHA1",
@@ -35,7 +36,8 @@
       "invalidKeyHex": "The key is not a valid hexadecimal string",
       "invalidKeyBase64": "The key is not a valid Base64 string",
       "emptyKey": "Please provide a secret key",
-      "computeError": "Unable to compute the HMAC, please check the input and try again"
+      "computeError": "Unable to compute the HMAC, please check the input and try again",
+      "notes": "HMAC (Hash-based Message Authentication Code): a construction that combines a hash algorithm with a secret key, so it verifies both data integrity and the sender's identity. Full HMAC-SHA256 has never been broken and is still considered very secure."
     }
   }
 }

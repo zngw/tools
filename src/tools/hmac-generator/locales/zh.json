@@ -1,8 +1,8 @@
 {
   "tools": {
     "hmac-generator": {
-      "title": "HMAC 生成器",
-      "description": "在线 HMAC 计算器，支持 MD5 / SHA1 / SHA256 / SHA384 / SHA512，内容与密钥可选择 String、Hex、Base64 格式，结果同时给出 Hex 与 Base64。",
+      "title": "HMAC 计算工具",
+      "description": "在线 HMAC 计算器，支持 MD5 / SHA1 / SHA256 / SHA384 / SHA512，内容与密钥可选择 String、Hex、Base64 格式，字符集支持 UTF-8 / GBK / ISO-8859-1，结果同时给出 Hex 与 Base64。",
       "inputCardTitle": "计算参数",
       "contentLabel": "待签名内容：",
       "contentPlaceholder": "输入需要计算 HMAC 的内容...",
@@ -16,6 +16,7 @@
       "formatHex": "Hex",
       "formatBase64": "Base64",
       "charsetUtf8": "UTF-8",
+      "charsetGbk": "GBK",
       "charsetLatin1": "ISO-8859-1",
       "algorithmMd5": "MD5",
       "algorithmSha1": "SHA1",
@@ -35,7 +36,8 @@
       "invalidKeyHex": "密钥不是合法的 Hex 字符串",
       "invalidKeyBase64": "密钥不是合法的 Base64 字符串",
       "emptyKey": "请填写密钥",
-      "computeError": "HMAC 计算失败，请检查输入后重试"
+      "computeError": "HMAC 计算失败，请检查输入后重试",
+      "notes": "HMAC（消息认证码机制）：全称 Hash-based Message Authentication Code。它是一种把“哈希算法”和“密钥（Secret Key）”结合起来的计算结构，用来同时验证数据完整性和发送者身份。目前完整的 HMAC-SHA256 都没有被破解，依然非常安全。"
     }
   }
 }

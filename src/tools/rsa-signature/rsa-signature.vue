@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { RsaDigestAlgorithm, RsaSignatureErrorCode, RsaSignatureResult } from './rsa-signature.service';
-import InputCopyable from '../../components/InputCopyable.vue';
 import TextareaCopyable from '../../components/TextareaCopyable.vue';
-import { RsaSignatureError, rsaDecryptWithPublicKey, rsaSign, rsaVerify } from './rsa-signature.service';
+import { RsaSignatureError, rsaSign, rsaVerify } from './rsa-signature.service';
 
 const { t } = useI18n();
 
@@ -26,11 +25,6 @@ const signatureInput = ref('');
 const verifyAlgorithm = ref<RsaDigestAlgorithm>('sha256');
 const verifyPassed = ref<boolean | null>(null);
 const verifyError = ref<RsaSignatureErrorCode | null>(null);
-
-const decryptPublicKeyPem = ref('');
-const cipherInput = ref('');
-const plainResult = ref('');
-const decryptError = ref<RsaSignatureErrorCode | null>(null);
 
 function errorText(code: RsaSignatureErrorCode | null): string {
   return code ? t(`tools.rsa-signature.errors.${code}`) : '';
@@ -64,20 +58,6 @@ function handleVerify() {
   }
   catch (error) {
     verifyError.value = error instanceof RsaSignatureError ? error.code : 'invalidSignature';
-  }
-}
-
-function handlePublicDecrypt() {
-  decryptError.value = null;
-  plainResult.value = '';
-  try {
-    plainResult.value = rsaDecryptWithPublicKey({
-      publicKeyPem: decryptPublicKeyPem.value,
-      cipher: cipherInput.value,
-    });
-  }
-  catch (error) {
-    decryptError.value = error instanceof RsaSignatureError ? error.code : 'decryptFailed';
   }
 }
 </script>
@@ -125,11 +105,11 @@ function handlePublicDecrypt() {
             {{ errorText(signError) }}
           </n-alert>
           <template v-else-if="signResult">
-            <TextareaCopyable :value="signResult.base64" language="txt" />
+            <TextareaCopyable :value="signResult.base64" language="txt" wrap />
             <div>
               {{ $t('tools.rsa-signature.signatureHexLabel') }}
             </div>
-            <InputCopyable :value="signResult.hex" />
+            <TextareaCopyable :value="signResult.hex" language="txt" wrap />
           </template>
           <div v-else text-13px op-60>
             {{ $t('tools.rsa-signature.resultPlaceholder') }}
@@ -193,49 +173,6 @@ function handlePublicDecrypt() {
           <n-alert v-else-if="verifyPassed === false" type="error">
             {{ $t('tools.rsa-signature.verifyFail') }}
           </n-alert>
-          <div v-else text-13px op-60>
-            {{ $t('tools.rsa-signature.resultPlaceholder') }}
-          </div>
-        </div>
-      </div>
-    </c-card>
-
-    <c-card :title="$t('tools.rsa-signature.publicDecryptCardTitle')">
-      <div flex flex-col gap-4 md:flex-row md:items-start>
-        <div min-w-0 flex flex-1 flex-col gap-3>
-          <c-input-text
-            v-model:value="decryptPublicKeyPem"
-            multiline
-            raw-text
-            monospace
-            :rows="6"
-            :label="$t('tools.rsa-signature.publicKeyLabel')"
-            :placeholder="$t('tools.rsa-signature.publicKeyPlaceholder')"
-          />
-          <c-input-text
-            v-model:value="cipherInput"
-            multiline
-            raw-text
-            monospace
-            :rows="4"
-            :label="$t('tools.rsa-signature.cipherLabel')"
-            :placeholder="$t('tools.rsa-signature.cipherPlaceholder')"
-          />
-          <div>
-            <c-button type="warning" @click="handlePublicDecrypt">
-              {{ $t('tools.rsa-signature.publicDecryptButton') }}
-            </c-button>
-          </div>
-        </div>
-
-        <div min-w-0 flex flex-1 flex-col gap-3>
-          <div>
-            {{ $t('tools.rsa-signature.plainLabel') }}
-          </div>
-          <n-alert v-if="decryptError" type="error">
-            {{ errorText(decryptError) }}
-          </n-alert>
-          <TextareaCopyable v-else-if="plainResult" :value="plainResult" language="txt" />
           <div v-else text-13px op-60>
             {{ $t('tools.rsa-signature.resultPlaceholder') }}
           </div>

@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "data-format-validator": {
+      "title": "JSON/YAML/TOML validator",
+      "description": "Validate JSON, YAML and TOML syntax in real time and beautify it in one click, with line / column errors and code snippets, entirely in your browser.",
+      "formatLabel": "Data format",
+      "inputCardTitle": "Content to validate",
+      "outputCardTitle": "Beautified result",
+      "inputLabel": "Content to validate:",
+      "inputPlaceholder": "Paste JSON / YAML / TOML here…",
+      "outputEmpty": "The beautified result will appear here",
+      "beautifyButton": "Beautify",
+      "clearButton": "Clear",
+      "valid": "Valid {format}",
+      "invalid": "Invalid {format}",
+      "hint": "Syntax is validated as you type. Click \"Beautify\" to write the result with 2-space indentation to the right; the original content stays untouched. YAML comments and multi-document separators are preserved; TOML comments are dropped after re-serialization.",
+      "formats": {
+        "json": "JSON",
+        "yaml": "YAML",
+        "toml": "TOML"
+      }
+    }
+  }
+}

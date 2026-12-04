@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "data-format-validator": {
+      "title": "JSON/YAML/TOML 验证",
+      "description": "实时校验 JSON、YAML、TOML 语法并一键美化，错误信息带行列位置与代码片段，全部在浏览器本地完成。",
+      "formatLabel": "数据格式",
+      "inputCardTitle": "待验证内容",
+      "outputCardTitle": "美化结果",
+      "inputLabel": "待验证内容：",
+      "inputPlaceholder": "粘贴 JSON / YAML / TOML 内容…",
+      "outputEmpty": "美化结果会显示在这里",
+      "beautifyButton": "美化",
+      "clearButton": "清空",
+      "valid": "{format} 格式正确",
+      "invalid": "{format} 格式错误",
+      "hint": "输入时会实时校验语法，点击「美化」按 2 空格缩进把结果输出到右侧，左侧原文保持不变。YAML 会保留注释与多文档分隔符；TOML 重新序列化后注释不会保留。",
+      "formats": {
+        "json": "JSON",
+        "yaml": "YAML",
+        "toml": "TOML"
+      }
+    }
+  }
+}

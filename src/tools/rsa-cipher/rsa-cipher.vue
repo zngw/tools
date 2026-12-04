@@ -24,6 +24,7 @@ const errorCode = ref<RsaCipherErrorCode | null>(null);
 // 选项文案走语言包，切换语言时自动更新
 const charsetOptions = computed(() => [
   { label: t('tools.rsa-cipher.charsetUtf8'), value: 'utf-8' },
+  { label: t('tools.rsa-cipher.charsetGbk'), value: 'gbk' },
   { label: t('tools.rsa-cipher.charsetIso88591'), value: 'iso-8859-1' },
 ]);
 
@@ -79,7 +80,7 @@ function handleDecrypt() {
 
 <template>
   <div w-full>
-    <div flex flex-col items-stretch gap-4 lg:flex-row lg:items-start>
+    <div flex flex-col items-stretch gap-4 lg:flex-row>
       <div min-w-0 flex flex-1 flex-col gap-4>
         <c-input-text
           v-model:value="keyPem"
@@ -127,7 +128,7 @@ function handleDecrypt() {
           :options="outputFormatOptions"
         />
 
-        <div mt-1 flex flex-col gap-2>
+        <div mt-auto flex flex-col gap-2>
           <c-button type="primary" @click="handleEncrypt">
             {{ $t('tools.rsa-cipher.encryptButton') }}
           </c-button>

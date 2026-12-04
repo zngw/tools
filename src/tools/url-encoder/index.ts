@@ -10,5 +10,4 @@ export const tool = defineTool({
   component: () => import('./url-encoder.vue'),
   icon: IconWorld,
   wide: true,
-  createdAt: new Date('2026-12-03'),
 });
