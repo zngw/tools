@@ -116,55 +116,39 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` contains plain static files and can be deployed to any static host. Routing uses History mode, so unmatched paths must fall back to `index.html`. The repository ships configuration for Cloudflare Workers (static assets) and Alibaba Cloud ESA Pages; both platforms prefer the in-repo configuration.
+`dist/` contains plain static files and can be deployed to any static host. Routing uses History mode, so unmatched paths must fall back to `index.html`. The repository ships configuration for Cloudflare Pages and Alibaba Cloud ESA Pages; both platforms prefer the in-repo configuration.
 
-### Cloudflare Workers
+### Cloudflare Pages
 
 | File | Purpose |
 | --- | --- |
-| `wrangler.toml` | Workers static-assets site: Worker name `tools` (must match the name in Cloudflare), `assets.directory = "./dist"`, SPA fallback |
-| `public/_headers` | Long-term caching for hashed assets and baseline security headers (copied to `dist/` at build time) |
-| `public/_redirects` | Reserved for custom redirects; SPA fallback is handled by `not_found_handling` in `wrangler.toml` |
+| `wrangler.toml` | Pages project configuration: project name `z-tools`, output directory `dist` (for wrangler CLI deployments; not needed for Git integration) |
+| `public/_redirects` | SPA fallback: `/* /index.html 200` (copied to `dist/` at build time) |
+| `public/_headers` | Long-term caching for hashed assets and baseline security headers |
 | `.nvmrc` | Node version used for builds (22.16.0) |
 
-`wrangler.toml` is an assets-only site and needs no Worker script (no `main` entry point):
+**Git integration (no token required)**: Cloudflare Dashboard → Workers & Pages → create a Pages project and connect this repository, then set:
 
-```toml
-name = "tools"
-compatibility_date = "2026-12-04"
-workers_dev = true
-
-[assets]
-directory = "./dist"
-not_found_handling = "single-page-application"
-```
-
-**Git integration**: Cloudflare Dashboard → Workers & Pages → Create → Workers → Connect to Git, select this repository, then set:
-
+- Framework preset: `Vue` (or `None`)
 - Build command: `pnpm build`
-- Deploy command: `npx wrangler deploy`
+- Build output directory: `dist`
+- Deploy command: **leave empty**
 - Environment variables: add `VITE_SHOW_REWARD_BUTTON=true` to show the "Reward" button; add `BASE_URL=/sub-path/` when deploying under a sub-path
 
-> **Do not add `--dry-run` to the Deploy command**: `wrangler deploy --dry-run` only validates the configuration; it never uploads or publishes, so visitors still see the Worker template's `Hello world`. Use exactly `npx wrangler deploy`.
->
-> **The Worker name must match the platform**: `name` in `wrangler.toml` must equal the Worker name in Cloudflare (this project uses `tools`). On a mismatch, Workers Builds overrides it with the platform name and offers a PR to fix the config; rename the Worker in Cloudflare first if you prefer `z-tools`.
->
-> **Version fallback**: Workers Builds uses a shallow clone and usually cannot see historical tags, so the sidebar version falls back to `version` in `package.json` (`1.0.0` is shown as `v1.0.0`). Bump `package.json` when releasing, or pin the version with `GIT_VERSION=v1.0.0` under Build variables.
+> **Leave Deploy command empty**: after a successful build Pages publishes `dist/` itself — no Wrangler and no API token required. If the console insists on a value, use the harmless `echo "Pages deploy handled automatically"`; do not use `npx wrangler deploy` (fails with `Missing entry-point to Worker script or to assets directory`) or `npx wrangler pages deploy` (requires a token and fails with `Authentication error [code: 10000]` when permissions are missing).
 
-After deployment the site is available at `https://tools.<your-workers-dev-subdomain>.workers.dev`; bind a custom domain under the Worker's Settings → Domains & Routes.
+> **Version fallback**: Cloudflare build environments use a shallow clone and usually cannot see historical tags, so the sidebar version falls back to `version` in `package.json` (`1.0.0` is shown as `v1.0.0`). Bump `package.json` when releasing, or pin the version with `GIT_VERSION=v1.0.0` under build variables.
 
-**API token permissions**: the token used by Workers Builds needs `Account → Workers Scripts → Edit` plus read access to account and user details (`Account Settings: Read`, `User Details: Read`). `Authentication error [code: 10000]` during a build usually means the token is missing one of these.
+After deployment the site is available at `https://<your-project-name>.pages.dev` (or your custom domain); every push to `main` triggers a new build. Bind a custom domain under the Pages project's Custom domains.
 
-**Command-line deployment**:
+**Command-line deployment** (optional; requires a token with `Account → Cloudflare Pages → Edit`, not needed for Git integration):
 
 ```bash
 pnpm build
-npx wrangler deploy
+npx wrangler pages deploy dist
 ```
 
-On first run it prompts you to log in and create a Worker; the name comes from `name` in `wrangler.toml` and must match the Worker name in Cloudflare. `package.json` pins `pnpm@10.12.1`, which Cloudflare uses via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
-
-> Still using Cloudflare Pages? Pages publishes the build output automatically, so leave Deploy command empty (or use `npx wrangler pages deploy dist`) and add `/* /index.html 200` to `public/_redirects`. Pages tokens need `Account → Cloudflare Pages → Edit`, which is separate from Workers permissions.
+`package.json` pins `pnpm@10.12.1`, which Cloudflare Pages uses via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
 
 ### Alibaba Cloud ESA Pages
 
@@ -200,7 +184,7 @@ npx esa-cli@latest deploy --name z-tools --assets ./dist
 
 In CI, put credentials in the `ESA_ACCESS_KEY_ID` / `ESA_ACCESS_KEY_SECRET` environment variables. Without a custom domain, ESA provides a tokenized temporary preview URL (valid for about 1 hour); production use requires binding a domain that is already onboarded to ESA and has completed ICP filing.
 
-> `public/_redirects` and `public/_headers` only apply to Cloudflare (Workers / Pages) and are ignored by ESA Pages; ESA handles SPA fallback via `notFoundStrategy` in `esa.jsonc`. Both files are uploaded with the build output but do not affect access.
+> `public/_redirects` and `public/_headers` only apply to Cloudflare Pages and are ignored by ESA Pages; ESA handles SPA fallback via `notFoundStrategy` in `esa.jsonc`. Both files are uploaded with the build output but do not affect access.
 
 ### Other static hosts
 
@@ -230,7 +214,7 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 
 Umami analytics is enabled when **both** `VITE_UMAMI_URL` and `VITE_UMAMI_SITE_ID` are non-empty: the tracker script is injected after the page loads. The URL can be `https://cloud.umami.is` (appends `/script.js` automatically) or the full `https://cloud.umami.is/script.js`; Umami tracks SPA route changes automatically, so no extra instrumentation is needed.
 
-When deploying to Cloudflare, Alibaba Cloud ESA Pages, or similar platforms, set the same variables in the platform's environment / build variables; values injected by the platform take precedence. `.env` is only for local use.
+When deploying to Cloudflare Pages, Alibaba Cloud ESA Pages, or similar platforms, set the same variables in the platform's environment / build variables; values injected by the platform take precedence. `.env` is only for local use.
 
 > Only variables prefixed with `VITE_` are exposed to browser code; `BASE_URL` and `GIT_VERSION` are used only during the build.
 
@@ -286,7 +270,7 @@ Crypto libraries are large and used by only some tools; `manualChunks` splits th
 │   └── themes.ts                # Naive UI light / dark theme overrides
 ├── .env.example                 # Environment variable example (copy to .env)
 ├── .nvmrc                       # Node version (Cloudflare / local)
-├── wrangler.toml                # Cloudflare Workers static-assets configuration
+├── wrangler.toml                # Cloudflare Pages project configuration
 ├── esa.jsonc                    # Alibaba Cloud ESA Pages project configuration
 ├── unocss.config.ts             # UnoCSS configuration
 └── vite.config.ts               # Vite configuration (base, alias, manualChunks)
