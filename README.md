@@ -63,7 +63,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 | 工具 | 说明 |
 | --- | --- |
-| [MD5 加密](src/tools/md5-encryption/) | 一次算出 32 位大写 / 32 位小写 / 16 位大写 / 16 位小写四种结果 |
+| [MD5 加密](src/tools/md5-encryption/) | 一次算出 32 位大写 / 32 位小写 / 16 位大写 / 16 位小写四种结果，页面下方附 MD5 原理说明与「不适合密码存储」的安全提示 |
 | [HMAC 生成器](src/tools/hmac-generator/) | 内容与密钥支持 String / Hex / Base64，字符集 UTF-8 / ISO-8859-1，算法可选 MD5、SHA1、SHA256、SHA384、SHA512 |
 | [DES / 3DES 加密解密](src/tools/des-cipher/) | DES / 3DES，ECB / CBC / CFB / OFB / CTR 模式，PKCS7 / PKCS5 / ZeroPadding / AnsiX923 / Iso10126 / NoPadding 填充，Hex / Base64 输出 |
 | [AES 加密解密](src/tools/aes-cipher/) | 128 / 192 / 256 位密钥，模式与填充同上，明文 / 参数 / 结果三栏布局 |

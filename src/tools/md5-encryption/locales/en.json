@@ -18,7 +18,10 @@
       "resultPlaceholder16Upper": "The 16-bit uppercase result appears here",
       "resultPlaceholder16Lower": "The 16-bit lowercase result appears here",
       "emptyInput": "Please enter the content you want to encrypt first",
-      "encryptError": "Unable to compute the MD5 digest, please check the input and try again"
+      "encryptError": "Unable to compute the MD5 digest, please check the input and try again",
+      "notes": "MD5 is a common hash (digest) algorithm: it turns input of any length into a fixed 128-bit (16-byte) hash value, normally shown as a 32-character hexadecimal string. Think of it as a digital fingerprint of your data.",
+      "securityNoteTitle": "Security note",
+      "securityNote": "MD5 is proven to suffer from collision attacks (different inputs can produce the same digest), and today's computing power makes common passwords easy to recover with rainbow tables or brute force. It is therefore no longer suitable for high-security uses such as password storage or digital signatures — prefer HMAC, bcrypt or Argon2 instead."
     }
   }
 }
