@@ -1,0 +1,6 @@
+# Cloudflare Pages 项目配置
+# Git 集成部署：构建命令 pnpm build，输出目录 dist
+# CLI 部署：npx wrangler pages deploy dist
+name = "z-tools"
+compatibility_date = "2026-12-04"
+pages_build_output_dir = "dist"

@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#2080f0" />
-  <path d="M22.5 9.5a5 5 0 0 0-6.6 6.6l-6.9 6.9a1.8 1.8 0 1 0 2.5 2.5l6.9-6.9a5 5 0 0 0 6.1-7.7l-3 3-2.8-2.8 3-3a5 5 0 0 0 .8-.6Z" fill="#fff" opacity="0.95" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Tools">
+  <title>Tools</title>
+  <rect width="32" height="32" rx="6" fill="#2080f0"/>
+  <!-- Z 上横 -->
+  <rect x="4" y="4" width="22.6" height="4.8" rx="1.6" fill="#fff"/>
+  <!-- Z 下横 -->
+  <rect x="4" y="23.2" width="24" height="4.8" rx="1.6" fill="#fff"/>
+  <!-- 斜横：扳手柄 -->
+  <path d="M21 10.9 9.4 21.9" stroke="#fff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+  <!-- 斜横：扳手头 -->
+  <circle cx="21" cy="10.9" r="5" fill="#fff"/>
+  <!-- 扳手开口 -->
+  <path d="M26.73 12.5 26.45 8.51 22.2 10.82Z" fill="#2080f0"/>
 </svg>

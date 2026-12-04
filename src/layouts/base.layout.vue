@@ -66,6 +66,11 @@ const tools = computed<ToolCategory[]>(() => [
           <div>
             {{ $t('footer.copyright', { year: new Date().getFullYear() }) }}
           </div>
+          <div v-if="config.app.icpNumber" class="icp">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+              {{ $t('footer.icpNumber', { number: config.app.icpNumber }) }}
+            </a>
+          </div>
         </div>
       </div>
     </template>
@@ -106,6 +111,19 @@ const tools = computed<ToolCategory[]>(() => [
   color: #838587;
   margin-top: 20px;
   padding: 20px 0;
+}
+
+.icp {
+  margin-top: 4px;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
 .sider-content {

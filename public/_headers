@@ -1,0 +1,9 @@
+# 带哈希的静态资源可长期缓存，文件名变化即失效
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 基础安全响应头
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN

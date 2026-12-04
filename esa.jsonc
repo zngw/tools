@@ -1,0 +1,11 @@
+{
+  // 阿里云 ESA Pages 构建配置（优先级高于控制台）
+  "name": "z-tools",
+  "description": "Z-TOOLS 开发者在线工具箱",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "assets": {
+    "directory": "./dist",
+    "notFoundStrategy": "singlePageApplication"
+  }
+}

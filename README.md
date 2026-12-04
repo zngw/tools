@@ -1,5 +1,7 @@
 <div align="center">
 
+[**简体中文**](./README.md) · [English](./README_en.md)
+
 # Z-TOOLS · 开发者在线工具箱
 
 一个开箱即用的网页工具箱，收集开发者日常会用到的小工具。
@@ -24,6 +26,8 @@ A self-hosted, privacy-first collection of 17 developer utilities (crypto, conve
 Everything runs locally in the browser — no data ever leaves your machine.
 Built with Vue 3 + TypeScript + Vite + Naive UI, bilingual UI (中文 / English), light & dark themes.
 Structure and visual style are inspired by [it-tools](https://github.com/CorentinTh/it-tools).
+
+[Read the full English README →](./README_en.md)
 
 </details>
 
@@ -93,7 +97,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 ## 快速开始
 
-环境要求：**Node ≥ 18**（本项目在 Node 22.16 上开发验证）、**pnpm**（仓库锁定 `pnpm@10.12.1`，建议先 `corepack enable` 自动对齐版本）。
+环境要求：**Node 22**（本项目在 Node 22.16 上开发验证，依赖要求 ≥ 20.19）、**pnpm**（仓库锁定 `pnpm@10.12.1`，建议先 `corepack enable` 自动对齐版本）。
 
 ```bash
 pnpm install      # 安装依赖
@@ -105,6 +109,92 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 
 用 npm / yarn 也可以，把 `pnpm` 换成对应命令即可。
 
+## 部署
+
+```bash
+# 部署在域名根路径
+pnpm build
+
+# 部署在子路径（如 GitHub Pages 项目页 /tools/）
+BASE_URL=/tools/ pnpm build
+```
+
+`dist/` 是纯静态文件，可部署到任意静态托管。路由使用 History 模式，需要把未命中的路径回退到 `index.html`。仓库已内置 Cloudflare Pages 与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
+
+### Cloudflare Pages
+
+| 文件 | 作用 |
+| --- | --- |
+| `wrangler.toml` | 项目名 `z-tools`、输出目录 `dist`，可直接用 Wrangler CLI 部署 |
+| `public/_redirects` | SPA 回退：`/* /index.html 200`（构建时复制到 `dist/`） |
+| `public/_headers` | 带哈希资源的长缓存与基础安全响应头 |
+| `.nvmrc` | 构建使用的 Node 版本（22.16.0） |
+
+**Git 集成部署**：在 Cloudflare Dashboard 创建 Pages 项目并连接本仓库，构建配置填：
+
+- Framework preset：`Vue`（或 `None`）
+- Build command：`pnpm build`
+- Build output directory：`dist`
+- 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`
+
+**命令行部署**：
+
+```bash
+pnpm build
+npx wrangler pages deploy dist
+```
+
+首次运行会提示登录并创建项目；项目名需与 `wrangler.toml` 的 `name` 一致，或用 `--project-name` 指定。`package.json` 锁定 `pnpm@10.12.1`，Cloudflare Pages 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
+
+### 阿里云 ESA Pages
+
+| 文件 | 作用 |
+| --- | --- |
+| `esa.jsonc` | 项目名 `z-tools`、安装/构建命令、静态目录与 SPA 回退 |
+| `package.json` 的 `engines.node` | 构建使用的 Node 主版本（22） |
+
+`esa.jsonc` 是 ESA Pages 的构建配置来源，优先级高于控制台；修改构建参数后推送仓库即可重新构建：
+
+```jsonc
+{
+  "name": "z-tools",
+  "description": "Z-TOOLS 开发者在线工具箱",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "assets": {
+    "directory": "./dist",
+    "notFoundStrategy": "singlePageApplication"
+  }
+}
+```
+
+**Git 集成部署**：ESA 控制台 → 边缘计算和 AI → 函数和 Pages → 创建 → 导入 GitHub 仓库，选择本仓库即可，构建参数由 `esa.jsonc` 提供。需要「赞赏」按钮时，在项目的环境变量中设置 `VITE_SHOW_REWARD_BUTTON=true`。
+
+**命令行部署**（需要 RAM 用户的 AccessKey，建议授予 `AliyunESAFullAccess`）：
+
+```bash
+pnpm build
+npx esa-cli@latest login
+npx esa-cli@latest deploy --name z-tools --assets ./dist
+```
+
+CI 中可把凭据放进 `ESA_ACCESS_KEY_ID` / `ESA_ACCESS_KEY_SECRET` 环境变量。未绑定自定义域名时，ESA 提供的是带 Token 的临时预览地址（约 1 小时有效）；正式使用需在 ESA 中绑定已接入并完成备案的域名。
+
+> `public/_redirects`、`public/_headers` 是 Cloudflare 专用文件，ESA Pages 不使用；ESA 的 SPA 回退由 `esa.jsonc` 的 `notFoundStrategy` 处理。这两个文件会随构建产物一起上传，但不影响访问。
+
+### 其它静态托管
+
+Nginx 需要把未命中的路径回退到 `index.html`：
+
+```nginx
+location / {
+  root /srv/tools/dist;
+  try_files $uri $uri/ /index.html;
+}
+```
+
+Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json` 的 rewrites。GitHub Pages 不支持自定义回退规则，直接访问子路由会落到 404 页，常见做法是复制一份 `index.html` 命名为 `404.html`（配合 `BASE_URL=/仓库名/` 构建），或者部署到上面任意一个支持回退的静态托管。
+
 ## 环境变量
 
 把 `.env.example` 复制为 `.env`（`.env` 已在 `.gitignore` 中，不会提交），按需修改；`pnpm dev` / `pnpm build` 会自动读取。
@@ -112,8 +202,13 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 | 变量 | 说明 | 默认 |
 | --- | --- | --- |
 | `VITE_SHOW_REWARD_BUTTON` | 是否显示顶部「赞赏」按钮，`true` / `1` / `yes` / `on` 开启 | 不显示 |
+| `VITE_ICP_NUMBER` | ICP 备案号，非空时显示在侧边栏底部版权信息下方，并链接到工信部备案系统 | 不显示 |
+| `VITE_UMAMI_URL` | Umami 地址，可填站点根地址或完整脚本地址；与站点 ID 同时非空时启用统计 | 不启用 |
+| `VITE_UMAMI_SITE_ID` | Umami 站点 ID；与地址同时非空时启用统计 | 不启用 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
 | `GIT_VERSION` | 覆盖侧边栏底部的编译期 git 版本号 | 自动读取 `git describe` |
+
+Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
 部署到 Cloudflare Pages、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
 
@@ -142,7 +237,8 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 
 ```
 ├── locales/                     # ★ 公共语言包（zh.json / en.json）
-├── public/                      # 静态资源（favicon、赞赏二维码、README 截图）
+├── public/                      # 静态资源（favicon、赞赏二维码、_redirects / _headers）
+├── screenshots/                 # README 截图（仅文档使用，不打包进 dist）
 ├── src/
 │   ├── assets/                  # 图片、SVG 等资源
 │   ├── components/              # 通用组件（工具卡片、菜单、语言切换、赞赏按钮、可复制输入框等）
@@ -151,7 +247,7 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 │   ├── modules/
 │   │   └── command-palette/     # ★ 命令面板搜索（面板组件 + store + 选项组件）
 │   ├── pages/                   # 页面（首页、关于、404）
-│   ├── plugins/                 # 插件（i18n、naive-ui discrete API）
+│   ├── plugins/                 # 插件（i18n、naive-ui、Umami 统计）
 │   ├── stores/                  # 全局状态（主题、菜单折叠等）
 │   ├── tools/                   # ★ 工具目录（每个工具一个文件夹）
 │   │   ├── index.ts             # ★ 工具注册表（新增工具在这里注册）
@@ -168,6 +264,10 @@ pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.n
 │   ├── main.ts                  # 入口
 │   ├── router.ts                # 路由（根据工具注册表自动生成）
 │   └── themes.ts                # Naive UI 明 / 暗主题覆盖
+├── .env.example                 # 环境变量示例（复制为 .env 使用）
+├── .nvmrc                       # Node 版本（Cloudflare Pages / 本地通用）
+├── wrangler.toml                # Cloudflare Pages 项目配置
+├── esa.jsonc                    # 阿里云 ESA Pages 项目配置
 ├── unocss.config.ts             # UnoCSS 配置
 └── vite.config.ts               # Vite 配置（base、alias、manualChunks）
 ```
@@ -270,32 +370,11 @@ export const toolsByCategory: ToolCategory[] = [
 - `app.version` —— 侧边栏底部显示的版本号，构建时由 `git describe --tags --always --dirty` 注入，可用 `GIT_VERSION` 覆盖
 - `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 或 `.env` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
 - `app.showRewardButton` —— 是否显示顶部「赞赏」按钮，由 `VITE_SHOW_REWARD_BUTTON` 控制，默认关闭
+- `app.icpNumber` —— ICP 备案号，由 `VITE_ICP_NUMBER` 提供，非空时显示在侧边栏底部版权信息下方
+- `app.umamiUrl` / `app.umamiSiteId` —— Umami 统计地址与站点 ID，两者都非空时注入跟踪脚本
 - `links.github` —— 顶栏 GitHub 按钮与命令面板「GitHub 仓库」命令跳转的地址，改自己仓库只需改这一处
 
 顶栏「赞赏」按钮弹出二维码窗口，图片放在 `public/reward-wepay.png`（微信）与 `public/reward-alipay.png`（支付宝），组件为 `src/components/RewardButton.vue`，文案在语言包的 `reward.*`。默认不显示，设置 `VITE_SHOW_REWARD_BUTTON=true` 开启；条件渲染在 `src/layouts/base.layout.vue`。
-
-## 构建与部署
-
-```bash
-# 部署在域名根路径
-pnpm build
-
-# 部署在子路径（如 GitHub Pages 项目页 /tools/）
-BASE_URL=/tools/ pnpm build
-```
-
-`dist/` 是纯静态文件，扔到任意静态托管（Nginx、Caddy、Vercel、Netlify、Cloudflare Pages、对象存储）即可。Cloudflare Pages / 阿里云 ESA Pages 构建时，在平台设置 `VITE_SHOW_REWARD_BUTTON`、`BASE_URL` 等环境变量即可，无需提交 `.env`。
-
-路由用的是 History 模式，需要把未命中的路径回退到 `index.html`：
-
-```nginx
-location / {
-  root /srv/tools/dist;
-  try_files $uri $uri/ /index.html;
-}
-```
-
-Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json` 的 rewrites；Cloudflare Pages 用 `_redirects` 同样的写法。GitHub Pages 不支持自定义回退规则，直接访问子路由会落到 404 页，常见做法是复制一份 `index.html` 命名为 `404.html`（配合 `BASE_URL=/仓库名/` 构建），或者干脆部署到上面任意一个支持回退的静态托管。
 
 ## 正确性与已知限制
 
@@ -315,25 +394,12 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 - `NoPadding` 不处理非整数倍分组的尾部字节（crypto-js 的已知行为），无填充时请保证明文长度对齐。
 - 加密强度取决于浏览器环境，敏感密钥请勿在生产环境用网页生成、复制、粘贴。
 
-## 路线图
-
-按 it-tools 的分类继续补齐，优先级从高到低：
-
-- [ ] 开发分组：UUID / NanoID 生成、JSON ↔ YAML / XML、正则测试、时间戳批量转换、Diff 对比
-- [ ] 文本分组：大小写与命名风格转换、字数统计、文本去重与排序、Slugify
-- [ ] 网络分组：HTTP 状态码查询、User-Agent 解析、Base32 / Hex 编解码
-- [ ] 图片与视频：图片格式转换、二维码生成与解析、颜色转换（HEX / RGB / HSL）
-- [ ] 工程化：单元测试（Vitest）、CI（构建 + 类型检查）、Docker 镜像与一键部署示例
-
-想推哪个可以先开 issue 或直接提 PR。
-
 ## 参与贡献
 
 1. Fork 本仓库，新建分支。
 2. `pnpm install`，改动后确保 `pnpm typecheck` 与 `pnpm build` 通过。
 3. 新增或修改文案时，`zh.json` 与 `en.json` 的 key 必须保持一致（两边都要补）。
 4. 代码风格遵循 `.prettierrc`（含分号、单引号、120 列），提交前可用编辑器格式化。
-5. 提 PR 时说明动机与影响的工具，界面改动请附截图。
 
 ## 致谢
 
@@ -344,5 +410,3 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 ## License
 
 [AGPL-3.0](./LICENSE)
-
-本项目沿用了 [it-tools](https://github.com/CorentinTh/it-tools) 的 AGPL-3.0 许可证。如果你希望改成 MIT，请替换 `LICENSE` 文件并同步更新本节。

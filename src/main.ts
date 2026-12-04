@@ -6,6 +6,7 @@ import 'virtual:uno.css';
 
 import { naive } from './plugins/naive.plugin';
 import { i18nPlugin } from './plugins/i18n.plugin';
+import { setupUmami } from './plugins/umami.plugin';
 
 import App from './App.vue';
 import router from './router';
@@ -19,3 +20,5 @@ app.use(router);
 app.use(naive);
 
 app.mount('#app');
+
+setupUmami();

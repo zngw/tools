@@ -5,6 +5,9 @@
   "packageManager": "pnpm@10.12.1",
   "description": "一个网页工具集合 - Handy online tools for developers",
   "license": "MIT",
+  "engines": {
+    "node": "22"
+  },
   "keywords": [
     "tools",
     "productivity",
