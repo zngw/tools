@@ -8,19 +8,46 @@ import { NaiveUiResolver } from 'unplugin-vue-components/resolvers';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig, loadEnv } from 'vite';
 
-// 编译期读取 git 版本（tag/短哈希，工作区有改动时带 -dirty）。
-// 无 git 环境或源码包部署时可用 GIT_VERSION 环境变量覆盖，最终回退为 unknown。
+const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+
+function readEnv(...keys: string[]): string {
+  for (const key of keys) {
+    const value = process.env[key]?.trim();
+    if (value) {
+      return value;
+    }
+  }
+  return '';
+}
+
+// 编译期读取 git 版本（tag / 短哈希，工作区有改动时带 -dirty）。
+// GitHub Actions 的 tag 构建优先使用触发标签；无 .git 或未拉取标签时，
+// 回退到平台注入的提交 SHA；最终可用 GIT_VERSION 覆盖。
 function getGitVersion(): string {
+  if (process.env.GITHUB_REF_TYPE === 'tag') {
+    const tag = readEnv('GITHUB_REF_NAME');
+    if (tag) {
+      return tag;
+    }
+  }
+
   try {
-    return execSync('git describe --tags --always --dirty', {
+    const described = execSync('git describe --tags --always --dirty', {
+      cwd: projectRoot,
       stdio: ['ignore', 'pipe', 'ignore'],
     })
       .toString()
       .trim();
+    if (described) {
+      return described;
+    }
   }
   catch {
-    return 'unknown';
+    // 无 git 环境或浅克隆中没有可用标签，继续回退到平台提交 SHA。
   }
+
+  const sha = readEnv('GITHUB_SHA', 'CF_PAGES_COMMIT_SHA', 'CI_COMMIT_SHA');
+  return sha ? sha.slice(0, 7) : 'unknown';
 }
 
 // https://vitejs.dev/config/
