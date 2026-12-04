@@ -203,7 +203,7 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 | `VITE_UMAMI_URL` | Umami URL, either the site root or the full script URL; analytics is enabled when both this and the site ID are non-empty | Disabled |
 | `VITE_UMAMI_SITE_ID` | Umami site ID; analytics is enabled when both this and the URL are non-empty | Disabled |
 | `BASE_URL` | Deployment sub-path (same as `BASE_URL` at build time) | `/` |
-| `GIT_VERSION` | Override the compile-time git version shown at the bottom of the sidebar | Read from the git tag / commit hash |
+| `GIT_VERSION` | Override the compile-time git version shown at the bottom of the sidebar | Read the nearest git tag (tag name only) |
 
 Umami analytics is enabled when **both** `VITE_UMAMI_URL` and `VITE_UMAMI_SITE_ID` are non-empty: the tracker script is injected after the page loads. The URL can be `https://cloud.umami.is` (appends `/script.js` automatically) or the full `https://cloud.umami.is/script.js`; Umami tracks SPA route changes automatically, so no extra instrumentation is needed.
 
@@ -364,7 +364,7 @@ Inspired by the it-tools command palette, located in `src/modules/command-palett
 
 `src/config.ts`:
 
-- `app.version` — version shown at the bottom of the sidebar; resolved at build time from git: the GitHub Actions trigger tag first, then `git describe --tags --always --dirty`, and finally a short platform commit SHA when git is unavailable; overridable with `GIT_VERSION`
+- `app.version` — version shown at the bottom of the sidebar; only the nearest git tag is shown (e.g. `v1.0.0`), without commit count, short hash, or `-dirty`; the GitHub Actions trigger tag takes priority, falling back to a short platform commit SHA when no tag is available; overridable with `GIT_VERSION`
 - `app.baseUrl` — deployment base path (override with `BASE_URL=/sub/ pnpm build` or `.env`); static assets under public (such as the reward QR codes) are referenced with this prefix
 - `app.showRewardButton` — whether to show the header "Reward" button, controlled by `VITE_SHOW_REWARD_BUTTON`, off by default
 - `app.icpNumber` — ICP filing number from `VITE_ICP_NUMBER`; shown below the copyright in the sidebar footer when non-empty

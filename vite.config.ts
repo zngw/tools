@@ -20,7 +20,8 @@ function readEnv(...keys: string[]): string {
   return '';
 }
 
-// 编译期读取 git 版本（tag / 短哈希，工作区有改动时带 -dirty）。
+// 编译期读取 git 版本：只取最近的标签名（如 v1.0.0），
+// 不追加提交数、短哈希或 -dirty 后缀。
 // GitHub Actions 的 tag 构建优先使用触发标签；无 .git 或未拉取标签时，
 // 回退到平台注入的提交 SHA；最终可用 GIT_VERSION 覆盖。
 function getGitVersion(): string {
@@ -32,7 +33,7 @@ function getGitVersion(): string {
   }
 
   try {
-    const described = execSync('git describe --tags --always --dirty', {
+    const described = execSync('git describe --tags --abbrev=0', {
       cwd: projectRoot,
       stdio: ['ignore', 'pipe', 'ignore'],
     })

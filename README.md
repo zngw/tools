@@ -206,7 +206,7 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `VITE_UMAMI_URL` | Umami 地址，可填站点根地址或完整脚本地址；与站点 ID 同时非空时启用统计 | 不启用 |
 | `VITE_UMAMI_SITE_ID` | Umami 站点 ID；与地址同时非空时启用统计 | 不启用 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
-| `GIT_VERSION` | 覆盖侧边栏底部的编译期 git 版本号 | 自动读取 git 标签 / 提交哈希 |
+| `GIT_VERSION` | 覆盖侧边栏底部的编译期 git 版本号 | 自动读取最近的 git 标签（仅标签名） |
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
@@ -367,7 +367,7 @@ export const toolsByCategory: ToolCategory[] = [
 
 `src/config.ts`：
 
-- `app.version` —— 侧边栏底部显示的版本号，构建时取 git 版本：优先 GitHub Actions 的触发标签，其次 `git describe --tags --always --dirty`，无 git 时回退到平台提交 SHA 短哈希；可用 `GIT_VERSION` 覆盖
+- `app.version` —— 侧边栏底部显示的版本号，只显示最近的 git 标签（如 `v1.0.0`），不追加提交数、短哈希或 `-dirty`；优先 GitHub Actions 的触发标签，无标签时回退到平台提交 SHA 短哈希；可用 `GIT_VERSION` 覆盖
 - `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 或 `.env` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
 - `app.showRewardButton` —— 是否显示顶部「赞赏」按钮，由 `VITE_SHOW_REWARD_BUTTON` 控制，默认关闭
 - `app.icpNumber` —— ICP 备案号，由 `VITE_ICP_NUMBER` 提供，非空时显示在侧边栏底部版权信息下方
