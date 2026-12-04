@@ -125,7 +125,7 @@ BASE_URL=/tools/ pnpm build
 
 | 文件 | 作用 |
 | --- | --- |
-| `wrangler.toml` | Workers 静态资源站点：项目名 `z-tools`、`assets.directory = "./dist"`、SPA 回退 |
+| `wrangler.toml` | Workers 静态资源站点：Worker 名称 `tools`（需与 Cloudflare 中的名称一致）、`assets.directory = "./dist"`、SPA 回退 |
 | `public/_headers` | 带哈希资源的长缓存与基础安全响应头（构建时复制到 `dist/`） |
 | `public/_redirects` | 预留的自定义跳转；SPA 回退由 `wrangler.toml` 的 `not_found_handling` 处理 |
 | `.nvmrc` | 构建使用的 Node 版本（22.16.0） |
@@ -133,7 +133,7 @@ BASE_URL=/tools/ pnpm build
 `wrangler.toml` 是一个纯静态资源站点，不需要 Worker 脚本（没有 `main` 入口）：
 
 ```toml
-name = "z-tools"
+name = "tools"
 compatibility_date = "2026-12-04"
 workers_dev = true
 
@@ -148,7 +148,13 @@ not_found_handling = "single-page-application"
 - Deploy command：`npx wrangler deploy`
 - 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`
 
-部署成功后地址是 `https://z-tools.<你的 workers.dev 子域>.workers.dev`，可在 Worker 的 Settings → Domains & Routes 中绑定自定义域名。
+> **Deploy command 不要加 `--dry-run`**：`wrangler deploy --dry-run` 只校验配置，不会上传或发布，访问到的仍是 Worker 模板的 `Hello world`。必须是 `npx wrangler deploy`。
+>
+> **Worker 名称要与平台一致**：`wrangler.toml` 的 `name` 必须等于 Cloudflare 中的 Worker 名称（本项目为 `tools`）。不一致时 Workers Builds 会以平台名称为准并提示创建 PR 修正；想用 `z-tools` 命名，需先在 Cloudflare 中重命名 Worker。
+>
+> **版本号回退**：Workers Builds 使用浅克隆，通常拿不到历史标签，侧边栏版本号会回退到 `package.json` 的 `version`（`1.0.0` 显示为 `v1.0.0`）。发布新版本时记得同步修改 `package.json`，或在 Build variables 中设置 `GIT_VERSION=v1.0.0` 固定版本。
+
+部署成功后地址是 `https://tools.<你的 workers.dev 子域>.workers.dev`，可在 Worker 的 Settings → Domains & Routes 中绑定自定义域名。
 
 **API Token 权限**：Workers Builds 使用的 Token 需要 `Account → Workers Scripts → Edit`，以及账号与用户信息的读取权限（`Account Settings: Read`、`User Details: Read`）。构建时报 `Authentication error [code: 10000]` 通常是 Token 缺少上述权限。
 
@@ -159,7 +165,7 @@ pnpm build
 npx wrangler deploy
 ```
 
-首次运行会提示登录并创建 Worker；名称由 `wrangler.toml` 的 `name` 决定。`package.json` 锁定 `pnpm@10.12.1`，Cloudflare 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
+首次运行会提示登录并创建 Worker；名称由 `wrangler.toml` 的 `name` 决定，需与 Cloudflare 中的 Worker 名称一致。`package.json` 锁定 `pnpm@10.12.1`，Cloudflare 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
 
 > 如果仍要使用 Cloudflare Pages：Pages 项目会自动发布构建输出，Deploy command 留空即可（或使用 `npx wrangler pages deploy dist`），并在 `public/_redirects` 中补 `/* /index.html 200`。Pages 的 Token 需要 `Account → Cloudflare Pages → Edit`，与 Workers 的权限不通用。
 
@@ -223,7 +229,7 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `VITE_UMAMI_URL` | Umami 地址，可填站点根地址或完整脚本地址；与站点 ID 同时非空时启用统计 | 不启用 |
 | `VITE_UMAMI_SITE_ID` | Umami 站点 ID；与地址同时非空时启用统计 | 不启用 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
-| `GIT_VERSION` | 覆盖侧边栏底部的编译期 git 版本号 | 自动读取最近的 git 标签（仅标签名） |
+| `GIT_VERSION` | 覆盖侧边栏底部的编译期版本号 | 最近的 git 标签；无标签时用 `package.json` 的 `version`（如 `v1.0.0`） |
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
@@ -384,7 +390,7 @@ export const toolsByCategory: ToolCategory[] = [
 
 `src/config.ts`：
 
-- `app.version` —— 侧边栏底部显示的版本号，只显示最近的 git 标签（如 `v1.0.0`），不追加提交数、短哈希或 `-dirty`；优先 GitHub Actions 的触发标签，无标签时回退到平台提交 SHA 短哈希；可用 `GIT_VERSION` 覆盖
+- `app.version` —— 侧边栏底部显示的版本号，只显示最近的 git 标签（如 `v1.0.0`），不追加提交数、短哈希或 `-dirty`；优先 GitHub Actions 的触发标签，其次 `git describe`，拿不到标签时使用 `package.json` 的 `version`（加 `v` 前缀），最后回退到平台提交 SHA；可用 `GIT_VERSION` 覆盖
 - `app.baseUrl` —— 部署的 base 路径（构建时用 `BASE_URL=/sub/ pnpm build` 或 `.env` 覆盖），public 下的静态资源（如赞赏二维码）都按此前缀引用
 - `app.showRewardButton` —— 是否显示顶部「赞赏」按钮，由 `VITE_SHOW_REWARD_BUTTON` 控制，默认关闭
 - `app.icpNumber` —— ICP 备案号，由 `VITE_ICP_NUMBER` 提供，非空时显示在侧边栏底部版权信息下方

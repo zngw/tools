@@ -122,7 +122,7 @@ BASE_URL=/tools/ pnpm build
 
 | File | Purpose |
 | --- | --- |
-| `wrangler.toml` | Workers static-assets site: project name `z-tools`, `assets.directory = "./dist"`, SPA fallback |
+| `wrangler.toml` | Workers static-assets site: Worker name `tools` (must match the name in Cloudflare), `assets.directory = "./dist"`, SPA fallback |
 | `public/_headers` | Long-term caching for hashed assets and baseline security headers (copied to `dist/` at build time) |
 | `public/_redirects` | Reserved for custom redirects; SPA fallback is handled by `not_found_handling` in `wrangler.toml` |
 | `.nvmrc` | Node version used for builds (22.16.0) |
@@ -130,7 +130,7 @@ BASE_URL=/tools/ pnpm build
 `wrangler.toml` is an assets-only site and needs no Worker script (no `main` entry point):
 
 ```toml
-name = "z-tools"
+name = "tools"
 compatibility_date = "2026-12-04"
 workers_dev = true
 
@@ -145,7 +145,13 @@ not_found_handling = "single-page-application"
 - Deploy command: `npx wrangler deploy`
 - Environment variables: add `VITE_SHOW_REWARD_BUTTON=true` to show the "Reward" button; add `BASE_URL=/sub-path/` when deploying under a sub-path
 
-After deployment the site is available at `https://z-tools.<your-workers-dev-subdomain>.workers.dev`; bind a custom domain under the Worker's Settings → Domains & Routes.
+> **Do not add `--dry-run` to the Deploy command**: `wrangler deploy --dry-run` only validates the configuration; it never uploads or publishes, so visitors still see the Worker template's `Hello world`. Use exactly `npx wrangler deploy`.
+>
+> **The Worker name must match the platform**: `name` in `wrangler.toml` must equal the Worker name in Cloudflare (this project uses `tools`). On a mismatch, Workers Builds overrides it with the platform name and offers a PR to fix the config; rename the Worker in Cloudflare first if you prefer `z-tools`.
+>
+> **Version fallback**: Workers Builds uses a shallow clone and usually cannot see historical tags, so the sidebar version falls back to `version` in `package.json` (`1.0.0` is shown as `v1.0.0`). Bump `package.json` when releasing, or pin the version with `GIT_VERSION=v1.0.0` under Build variables.
+
+After deployment the site is available at `https://tools.<your-workers-dev-subdomain>.workers.dev`; bind a custom domain under the Worker's Settings → Domains & Routes.
 
 **API token permissions**: the token used by Workers Builds needs `Account → Workers Scripts → Edit` plus read access to account and user details (`Account Settings: Read`, `User Details: Read`). `Authentication error [code: 10000]` during a build usually means the token is missing one of these.
 
@@ -156,7 +162,7 @@ pnpm build
 npx wrangler deploy
 ```
 
-On first run it prompts you to log in and create a Worker; the name comes from `name` in `wrangler.toml`. `package.json` pins `pnpm@10.12.1`, which Cloudflare uses via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
+On first run it prompts you to log in and create a Worker; the name comes from `name` in `wrangler.toml` and must match the Worker name in Cloudflare. `package.json` pins `pnpm@10.12.1`, which Cloudflare uses via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
 
 > Still using Cloudflare Pages? Pages publishes the build output automatically, so leave Deploy command empty (or use `npx wrangler pages deploy dist`) and add `/* /index.html 200` to `public/_redirects`. Pages tokens need `Account → Cloudflare Pages → Edit`, which is separate from Workers permissions.
 
@@ -220,7 +226,7 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 | `VITE_UMAMI_URL` | Umami URL, either the site root or the full script URL; analytics is enabled when both this and the site ID are non-empty | Disabled |
 | `VITE_UMAMI_SITE_ID` | Umami site ID; analytics is enabled when both this and the URL are non-empty | Disabled |
 | `BASE_URL` | Deployment sub-path (same as `BASE_URL` at build time) | `/` |
-| `GIT_VERSION` | Override the compile-time git version shown at the bottom of the sidebar | Read the nearest git tag (tag name only) |
+| `GIT_VERSION` | Override the compile-time version shown at the bottom of the sidebar | The nearest git tag; when no tag is available, `version` from `package.json` (e.g. `v1.0.0`) |
 
 Umami analytics is enabled when **both** `VITE_UMAMI_URL` and `VITE_UMAMI_SITE_ID` are non-empty: the tracker script is injected after the page loads. The URL can be `https://cloud.umami.is` (appends `/script.js` automatically) or the full `https://cloud.umami.is/script.js`; Umami tracks SPA route changes automatically, so no extra instrumentation is needed.
 
@@ -381,7 +387,7 @@ Inspired by the it-tools command palette, located in `src/modules/command-palett
 
 `src/config.ts`:
 
-- `app.version` — version shown at the bottom of the sidebar; only the nearest git tag is shown (e.g. `v1.0.0`), without commit count, short hash, or `-dirty`; the GitHub Actions trigger tag takes priority, falling back to a short platform commit SHA when no tag is available; overridable with `GIT_VERSION`
+- `app.version` — version shown at the bottom of the sidebar; only the nearest git tag is shown (e.g. `v1.0.0`), without commit count, short hash, or `-dirty`; the GitHub Actions trigger tag takes priority, then `git describe`, then `version` from `package.json` (prefixed with `v`), and finally a short platform commit SHA; overridable with `GIT_VERSION`
 - `app.baseUrl` — deployment base path (override with `BASE_URL=/sub/ pnpm build` or `.env`); static assets under public (such as the reward QR codes) are referenced with this prefix
 - `app.showRewardButton` — whether to show the header "Reward" button, controlled by `VITE_SHOW_REWARD_BUTTON`, off by default
 - `app.icpNumber` — ICP filing number from `VITE_ICP_NUMBER`; shown below the copyright in the sidebar footer when non-empty

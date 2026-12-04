@@ -1,7 +1,8 @@
 # Cloudflare Workers 静态资源站点配置（无需 Worker 脚本）
 # 构建：pnpm build（产物在 dist/）
-# 部署：npx wrangler deploy
-name = "z-tools"
+# 部署：npx wrangler deploy（不要加 --dry-run）
+# name 必须与 Cloudflare 中的 Worker 名称一致
+name = "tools"
 compatibility_date = "2026-12-04"
 workers_dev = true
 

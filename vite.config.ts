@@ -1,4 +1,6 @@
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 import vue from '@vitejs/plugin-vue';
@@ -20,10 +22,26 @@ function readEnv(...keys: string[]): string {
   return '';
 }
 
-// 编译期读取 git 版本：只取最近的标签名（如 v1.0.0），
+// 读取 package.json 的 version 作为无标签时的兜底，统一加 v 前缀（1.0.0 -> v1.0.0）。
+function getPackageVersion(): string {
+  try {
+    const pkg = JSON.parse(
+      readFileSync(join(projectRoot, 'package.json'), 'utf8'),
+    ) as { version?: string };
+    const version = pkg.version?.trim().replace(/^v/i, '');
+    return version ? `v${version}` : '';
+  }
+  catch {
+    return '';
+  }
+}
+
+// 编译期读取版本：只取最近的标签名（如 v1.0.0），
 // 不追加提交数、短哈希或 -dirty 后缀。
-// GitHub Actions 的 tag 构建优先使用触发标签；无 .git 或未拉取标签时，
-// 回退到平台注入的提交 SHA；最终可用 GIT_VERSION 覆盖。
+// 顺序：GitHub Actions 触发标签 -> git describe -> package.json 的 version
+// -> 平台注入的提交 SHA；最终可用 GIT_VERSION 覆盖。
+// Cloudflare Workers Builds 是浅克隆，通常拿不到历史标签，
+// 因此会回退到 package.json 的 version（发布新版本时需同步修改）。
 function getGitVersion(): string {
   if (process.env.GITHUB_REF_TYPE === 'tag') {
     const tag = readEnv('GITHUB_REF_NAME');
@@ -44,10 +62,15 @@ function getGitVersion(): string {
     }
   }
   catch {
-    // 无 git 环境或浅克隆中没有可用标签，继续回退到平台提交 SHA。
+    // 无 git 环境或浅克隆中没有可用标签，继续回退。
   }
 
-  const sha = readEnv('GITHUB_SHA', 'CF_PAGES_COMMIT_SHA', 'CI_COMMIT_SHA');
+  const packageVersion = getPackageVersion();
+  if (packageVersion) {
+    return packageVersion;
+  }
+
+  const sha = readEnv('WORKERS_CI_COMMIT_SHA', 'GITHUB_SHA', 'CF_PAGES_COMMIT_SHA', 'CI_COMMIT_SHA');
   return sha ? sha.slice(0, 7) : 'unknown';
 }
 
