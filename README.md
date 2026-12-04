@@ -119,32 +119,49 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` 是纯静态文件，可部署到任意静态托管。路由使用 History 模式，需要把未命中的路径回退到 `index.html`。仓库已内置 Cloudflare Pages 与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
+`dist/` 是纯静态文件，可部署到任意静态托管。路由使用 History 模式，需要把未命中的路径回退到 `index.html`。仓库已内置 Cloudflare Workers（静态资源）与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
 
-### Cloudflare Pages
+### Cloudflare Workers
 
 | 文件 | 作用 |
 | --- | --- |
-| `wrangler.toml` | 项目名 `z-tools`、输出目录 `dist`，可直接用 Wrangler CLI 部署 |
-| `public/_redirects` | SPA 回退：`/* /index.html 200`（构建时复制到 `dist/`） |
-| `public/_headers` | 带哈希资源的长缓存与基础安全响应头 |
+| `wrangler.toml` | Workers 静态资源站点：项目名 `z-tools`、`assets.directory = "./dist"`、SPA 回退 |
+| `public/_headers` | 带哈希资源的长缓存与基础安全响应头（构建时复制到 `dist/`） |
+| `public/_redirects` | 预留的自定义跳转；SPA 回退由 `wrangler.toml` 的 `not_found_handling` 处理 |
 | `.nvmrc` | 构建使用的 Node 版本（22.16.0） |
 
-**Git 集成部署**：在 Cloudflare Dashboard 创建 Pages 项目并连接本仓库，构建配置填：
+`wrangler.toml` 是一个纯静态资源站点，不需要 Worker 脚本（没有 `main` 入口）：
 
-- Framework preset：`Vue`（或 `None`）
+```toml
+name = "z-tools"
+compatibility_date = "2026-12-04"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+```
+
+**Git 集成部署**：Cloudflare Dashboard → Workers & Pages → Create → Workers → Connect to Git，选择本仓库，然后填：
+
 - Build command：`pnpm build`
-- Build output directory：`dist`
+- Deploy command：`npx wrangler deploy`
 - 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`
+
+部署成功后地址是 `https://z-tools.<你的 workers.dev 子域>.workers.dev`，可在 Worker 的 Settings → Domains & Routes 中绑定自定义域名。
+
+**API Token 权限**：Workers Builds 使用的 Token 需要 `Account → Workers Scripts → Edit`，以及账号与用户信息的读取权限（`Account Settings: Read`、`User Details: Read`）。构建时报 `Authentication error [code: 10000]` 通常是 Token 缺少上述权限。
 
 **命令行部署**：
 
 ```bash
 pnpm build
-npx wrangler pages deploy dist
+npx wrangler deploy
 ```
 
-首次运行会提示登录并创建项目；项目名需与 `wrangler.toml` 的 `name` 一致，或用 `--project-name` 指定。`package.json` 锁定 `pnpm@10.12.1`，Cloudflare Pages 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
+首次运行会提示登录并创建 Worker；名称由 `wrangler.toml` 的 `name` 决定。`package.json` 锁定 `pnpm@10.12.1`，Cloudflare 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
+
+> 如果仍要使用 Cloudflare Pages：Pages 项目会自动发布构建输出，Deploy command 留空即可（或使用 `npx wrangler pages deploy dist`），并在 `public/_redirects` 中补 `/* /index.html 200`。Pages 的 Token 需要 `Account → Cloudflare Pages → Edit`，与 Workers 的权限不通用。
 
 ### 阿里云 ESA Pages
 
@@ -180,7 +197,7 @@ npx esa-cli@latest deploy --name z-tools --assets ./dist
 
 CI 中可把凭据放进 `ESA_ACCESS_KEY_ID` / `ESA_ACCESS_KEY_SECRET` 环境变量。未绑定自定义域名时，ESA 提供的是带 Token 的临时预览地址（约 1 小时有效）；正式使用需在 ESA 中绑定已接入并完成备案的域名。
 
-> `public/_redirects`、`public/_headers` 是 Cloudflare 专用文件，ESA Pages 不使用；ESA 的 SPA 回退由 `esa.jsonc` 的 `notFoundStrategy` 处理。这两个文件会随构建产物一起上传，但不影响访问。
+> `public/_redirects`、`public/_headers` 只对 Cloudflare（Workers / Pages）生效，ESA Pages 不使用；ESA 的 SPA 回退由 `esa.jsonc` 的 `notFoundStrategy` 处理。这两个文件会随构建产物一起上传，但不影响访问。
 
 ### 其它静态托管
 
@@ -210,7 +227,7 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
-部署到 Cloudflare Pages、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
+部署到 Cloudflare、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
 
 > 只有 `VITE_` 前缀的变量会暴露给浏览器端代码；`BASE_URL`、`GIT_VERSION` 只在构建阶段使用。
 
@@ -265,8 +282,8 @@ Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启
 │   ├── router.ts                # 路由（根据工具注册表自动生成）
 │   └── themes.ts                # Naive UI 明 / 暗主题覆盖
 ├── .env.example                 # 环境变量示例（复制为 .env 使用）
-├── .nvmrc                       # Node 版本（Cloudflare Pages / 本地通用）
-├── wrangler.toml                # Cloudflare Pages 项目配置
+├── .nvmrc                       # Node 版本（Cloudflare / 本地通用）
+├── wrangler.toml                # Cloudflare Workers 静态资源配置
 ├── esa.jsonc                    # 阿里云 ESA Pages 项目配置
 ├── unocss.config.ts             # UnoCSS 配置
 └── vite.config.ts               # Vite 配置（base、alias、manualChunks）
