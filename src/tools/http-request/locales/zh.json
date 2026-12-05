@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "http-request": {
+      "title": "HTTP 接口测试",
+      "description": "在浏览器中发送 GET、POST、PUT 等 HTTP 请求，查看状态码、响应头、响应体与耗时。默认使用本站内置代理转发，纯静态部署时自动回退为浏览器直连。",
+      "urlPlaceholder": "输入请求地址，例如 https://jsonplaceholder.typicode.com/posts/1",
+      "send": "发送",
+      "sending": "请求中…",
+      "cancel": "取消",
+      "examplesLabel": "示例：",
+      "proxyBadge": "经代理",
+      "tabs": {
+        "params": "查询参数",
+        "headers": "请求头",
+        "body": "请求体",
+        "auth": "认证"
+      },
+      "paramsHint": "发送时会自动把启用的参数拼接到 URL 的查询字符串中。",
+      "headersHint": "部分自定义请求头会触发浏览器的预检请求（OPTIONS），目标接口需要允许对应的请求头。",
+      "keyValue": {
+        "key": "键",
+        "value": "值",
+        "add": "添加一行",
+        "remove": "删除"
+      },
+      "body": {
+        "mode": "请求体类型",
+        "none": "无",
+        "json": "JSON",
+        "text": "文本",
+        "form": "表单",
+        "jsonPlaceholder": "{'{'}\n  \"name\": \"Z-TOOLS\"\n{'}'}",
+        "textPlaceholder": "输入纯文本请求体…",
+        "invalidJson": "JSON 格式有误，仍会按原文发送。",
+        "formHint": "以 application/x-www-form-urlencoded 格式发送。",
+        "noneHint": "当前请求不发送请求体。"
+      },
+      "auth": {
+        "type": "认证方式",
+        "none": "无",
+        "bearer": "Bearer Token",
+        "basic": "Basic 认证",
+        "tokenPlaceholder": "输入 Bearer Token",
+        "username": "用户名",
+        "password": "密码",
+        "hint": "认证信息只保存在当前页面，刷新后清空；启用代理时会随请求交给代理转发。"
+      },
+      "response": {
+        "title": "响应",
+        "empty": "发送请求后，这里会显示状态码、响应头和响应体。",
+        "loading": "正在等待响应…",
+        "body": "响应体",
+        "headers": "响应头",
+        "pretty": "格式化",
+        "emptyBody": "响应体为空",
+        "copy": "复制响应",
+        "download": "下载响应",
+        "noHeaders": "没有可显示的响应头",
+        "time": "耗时",
+        "size": "大小",
+        "truncated": "响应体较大，这里只显示前 200 KB；复制和下载仍包含完整内容。"
+      },
+      "curl": {
+        "copy": "复制为 cURL",
+        "copied": "已复制 cURL 命令"
+      },
+      "errors": {
+        "invalidUrl": "请输入有效的 http:// 或 https:// 地址。",
+        "cors": "请求失败：目标接口可能未允许跨域（CORS），或网络不可达。",
+        "proxy": "代理请求失败：请确认代理地址可访问，且代理允许当前站点跨域。",
+        "network": "请求失败：{message}",
+        "aborted": "请求已取消。"
+      },
+      "hints": {
+        "cors": "请求由浏览器直接发往目标，不会经过本站服务器；目标接口需要允许跨域（CORS）才能读取响应，HTTPS 页面也无法请求 http:// 地址。",
+        "proxy": "请求会优先通过本站内置代理 {url} 转发，可访问未开启跨域（CORS）的接口；如果当前部署没有代理后端（例如本地 pnpm dev 或纯静态托管），会自动回退为浏览器直连。",
+        "proxyCustom": "请求会先发往自定义代理 {url}，由代理转发到目标接口；代理不可用时会提示代理错误，不会回退为直连。"
+      }
+    }
+  }
+}

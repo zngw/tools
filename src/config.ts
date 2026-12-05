@@ -16,6 +16,23 @@ function normalizeUmamiUrl(value: string | undefined): string {
     : `${withProtocol.replace(/\/+$/, '')}/script.js`;
 }
 
+// 自建 HTTP 代理地址：默认使用内置函数 /api/http-proxy。
+// - 留空：使用内置代理（Cloudflare / ESA 部署时生效，纯静态部署会自动回退为直连）
+// - off / none / false / disabled / 0：完全禁用代理，只走浏览器直连
+// - 其他：视为自定义代理地址（相对路径或完整 URL）
+function normalizeHttpProxyUrl(value: string | undefined): string {
+  const trimmed = (value ?? '').trim();
+  if (!trimmed) {
+    return '/api/http-proxy';
+  }
+  if (['off', 'none', 'false', 'disabled', '0'].includes(trimmed.toLowerCase())) {
+    return '';
+  }
+  return trimmed.replace(/\/+$/, '');
+}
+
+const httpProxyUrl = normalizeHttpProxyUrl(import.meta.env.VITE_HTTP_PROXY_URL);
+
 export const config = {
   app: {
     name: 'Z-TOOLS',
@@ -26,6 +43,12 @@ export const config = {
     icpNumber: (import.meta.env.VITE_ICP_NUMBER ?? '').trim(),
     umamiUrl: normalizeUmamiUrl(import.meta.env.VITE_UMAMI_URL),
     umamiSiteId: (import.meta.env.VITE_UMAMI_SITE_ID ?? '').trim(),
+  },
+  httpProxy: {
+    url: httpProxyUrl,
+    token: (import.meta.env.VITE_HTTP_PROXY_TOKEN ?? '').trim(),
+    // 是否使用内置同源代理：此时代理不可用（本地 dev / 纯静态托管）会自动回退为直连
+    builtin: httpProxyUrl === '/api/http-proxy',
   },
   links: {
     github: 'https://github.com/zngw/tools',

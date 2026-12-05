@@ -11,6 +11,13 @@ interface ImportMetaEnv {
   readonly VITE_UMAMI_URL?: string;
   /** Umami 站点 ID；与地址同时非空时启用统计 */
   readonly VITE_UMAMI_SITE_ID?: string;
+  /**
+   * 自建 HTTP 代理地址；留空默认使用内置函数 /api/http-proxy（Cloudflare / ESA 部署）。
+   * 填 off / none / false / disabled / 0 可完全禁用代理，只走浏览器直连。
+   */
+  readonly VITE_HTTP_PROXY_URL?: string;
+  /** 可选的代理访问令牌，需与服务端 HTTP_PROXY_TOKEN 一致 */
+  readonly VITE_HTTP_PROXY_TOKEN?: string;
 }
 
 declare module '*.vue' {

@@ -2,6 +2,8 @@
   // 阿里云 ESA Pages 构建配置（优先级高于控制台）
   "name": "z-tools",
   "description": "Z-TOOLS 开发者在线工具箱",
+  // 边缘函数入口：承载 /api/http-proxy，与 Cloudflare Pages Functions 共用核心逻辑
+  "entry": "./src/esa-entry.ts",
   "installCommand": "pnpm install",
   "buildCommand": "pnpm build",
   "assets": {

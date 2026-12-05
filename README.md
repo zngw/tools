@@ -13,7 +13,7 @@
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6.svg)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)
-![tools](https://img.shields.io/badge/tools-17-2080f0.svg)
+![tools](https://img.shields.io/badge/tools-18-2080f0.svg)
 
 </div>
 
@@ -22,7 +22,7 @@
 <details>
 <summary>English summary</summary>
 
-A self-hosted, privacy-first collection of 17 developer utilities (crypto, converters, web).
+A self-hosted, privacy-first collection of 18 developer utilities (crypto, converters, web).
 Everything runs locally in the browser — no data ever leaves your machine.
 Built with Vue 3 + TypeScript + Vite + Naive UI, bilingual UI (中文 / English), light & dark themes.
 Structure and visual style are inspired by [it-tools](https://github.com/CorentinTh/it-tools).
@@ -61,7 +61,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 ## 内置工具
 
-共 17 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
+共 18 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
 
 ### 加密（Crypto）
 
@@ -91,6 +91,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 | 工具 | 说明 |
 | --- | --- |
+| [HTTP 接口测试](src/tools/http-request/) | 默认经内置代理转发（纯静态部署自动回退为浏览器直连）：GET / POST / PUT / PATCH / DELETE / HEAD / OPTIONS，查询参数、请求头、JSON / 文本 / 表单请求体与 Bearer / Basic 认证，展示状态码、耗时、大小、响应头与格式化响应体，支持复制为 cURL、复制与下载响应 |
 | [URL 编码/解码](src/tools/url-encoder/) | `encodeURIComponent` / `encodeURI` / `escape` 及对应解码，编码解码两卡并排 |
 | [JWT 解析器](src/tools/jwt-parser/) | 解析 Header 与 Payload，标注标准声明含义、时间类声明转可读日期、是否过期 |
 | [SSL 证书检测](src/tools/ssl-certificate-checker/) | 粘贴或上传 PEM / CRT / CER / DER 证书，离线解析主体、颁发者、有效期、SAN、密钥用途与指纹，并检查域名是否被证书覆盖 |
@@ -101,7 +102,8 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 ```bash
 pnpm install      # 安装依赖
-pnpm dev          # 启动开发服务器（默认 http://localhost:5173）
+pnpm dev          # 启动开发服务器（默认 http://localhost:5173），代理自动回退为直连
+pnpm dev:pages    # 构建后用 Wrangler 启动 Pages 环境（默认 http://localhost:8788），可测试代理函数
 pnpm build        # 构建生产版本，产物在 dist/
 pnpm preview      # 本地预览构建结果（端口 5050）
 pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.node.json）
@@ -119,7 +121,7 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` 是纯静态文件，可部署到任意静态托管。路由使用 History 模式，需要把未命中的路径回退到 `index.html`。仓库已内置 Cloudflare Pages 与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
+`dist/` 是静态文件，可部署到任意静态托管；路由使用 History 模式，需要把未命中的路径回退到 `index.html`。HTTP 接口测试的代理由平台边缘函数提供，纯静态托管没有函数后端时会自动回退为浏览器直连。仓库已内置 Cloudflare Pages 与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
 
 ### Cloudflare Pages
 
@@ -128,6 +130,8 @@ BASE_URL=/tools/ pnpm build
 | `wrangler.toml` | Pages 项目配置：项目名 `z-tools`、输出目录 `dist`（供 wrangler CLI 部署使用，Git 集成部署不需要） |
 | `public/_redirects` | SPA 回退：`/* /index.html 200`（构建时复制到 `dist/`） |
 | `public/_headers` | 带哈希资源的长缓存与基础安全响应头 |
+| `public/_routes.json` | 只把 `/api/*` 交给 Pages Functions，其余请求走静态资源 |
+| `functions/api/http-proxy.ts` | 「HTTP 接口测试」代理的 Cloudflare Pages Function 入口（核心逻辑在 `src/server/http-proxy.ts`） |
 | `.nvmrc` | 构建使用的 Node 版本（22.16.0） |
 
 **Git 集成部署（无需 Token）**：Cloudflare Dashboard → Workers & Pages → 创建 Pages 项目并连接本仓库，构建配置填：
@@ -136,7 +140,7 @@ BASE_URL=/tools/ pnpm build
 - Build command：`pnpm build`
 - Build output directory：`dist`
 - Deploy command：**留空**
-- 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`
+- 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`；如需启用代理访问令牌，再加 `VITE_HTTP_PROXY_TOKEN`（与服务端 `HTTP_PROXY_TOKEN` 一致）
 
 > **Deploy command 留空即可**：Pages 构建成功后会自动发布 `dist/`，不需要 Wrangler，也不需要 API Token。如果控制台强制要求填写，用无副作用的 `echo "Pages deploy handled automatically"`；不要填 `npx wrangler deploy`（会报 `Missing entry-point to Worker script or to assets directory`）或 `npx wrangler pages deploy`（会要求 Token，权限不足时报 `Authentication error [code: 10000]`）。
 
@@ -153,11 +157,43 @@ npx wrangler pages deploy dist
 
 `package.json` 锁定 `pnpm@10.12.1`，Cloudflare Pages 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
 
+#### HTTP 接口测试代理
+
+「HTTP 接口测试」默认通过本站内置代理 `/api/http-proxy` 转发请求，因此可以测试未开启跨域（CORS）的接口。代理核心逻辑在 `src/server/http-proxy.ts`，只依赖 Web 标准 API，由两个平台各提供一个很薄的入口：
+
+| 平台 | 入口 | 说明 |
+| --- | --- | --- |
+| Cloudflare Pages | `functions/api/http-proxy.ts` | 导出 `onRequest`，由 Pages 自动识别；`public/_routes.json` 只把 `/api/*` 交给函数 |
+| 阿里云 ESA Pages | `src/esa-entry.ts` | `esa.jsonc` 的 `entry` 指向它，导出 `export default { async fetch(request, env) }` |
+
+前端默认请求相对路径 `/api/http-proxy`，无需额外配置。**纯静态部署**（本地 `pnpm dev`、Nginx 只托管 `dist/`、GitHub Pages 等）没有函数后端，代理不可用时前端会自动回退为浏览器直连，工具仍可正常使用，只是受目标 CORS 限制。想彻底禁用代理只走直连，可把 `VITE_HTTP_PROXY_URL` 设为 `off`。
+
+需要访问令牌时，在 Cloudflare Pages 项目的 Settings → Environment variables（Production 与 Preview 都加）或 ESA 项目的函数变量中设置：
+
+- `VITE_HTTP_PROXY_TOKEN` 与 `HTTP_PROXY_TOKEN` 设为同一个值，函数才会接受请求。
+
+函数的可选服务端变量：
+
+| 变量 | 说明 | 默认 |
+| --- | --- | --- |
+| `HTTP_PROXY_TOKEN` | 访问令牌；设置后要求前端 `VITE_HTTP_PROXY_TOKEN` 一致 | 不校验 |
+| `HTTP_PROXY_ALLOWED_ORIGINS` | 允许调用代理的来源，逗号分隔；缺省仅允许同源。独立 Worker / 自定义代理地址部署时填站点地址 | 同源 |
+| `HTTP_PROXY_ALLOWED_HOSTS` | 允许转发的目标域名，逗号分隔，支持 `*.example.com` | 不限制（仍拦截内网/回环地址） |
+| `HTTP_PROXY_TIMEOUT_MS` | 上游超时，毫秒；ESA 网关等待上限为 10 秒，默认值已按此收敛 | `8000` |
+| `HTTP_PROXY_MAX_REDIRECTS` | 最多跟随的重定向次数；ESA 单次最多 4 个 fetch 子请求，默认值已按此收敛 | `2` |
+| `HTTP_PROXY_MAX_BODY_BYTES` | 请求体上限，字节 | `2097152`（2 MiB） |
+| `HTTP_PROXY_MAX_RESPONSE_BYTES` | 响应体上限，字节 | `10485760`（10 MiB） |
+
+> 代理是公开可访问的转发端点。建议设置 `HTTP_PROXY_TOKEN` 与 `HTTP_PROXY_ALLOWED_HOSTS`，只允许可信接口；前端的 Token 会打包进静态资源，只能阻止随手调用，不能替代域名白名单。函数已内置内网/回环/云元数据地址拦截、重定向逐跳校验、超时和体积限制。
+
+> ESA 边缘函数限制：单次执行最多 4 个 fetch 子请求、网关等待约 10 秒、目标必须使用域名（不支持纯 IP）、URL 总长不超过 4 KB。默认的超时与重定向次数已按这些限制设置；如果目标接口需要更长的响应时间，建议把代理改成独立 Worker 或自建服务，并通过 `VITE_HTTP_PROXY_URL` 指向它。
+
 ### 阿里云 ESA Pages
 
 | 文件 | 作用 |
 | --- | --- |
-| `esa.jsonc` | 项目名 `z-tools`、安装/构建命令、静态目录与 SPA 回退 |
+| `esa.jsonc` | 项目名 `z-tools`、安装/构建命令、静态目录、SPA 回退与边缘函数入口 |
+| `src/esa-entry.ts` | ESA 边缘函数入口：把 `/api/http-proxy` 交给共享代理核心 |
 | `package.json` 的 `engines.node` | 构建使用的 Node 主版本（22） |
 
 `esa.jsonc` 是 ESA Pages 的构建配置来源，优先级高于控制台；修改构建参数后推送仓库即可重新构建：
@@ -166,6 +202,7 @@ npx wrangler pages deploy dist
 {
   "name": "z-tools",
   "description": "Z-TOOLS 开发者在线工具箱",
+  "entry": "./src/esa-entry.ts",
   "installCommand": "pnpm install",
   "buildCommand": "pnpm build",
   "assets": {
@@ -174,6 +211,8 @@ npx wrangler pages deploy dist
   }
 }
 ```
+
+`src/esa-entry.ts` 导出 `export default { async fetch(request, env) }`，只处理 `/api/http-proxy`，其余请求交回静态资源。ESA 在同时启用边缘函数与 `singlePageApplication` 时，导航请求（`Sec-Fetch-Mode: navigate`）会直接返回 `index.html`，不会进入函数；HTTP 工具的请求是 `fetch`（XHR），不受影响。
 
 **Git 集成部署**：ESA 控制台 → 边缘计算和 AI → 函数和 Pages → 创建 → 导入 GitHub 仓库，选择本仓库即可，构建参数由 `esa.jsonc` 提供。需要「赞赏」按钮时，在项目的环境变量中设置 `VITE_SHOW_REWARD_BUTTON=true`。
 
@@ -212,6 +251,8 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `VITE_ICP_NUMBER` | ICP 备案号，非空时显示在侧边栏底部版权信息下方，并链接到工信部备案系统 | 不显示 |
 | `VITE_UMAMI_URL` | Umami 地址，可填站点根地址或完整脚本地址；与站点 ID 同时非空时启用统计 | 不启用 |
 | `VITE_UMAMI_SITE_ID` | Umami 站点 ID；与地址同时非空时启用统计 | 不启用 |
+| `VITE_HTTP_PROXY_URL` | HTTP 接口测试的代理地址；留空默认使用内置 `/api/http-proxy`，填 `off` / `none` 可禁用代理只走直连，也可填自定义代理或独立 Worker 地址 | `/api/http-proxy` |
+| `VITE_HTTP_PROXY_TOKEN` | 可选的代理访问令牌，需与服务端 `HTTP_PROXY_TOKEN` 一致 | 不发送 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
 | `GIT_VERSION` | 覆盖侧边栏底部的编译期版本号 | 最近的 git 标签；无标签时用 `package.json` 的 `version`（如 `v1.0.0`） |
 

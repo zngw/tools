@@ -13,7 +13,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6.svg)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)
-![tools](https://img.shields.io/badge/tools-17-2080f0.svg)
+![tools](https://img.shields.io/badge/tools-18-2080f0.svg)
 
 </div>
 
@@ -58,7 +58,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 
 ## Built-in tools
 
-17 tools in 3 categories. Tool names match page titles; click a name to open its source directory.
+18 tools in 3 categories. Tool names match page titles; click a name to open its source directory.
 
 ### Crypto
 
@@ -88,6 +88,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 
 | Tool | Description |
 | --- | --- |
+| [HTTP request tester](src/tools/http-request/) | Forwarded through the built-in proxy by default (falls back to direct browser calls on static-only hosts): GET / POST / PUT / PATCH / DELETE / HEAD / OPTIONS, query params, headers, JSON / text / form bodies and Bearer / Basic auth; shows status, timing, size, response headers and a formatted body, and can copy as cURL, copy or download the response |
 | [URL encode/decode](src/tools/url-encoder/) | `encodeURIComponent` / `encodeURI` / `escape` and their decoders, with encode and decode cards side by side |
 | [JWT parser](src/tools/jwt-parser/) | Parses the header and payload, annotates standard claims, converts time-related claims to readable dates, and checks expiry |
 | [SSL certificate checker](src/tools/ssl-certificate-checker/) | Paste or upload PEM / CRT / CER / DER certificates; offline parsing of subject, issuer, validity, SAN, key usage, and fingerprints, plus checks whether a domain is covered by the certificate |
@@ -98,7 +99,8 @@ Requirements: **Node 22** (developed and verified on Node 22.16; dependencies re
 
 ```bash
 pnpm install      # Install dependencies
-pnpm dev          # Start the dev server (default http://localhost:5173)
+pnpm dev          # Start the dev server (default http://localhost:5173); proxy falls back to direct calls
+pnpm dev:pages    # Build, then run the Pages runtime with Wrangler (default http://localhost:8788) to test the proxy
 pnpm build        # Build for production into dist/
 pnpm preview      # Preview the production build locally (port 5050)
 pnpm typecheck    # Type-check (tsconfig.app.json and tsconfig.node.json separately)
@@ -116,7 +118,7 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` contains plain static files and can be deployed to any static host. Routing uses History mode, so unmatched paths must fall back to `index.html`. The repository ships configuration for Cloudflare Pages and Alibaba Cloud ESA Pages; both platforms prefer the in-repo configuration.
+`dist/` contains static files and can be deployed to any static host. Routing uses History mode, so unmatched paths must fall back to `index.html`. The HTTP request tester proxy is provided by platform edge functions; static-only hosts have no function backend and the tester automatically falls back to direct browser requests. The repository ships configuration for Cloudflare Pages and Alibaba Cloud ESA Pages; both platforms prefer the in-repo configuration.
 
 ### Cloudflare Pages
 
@@ -125,6 +127,8 @@ BASE_URL=/tools/ pnpm build
 | `wrangler.toml` | Pages project configuration: project name `z-tools`, output directory `dist` (for wrangler CLI deployments; not needed for Git integration) |
 | `public/_redirects` | SPA fallback: `/* /index.html 200` (copied to `dist/` at build time) |
 | `public/_headers` | Long-term caching for hashed assets and baseline security headers |
+| `public/_routes.json` | Routes only `/api/*` to Pages Functions; everything else stays static |
+| `functions/api/http-proxy.ts` | Cloudflare Pages Function entry for the HTTP request tester proxy (core logic lives in `src/server/http-proxy.ts`) |
 | `.nvmrc` | Node version used for builds (22.16.0) |
 
 **Git integration (no token required)**: Cloudflare Dashboard → Workers & Pages → create a Pages project and connect this repository, then set:
@@ -133,7 +137,7 @@ BASE_URL=/tools/ pnpm build
 - Build command: `pnpm build`
 - Build output directory: `dist`
 - Deploy command: **leave empty**
-- Environment variables: add `VITE_SHOW_REWARD_BUTTON=true` to show the "Reward" button; add `BASE_URL=/sub-path/` when deploying under a sub-path
+- Environment variables: add `VITE_SHOW_REWARD_BUTTON=true` to show the "Reward" button; add `BASE_URL=/sub-path/` when deploying under a sub-path; to require a proxy access token, also add `VITE_HTTP_PROXY_TOKEN` (matching the server-side `HTTP_PROXY_TOKEN`)
 
 > **Leave Deploy command empty**: after a successful build Pages publishes `dist/` itself — no Wrangler and no API token required. If the console insists on a value, use the harmless `echo "Pages deploy handled automatically"`; do not use `npx wrangler deploy` (fails with `Missing entry-point to Worker script or to assets directory`) or `npx wrangler pages deploy` (requires a token and fails with `Authentication error [code: 10000]` when permissions are missing).
 
@@ -150,11 +154,43 @@ npx wrangler pages deploy dist
 
 `package.json` pins `pnpm@10.12.1`, which Cloudflare Pages uses via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
 
+#### HTTP request tester proxy
+
+The HTTP request tester forwards requests through the site's built-in `/api/http-proxy` by default, so APIs without CORS support can be tested. The proxy core lives in `src/server/http-proxy.ts`, depends only on Web standard APIs, and is wrapped by a thin platform entry on each side:
+
+| Platform | Entry | Notes |
+| --- | --- | --- |
+| Cloudflare Pages | `functions/api/http-proxy.ts` | Exports `onRequest`; Pages detects it automatically, and `public/_routes.json` sends only `/api/*` to Functions |
+| Alibaba Cloud ESA Pages | `src/esa-entry.ts` | `esa.jsonc` points `entry` at it; exports `export default { async fetch(request, env) }` |
+
+The frontend calls the relative path `/api/http-proxy`, so no extra configuration is needed. On **static-only deployments** (local `pnpm dev`, Nginx serving only `dist/`, GitHub Pages, etc.) there is no function backend, so the tester automatically falls back to direct browser requests; the tool still works, limited by the target's CORS policy. To disable the proxy entirely, set `VITE_HTTP_PROXY_URL=off`.
+
+To require an access token, set the following in Cloudflare Pages → Settings → Environment variables (both Production and Preview) or in the ESA project's function variables:
+
+- Set `VITE_HTTP_PROXY_TOKEN` and `HTTP_PROXY_TOKEN` to the same value; the function will then require the token.
+
+Optional server-side variables:
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `HTTP_PROXY_TOKEN` | Access token; when set, `VITE_HTTP_PROXY_TOKEN` must match | No check |
+| `HTTP_PROXY_ALLOWED_ORIGINS` | Comma-separated origins allowed to call the proxy; same-origin only by default. Set the site origin when deploying as a standalone Worker / custom proxy URL | Same origin |
+| `HTTP_PROXY_ALLOWED_HOSTS` | Comma-separated target host allowlist; supports `*.example.com` | Unrestricted (private/loopback addresses are still blocked) |
+| `HTTP_PROXY_TIMEOUT_MS` | Upstream timeout in milliseconds; ESA's gateway waits about 10 seconds, so the default is tuned accordingly | `8000` |
+| `HTTP_PROXY_MAX_REDIRECTS` | Maximum redirects to follow; ESA allows at most 4 fetch subrequests per invocation, so the default is tuned accordingly | `2` |
+| `HTTP_PROXY_MAX_BODY_BYTES` | Request body limit in bytes | `2097152` (2 MiB) |
+| `HTTP_PROXY_MAX_RESPONSE_BYTES` | Response body limit in bytes | `10485760` (10 MiB) |
+
+> The proxy is a publicly reachable forwarding endpoint. Prefer setting `HTTP_PROXY_TOKEN` and `HTTP_PROXY_ALLOWED_HOSTS` and only allow trusted APIs. The frontend token is bundled into static assets and only deters casual abuse; it is not a substitute for a host allowlist. The function blocks private/loopback and cloud metadata addresses, validates redirects hop by hop, and enforces timeouts and size limits.
+
+> ESA edge function limits: at most 4 fetch subrequests per invocation, a gateway wait of about 10 seconds, targets must use a domain name (bare IPs are not supported), and URLs are limited to 4 KB. The default timeout and redirect count are tuned for these limits. If a target needs a longer response time, deploy the proxy as a standalone Worker or self-hosted service and point `VITE_HTTP_PROXY_URL` at it.
+
 ### Alibaba Cloud ESA Pages
 
 | File | Purpose |
 | --- | --- |
-| `esa.jsonc` | Project name `z-tools`, install / build commands, static directory, and SPA fallback |
+| `esa.jsonc` | Project name `z-tools`, install / build commands, static directory, SPA fallback, and edge function entry |
+| `src/esa-entry.ts` | ESA edge function entry: routes `/api/http-proxy` to the shared proxy core |
 | `engines.node` in `package.json` | Node major version used for builds (22) |
 
 `esa.jsonc` is the source of build configuration for ESA Pages and takes precedence over the console; push changes to the repository to rebuild with new parameters:
@@ -163,6 +199,7 @@ npx wrangler pages deploy dist
 {
   "name": "z-tools",
   "description": "Z-TOOLS 开发者在线工具箱",
+  "entry": "./src/esa-entry.ts",
   "installCommand": "pnpm install",
   "buildCommand": "pnpm build",
   "assets": {
@@ -171,6 +208,8 @@ npx wrangler pages deploy dist
   }
 }
 ```
+
+`src/esa-entry.ts` exports `export default { async fetch(request, env) }`, handles only `/api/http-proxy`, and hands every other request back to static assets. When ESA has both an edge function and `singlePageApplication` enabled, navigation requests (`Sec-Fetch-Mode: navigate`) return `index.html` directly and do not enter the function; HTTP tester requests are `fetch` (XHR) calls and are unaffected.
 
 **Git integration**: ESA console → Edge Computing and AI → Functions and Pages → Create → Import a GitHub repository, then select this repository; build parameters come from `esa.jsonc`. To show the "Reward" button, set `VITE_SHOW_REWARD_BUTTON=true` in the project's environment variables.
 
@@ -209,6 +248,8 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 | `VITE_ICP_NUMBER` | ICP filing number; when non-empty, shown below the copyright in the sidebar footer and linked to the MIIT filing system | Hidden |
 | `VITE_UMAMI_URL` | Umami URL, either the site root or the full script URL; analytics is enabled when both this and the site ID are non-empty | Disabled |
 | `VITE_UMAMI_SITE_ID` | Umami site ID; analytics is enabled when both this and the URL are non-empty | Disabled |
+| `VITE_HTTP_PROXY_URL` | HTTP request tester proxy URL; empty uses the built-in `/api/http-proxy`, `off` / `none` disables the proxy for direct calls, or set a custom proxy / standalone Worker URL | `/api/http-proxy` |
+| `VITE_HTTP_PROXY_TOKEN` | Optional proxy access token; must match the server-side `HTTP_PROXY_TOKEN` | Not sent |
 | `BASE_URL` | Deployment sub-path (same as `BASE_URL` at build time) | `/` |
 | `GIT_VERSION` | Override the compile-time version shown at the bottom of the sidebar | The nearest git tag; when no tag is available, `version` from `package.json` (e.g. `v1.0.0`) |
 

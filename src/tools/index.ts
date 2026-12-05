@@ -15,6 +15,7 @@ import { tool as jsonMinifier } from './json-minifier';
 import { tool as urlEncoder } from './url-encoder';
 import { tool as jwtParser } from './jwt-parser';
 import { tool as sslCertificateChecker } from './ssl-certificate-checker';
+import { tool as httpRequest } from './http-request';
 import type { ToolCategory } from './tools.types';
 
 // 工具注册表：新增工具时在这里注册即可，
@@ -41,7 +42,7 @@ export const toolsByCategory: ToolCategory[] = [
   },
   {
     name: 'Web',
-    components: [urlEncoder, jwtParser, sslCertificateChecker],
+    components: [httpRequest, urlEncoder, jwtParser, sslCertificateChecker],
   },
 ];
 

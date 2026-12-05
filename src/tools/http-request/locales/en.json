@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "http-request": {
+      "title": "HTTP request tester",
+      "description": "Send GET, POST, PUT and other HTTP requests from your browser and inspect the status code, response headers, body and timing. Requests use the built-in proxy by default and fall back to direct browser calls on static-only deployments.",
+      "urlPlaceholder": "Enter a request URL, e.g. https://jsonplaceholder.typicode.com/posts/1",
+      "send": "Send",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "examplesLabel": "Examples:",
+      "proxyBadge": "Via proxy",
+      "tabs": {
+        "params": "Query params",
+        "headers": "Headers",
+        "body": "Body",
+        "auth": "Auth"
+      },
+      "paramsHint": "Enabled parameters are appended to the URL query string when the request is sent.",
+      "headersHint": "Some custom headers trigger a browser preflight (OPTIONS) request, and the target must allow those headers.",
+      "keyValue": {
+        "key": "Key",
+        "value": "Value",
+        "add": "Add row",
+        "remove": "Remove"
+      },
+      "body": {
+        "mode": "Body type",
+        "none": "None",
+        "json": "JSON",
+        "text": "Text",
+        "form": "Form",
+        "jsonPlaceholder": "{'{'}\n  \"name\": \"Z-TOOLS\"\n{'}'}",
+        "textPlaceholder": "Enter a plain-text request body…",
+        "invalidJson": "Invalid JSON. The body will still be sent as-is.",
+        "formHint": "Sent as application/x-www-form-urlencoded.",
+        "noneHint": "This request has no body."
+      },
+      "auth": {
+        "type": "Auth type",
+        "none": "None",
+        "bearer": "Bearer Token",
+        "basic": "Basic auth",
+        "tokenPlaceholder": "Enter a Bearer token",
+        "username": "Username",
+        "password": "Password",
+        "hint": "Credentials are kept in this page only and are cleared on refresh; when the proxy is enabled they are forwarded with the request."
+      },
+      "response": {
+        "title": "Response",
+        "empty": "The status code, headers and body will appear here after you send a request.",
+        "loading": "Waiting for the response…",
+        "body": "Body",
+        "headers": "Headers",
+        "pretty": "Pretty print",
+        "emptyBody": "The response body is empty",
+        "copy": "Copy response",
+        "download": "Download",
+        "noHeaders": "No response headers to display",
+        "time": "Time",
+        "size": "Size",
+        "truncated": "The response body is large, so only the first 200 KB is shown. Copy and download still include the full content."
+      },
+      "curl": {
+        "copy": "Copy as cURL",
+        "copied": "cURL command copied"
+      },
+      "errors": {
+        "invalidUrl": "Please enter a valid http:// or https:// URL.",
+        "cors": "Request failed: the target may not allow cross-origin requests (CORS), or the network is unreachable.",
+        "proxy": "Proxy request failed: make sure the proxy URL is reachable and allows this site's origin.",
+        "network": "Request failed: {message}",
+        "aborted": "Request cancelled."
+      },
+      "hints": {
+        "cors": "Requests go directly from your browser to the target and never pass through this site's server. The target must allow cross-origin requests (CORS) for the response to be readable, and an HTTPS page cannot call an http:// URL.",
+        "proxy": "Requests are forwarded through the built-in proxy at {url}, so APIs without CORS support can be tested. If the current deployment has no proxy backend (e.g. local pnpm dev or static-only hosting), it falls back to direct browser requests.",
+        "proxyCustom": "Requests are sent to the custom proxy at {url} and forwarded to the target. If the proxy is unavailable, a proxy error is shown and there is no fallback to direct requests."
+      }
+    }
+  }
+}
