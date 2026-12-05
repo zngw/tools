@@ -1,6 +1,16 @@
-# Cloudflare Pages 项目配置
-# Git 集成部署：Build command 填 pnpm build，输出目录 dist，Deploy command 留空
-# 本文件供 wrangler CLI 部署使用，Git 集成部署不需要
+# Cloudflare Workers（静态资源 + Workers Builds）项目配置
+# 控制台构建配置：
+#   Build command:              pnpm build
+#   Deploy command:             npx wrangler deploy
+#   Non-production deploy:      npx wrangler versions upload
+# 不需要填写输出目录，静态资源目录由下方的 [assets] 提供。
 name = "z-tools"
 compatibility_date = "2026-12-04"
-pages_build_output_dir = "dist"
+main = "src/worker-entry.ts"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# 只让 /api/* 先进入 Worker，其余请求由静态资源优先处理
+run_worker_first = ["/api/*"]

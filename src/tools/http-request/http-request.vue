@@ -44,7 +44,7 @@ const themeVars = useThemeVars();
 const { copy } = useCopy();
 
 const method = ref<HttpMethod>('GET');
-const url = ref('https://jsonplaceholder.typicode.com/posts/1');
+const url = ref('https://zengwu.com.cn/notify');
 const requestTab = ref<'params' | 'headers' | 'body' | 'auth'>('params');
 const params = ref<KeyValueRow[]>([createKeyValueRow()]);
 const headerRows = ref<KeyValueRow[]>([createKeyValueRow()]);

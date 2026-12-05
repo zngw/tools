@@ -100,7 +100,7 @@ Requirements: **Node 22** (developed and verified on Node 22.16; dependencies re
 ```bash
 pnpm install      # Install dependencies
 pnpm dev          # Start the dev server (default http://localhost:5173); proxy falls back to direct calls
-pnpm dev:pages    # Build, then run the Pages runtime with Wrangler (default http://localhost:8788) to test the proxy
+pnpm dev:worker   # Build, then run the Worker runtime with Wrangler (default http://localhost:8787) to test the proxy
 pnpm build        # Build for production into dist/
 pnpm preview      # Preview the production build locally (port 5050)
 pnpm typecheck    # Type-check (tsconfig.app.json and tsconfig.node.json separately)
@@ -118,41 +118,41 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` contains static files and can be deployed to any static host. Routing uses History mode, so unmatched paths must fall back to `index.html`. The HTTP request tester proxy is provided by platform edge functions; static-only hosts have no function backend and the tester automatically falls back to direct browser requests. The repository ships configuration for Cloudflare Pages and Alibaba Cloud ESA Pages; both platforms prefer the in-repo configuration.
+`dist/` contains static files and can be deployed to any static host. Routing uses History mode, so unmatched paths must fall back to `index.html`. The HTTP request tester proxy is provided by platform edge functions; static-only hosts have no function backend and the tester automatically falls back to direct browser requests. The repository ships configuration for Cloudflare Workers (static assets) and Alibaba Cloud ESA Pages; both platforms prefer the in-repo configuration.
 
-### Cloudflare Pages
+### Cloudflare Workers (static assets)
 
 | File | Purpose |
 | --- | --- |
-| `wrangler.toml` | Pages project configuration: project name `z-tools`, output directory `dist` (for wrangler CLI deployments; not needed for Git integration) |
-| `public/_redirects` | SPA fallback: `/* /index.html 200` (copied to `dist/` at build time) |
+| `wrangler.toml` | Worker configuration: name `z-tools`, entry `src/worker-entry.ts`, assets directory `dist`, `/api/*` runs the Worker first, SPA fallback |
+| `src/worker-entry.ts` | Cloudflare Worker entry: routes `/api/http-proxy` to the shared proxy core and everything else to the assets binding |
 | `public/_headers` | Long-term caching for hashed assets and baseline security headers |
-| `public/_routes.json` | Routes only `/api/*` to Pages Functions; everything else stays static |
-| `functions/api/http-proxy.ts` | Cloudflare Pages Function entry for the HTTP request tester proxy (core logic lives in `src/server/http-proxy.ts`) |
 | `.nvmrc` | Node version used for builds (22.16.0) |
 
-**Git integration (no token required)**: Cloudflare Dashboard → Workers & Pages → create a Pages project and connect this repository, then set:
+> SPA route fallback is handled by `not_found_handling = "single-page-application"` in `wrangler.toml`; the Pages-only `_redirects` file is no longer used.
 
-- Framework preset: `Vue` (or `None`)
+**Git integration (Workers Builds, no extra token required)**: Cloudflare Dashboard → Workers & Pages → create a Worker and connect this repository, then set:
+
 - Build command: `pnpm build`
-- Build output directory: `dist`
-- Deploy command: **leave empty**
+- Deploy command: `npx wrangler deploy`
+- Non-production deploy command: `npx wrangler versions upload`
+- Framework preset / output directory: leave empty (`wrangler.toml` provides them)
 - Environment variables: add `VITE_SHOW_REWARD_BUTTON=true` to show the "Reward" button; add `BASE_URL=/sub-path/` when deploying under a sub-path; to require a proxy access token, also add `VITE_HTTP_PROXY_TOKEN` (matching the server-side `HTTP_PROXY_TOKEN`)
 
-> **Leave Deploy command empty**: after a successful build Pages publishes `dist/` itself — no Wrangler and no API token required. If the console insists on a value, use the harmless `echo "Pages deploy handled automatically"`; do not use `npx wrangler deploy` (fails with `Missing entry-point to Worker script or to assets directory`) or `npx wrangler pages deploy` (requires a token and fails with `Authentication error [code: 10000]` when permissions are missing).
+> **Use `npx wrangler deploy` as the Deploy command**: the repository already defines the Worker entry `src/worker-entry.ts` and the static assets directory `dist`, so `wrangler deploy` publishes both the Worker and the assets. It no longer fails with `Missing entry-point to Worker script or to assets directory`. If the console only offers a dropdown, pick this option; use `npx wrangler versions upload` for non-production branches so previews do not overwrite production.
 
 > **Version fallback**: Cloudflare build environments use a shallow clone and usually cannot see historical tags, so the sidebar version falls back to `version` in `package.json` (`1.0.0` is shown as `v1.0.0`). Bump `package.json` when releasing, or pin the version with `GIT_VERSION=v1.0.0` under build variables.
 
-After deployment the site is available at `https://<your-project-name>.pages.dev` (or your custom domain); every push to `main` triggers a new build. Bind a custom domain under the Pages project's Custom domains.
+After deployment the site is available at `https://<your-worker-name>.<account-subdomain>.workers.dev` (or your custom domain); every push to `main` triggers a new build. Bind a custom domain under the Worker's Settings → Domains & Routes.
 
-**Command-line deployment** (optional; requires a token with `Account → Cloudflare Pages → Edit`, not needed for Git integration):
+**Command-line deployment** (optional; run `npx wrangler login` or set `CLOUDFLARE_API_TOKEN` first, not needed for Git integration):
 
 ```bash
 pnpm build
-npx wrangler pages deploy dist
+npx wrangler deploy
 ```
 
-`package.json` pins `pnpm@10.12.1`, which Cloudflare Pages uses via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
+`package.json` pins `pnpm@10.12.1`, which Cloudflare build environments use via Corepack; if the build log reports a version mismatch, set `PNPM_VERSION=10.12.1`.
 
 #### HTTP request tester proxy
 
@@ -160,12 +160,14 @@ The HTTP request tester forwards requests through the site's built-in `/api/http
 
 | Platform | Entry | Notes |
 | --- | --- | --- |
-| Cloudflare Pages | `functions/api/http-proxy.ts` | Exports `onRequest`; Pages detects it automatically, and `public/_routes.json` sends only `/api/*` to Functions |
+| Cloudflare Workers | `src/worker-entry.ts` | Default-exports `fetch`; `run_worker_first` sends `/api/*` to the Worker first, and everything else goes to the `ASSETS` binding |
 | Alibaba Cloud ESA Pages | `src/esa-entry.ts` | `esa.jsonc` points `entry` at it; exports `export default { async fetch(request, env) }` |
+
+> To switch back to Cloudflare Pages later, reuse `src/server/http-proxy.ts` and add a `functions/api/http-proxy.ts` that exports `onRequest`. This repository targets Workers and does not include Pages-only files.
 
 The frontend calls the relative path `/api/http-proxy`, so no extra configuration is needed. On **static-only deployments** (local `pnpm dev`, Nginx serving only `dist/`, GitHub Pages, etc.) there is no function backend, so the tester automatically falls back to direct browser requests; the tool still works, limited by the target's CORS policy. To disable the proxy entirely, set `VITE_HTTP_PROXY_URL=off`.
 
-To require an access token, set the following in Cloudflare Pages → Settings → Environment variables (both Production and Preview) or in the ESA project's function variables:
+To require an access token, set the following in the Cloudflare Worker's Settings → Variables and Secrets (both Production and Preview) or in the ESA project's function variables:
 
 - Set `VITE_HTTP_PROXY_TOKEN` and `HTTP_PROXY_TOKEN` to the same value; the function will then require the token.
 
@@ -223,7 +225,7 @@ npx esa-cli@latest deploy --name z-tools --assets ./dist
 
 In CI, put credentials in the `ESA_ACCESS_KEY_ID` / `ESA_ACCESS_KEY_SECRET` environment variables. Without a custom domain, ESA provides a tokenized temporary preview URL (valid for about 1 hour); production use requires binding a domain that is already onboarded to ESA and has completed ICP filing.
 
-> `public/_redirects` and `public/_headers` only apply to Cloudflare Pages and are ignored by ESA Pages; ESA handles SPA fallback via `notFoundStrategy` in `esa.jsonc`. Both files are uploaded with the build output but do not affect access.
+> `public/_headers` applies to Cloudflare Workers static assets and is ignored by ESA Pages; ESA handles SPA fallback via `notFoundStrategy` in `esa.jsonc`. It is uploaded with the build output but does not affect ESA access.
 
 ### Other static hosts
 
@@ -255,7 +257,7 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 
 Umami analytics is enabled when **both** `VITE_UMAMI_URL` and `VITE_UMAMI_SITE_ID` are non-empty: the tracker script is injected after the page loads. The URL can be `https://cloud.umami.is` (appends `/script.js` automatically) or the full `https://cloud.umami.is/script.js`; Umami tracks SPA route changes automatically, so no extra instrumentation is needed.
 
-When deploying to Cloudflare Pages, Alibaba Cloud ESA Pages, or similar platforms, set the same variables in the platform's environment / build variables; values injected by the platform take precedence. `.env` is only for local use.
+When deploying to Cloudflare Workers, Alibaba Cloud ESA Pages, or similar platforms, set the same variables in the platform's environment / build variables; values injected by the platform take precedence. `.env` is only for local use.
 
 > Only variables prefixed with `VITE_` are exposed to browser code; `BASE_URL` and `GIT_VERSION` are used only during the build.
 
@@ -282,7 +284,7 @@ Crypto libraries are large and used by only some tools; `manualChunks` splits th
 
 ```
 ├── locales/                     # ★ Shared locale files (zh.json / en.json)
-├── public/                      # Static assets (favicon, reward QR codes, _redirects / _headers)
+├── public/                      # Static assets (favicon, reward QR codes, _headers)
 ├── screenshots/                 # README screenshots (docs only, not bundled into dist)
 ├── src/
 │   ├── assets/                  # Images, SVG, and other assets
@@ -311,7 +313,7 @@ Crypto libraries are large and used by only some tools; `manualChunks` splits th
 │   └── themes.ts                # Naive UI light / dark theme overrides
 ├── .env.example                 # Environment variable example (copy to .env)
 ├── .nvmrc                       # Node version (Cloudflare / local)
-├── wrangler.toml                # Cloudflare Pages project configuration
+├── wrangler.toml                # Cloudflare Workers (static assets) configuration
 ├── esa.jsonc                    # Alibaba Cloud ESA Pages project configuration
 ├── unocss.config.ts             # UnoCSS configuration
 └── vite.config.ts               # Vite configuration (base, alias, manualChunks)

@@ -103,7 +103,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 ```bash
 pnpm install      # 安装依赖
 pnpm dev          # 启动开发服务器（默认 http://localhost:5173），代理自动回退为直连
-pnpm dev:pages    # 构建后用 Wrangler 启动 Pages 环境（默认 http://localhost:8788），可测试代理函数
+pnpm dev:worker   # 构建后用 Wrangler 启动 Worker 环境（默认 http://localhost:8787），可测试代理
 pnpm build        # 构建生产版本，产物在 dist/
 pnpm preview      # 本地预览构建结果（端口 5050）
 pnpm typecheck    # 类型检查（分别检查 tsconfig.app.json 与 tsconfig.node.json）
@@ -121,41 +121,41 @@ pnpm build
 BASE_URL=/tools/ pnpm build
 ```
 
-`dist/` 是静态文件，可部署到任意静态托管；路由使用 History 模式，需要把未命中的路径回退到 `index.html`。HTTP 接口测试的代理由平台边缘函数提供，纯静态托管没有函数后端时会自动回退为浏览器直连。仓库已内置 Cloudflare Pages 与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
+`dist/` 是静态文件，可部署到任意静态托管；路由使用 History 模式，需要把未命中的路径回退到 `index.html`。HTTP 接口测试的代理由平台边缘函数提供，纯静态托管没有函数后端时会自动回退为浏览器直连。仓库已内置 Cloudflare Workers（静态资源）与阿里云 ESA Pages 的工程文件，两个平台都会优先读取仓库内的配置。
 
-### Cloudflare Pages
+### Cloudflare Workers（静态资源）
 
 | 文件 | 作用 |
 | --- | --- |
-| `wrangler.toml` | Pages 项目配置：项目名 `z-tools`、输出目录 `dist`（供 wrangler CLI 部署使用，Git 集成部署不需要） |
-| `public/_redirects` | SPA 回退：`/* /index.html 200`（构建时复制到 `dist/`） |
+| `wrangler.toml` | Worker 配置：项目名 `z-tools`、入口 `src/worker-entry.ts`、静态目录 `dist`、`/api/*` 优先进入 Worker、SPA 回退 |
+| `src/worker-entry.ts` | Cloudflare Worker 入口：`/api/http-proxy` 交给共享代理核心，其余请求交给静态资源绑定 |
 | `public/_headers` | 带哈希资源的长缓存与基础安全响应头 |
-| `public/_routes.json` | 只把 `/api/*` 交给 Pages Functions，其余请求走静态资源 |
-| `functions/api/http-proxy.ts` | 「HTTP 接口测试」代理的 Cloudflare Pages Function 入口（核心逻辑在 `src/server/http-proxy.ts`） |
 | `.nvmrc` | 构建使用的 Node 版本（22.16.0） |
 
-**Git 集成部署（无需 Token）**：Cloudflare Dashboard → Workers & Pages → 创建 Pages 项目并连接本仓库，构建配置填：
+> SPA 路由回退由 `wrangler.toml` 的 `not_found_handling = "single-page-application"` 处理，不再使用 Pages 的 `_redirects`。
 
-- Framework preset：`Vue`（或 `None`）
+**Git 集成部署（Workers Builds，无需额外 Token）**：Cloudflare Dashboard → Workers & Pages → 创建 Worker 并连接本仓库，构建配置填：
+
 - Build command：`pnpm build`
-- Build output directory：`dist`
-- Deploy command：**留空**
+- Deploy command：`npx wrangler deploy`
+- Non-production deploy command：`npx wrangler versions upload`
+- Framework preset / 输出目录：无需填写（由 `wrangler.toml` 提供）
 - 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`；如需启用代理访问令牌，再加 `VITE_HTTP_PROXY_TOKEN`（与服务端 `HTTP_PROXY_TOKEN` 一致）
 
-> **Deploy command 留空即可**：Pages 构建成功后会自动发布 `dist/`，不需要 Wrangler，也不需要 API Token。如果控制台强制要求填写，用无副作用的 `echo "Pages deploy handled automatically"`；不要填 `npx wrangler deploy`（会报 `Missing entry-point to Worker script or to assets directory`）或 `npx wrangler pages deploy`（会要求 Token，权限不足时报 `Authentication error [code: 10000]`）。
+> **Deploy command 选 `npx wrangler deploy` 即可**：仓库已经配置好 Worker 入口 `src/worker-entry.ts` 和静态资源目录 `dist`，`wrangler deploy` 会同时发布 Worker 与静态资源，不会再出现 `Missing entry-point to Worker script or to assets directory`。如果控制台只提供下拉选项，选这一项；非生产分支用 `npx wrangler versions upload` 生成预览而不覆盖生产。
 
 > **版本号回退**：Cloudflare 构建环境是浅克隆，通常拿不到历史标签，侧边栏版本号会回退到 `package.json` 的 `version`（`1.0.0` 显示为 `v1.0.0`）。发布新版本时记得同步修改 `package.json`，或在构建变量中设置 `GIT_VERSION=v1.0.0`。
 
-部署成功后地址是 `https://<你的项目名>.pages.dev`（或你绑定的自定义域名），之后每次推送到 `main` 都会自动构建发布；可在 Pages 项目的 Custom domains 中绑定域名。
+部署成功后地址是 `https://<你的 Worker 名>.<账号子域>.workers.dev`（或你绑定的自定义域名），之后每次推送到 `main` 都会自动构建发布；可在 Worker 的 Settings → Domains & Routes 中绑定域名。
 
-**命令行部署**（可选，需要一个具备 `Account → Cloudflare Pages → Edit` 权限的 Token，Git 集成部署不需要）：
+**命令行部署**（可选，需要先 `npx wrangler login` 或设置 `CLOUDFLARE_API_TOKEN`，Git 集成部署不需要）：
 
 ```bash
 pnpm build
-npx wrangler pages deploy dist
+npx wrangler deploy
 ```
 
-`package.json` 锁定 `pnpm@10.12.1`，Cloudflare Pages 会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
+`package.json` 锁定 `pnpm@10.12.1`，Cloudflare 构建环境会通过 Corepack 使用该版本；如构建日志提示版本不符，可设置 `PNPM_VERSION=10.12.1`。
 
 #### HTTP 接口测试代理
 
@@ -163,12 +163,14 @@ npx wrangler pages deploy dist
 
 | 平台 | 入口 | 说明 |
 | --- | --- | --- |
-| Cloudflare Pages | `functions/api/http-proxy.ts` | 导出 `onRequest`，由 Pages 自动识别；`public/_routes.json` 只把 `/api/*` 交给函数 |
+| Cloudflare Workers | `src/worker-entry.ts` | 默认导出 `fetch`；`/api/*` 由 `run_worker_first` 先进入 Worker，其余交给 `ASSETS` 绑定 |
 | 阿里云 ESA Pages | `src/esa-entry.ts` | `esa.jsonc` 的 `entry` 指向它，导出 `export default { async fetch(request, env) }` |
+
+> 如果以后要改回 Cloudflare Pages 部署，可以复用 `src/server/http-proxy.ts`，新增一个导出 `onRequest` 的 `functions/api/http-proxy.ts` 即可；当前仓库按 Workers 部署，没有包含 Pages 专用文件。
 
 前端默认请求相对路径 `/api/http-proxy`，无需额外配置。**纯静态部署**（本地 `pnpm dev`、Nginx 只托管 `dist/`、GitHub Pages 等）没有函数后端，代理不可用时前端会自动回退为浏览器直连，工具仍可正常使用，只是受目标 CORS 限制。想彻底禁用代理只走直连，可把 `VITE_HTTP_PROXY_URL` 设为 `off`。
 
-需要访问令牌时，在 Cloudflare Pages 项目的 Settings → Environment variables（Production 与 Preview 都加）或 ESA 项目的函数变量中设置：
+需要访问令牌时，在 Cloudflare Worker 的 Settings → Variables and Secrets（Production 与 Preview 都加）或 ESA 项目的函数变量中设置：
 
 - `VITE_HTTP_PROXY_TOKEN` 与 `HTTP_PROXY_TOKEN` 设为同一个值，函数才会接受请求。
 
@@ -226,7 +228,7 @@ npx esa-cli@latest deploy --name z-tools --assets ./dist
 
 CI 中可把凭据放进 `ESA_ACCESS_KEY_ID` / `ESA_ACCESS_KEY_SECRET` 环境变量。未绑定自定义域名时，ESA 提供的是带 Token 的临时预览地址（约 1 小时有效）；正式使用需在 ESA 中绑定已接入并完成备案的域名。
 
-> `public/_redirects`、`public/_headers` 只对 Cloudflare Pages 生效，ESA Pages 不使用；ESA 的 SPA 回退由 `esa.jsonc` 的 `notFoundStrategy` 处理。这两个文件会随构建产物一起上传，但不影响访问。
+> `public/_headers` 对 Cloudflare Workers 的静态资源生效，ESA Pages 不使用；ESA 的 SPA 回退由 `esa.jsonc` 的 `notFoundStrategy` 处理。`_headers` 会随构建产物一起上传，但不影响 ESA 的访问。
 
 ### 其它静态托管
 
@@ -258,7 +260,7 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
-部署到 Cloudflare Pages、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
+部署到 Cloudflare Workers、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
 
 > 只有 `VITE_` 前缀的变量会暴露给浏览器端代码；`BASE_URL`、`GIT_VERSION` 只在构建阶段使用。
 
@@ -285,7 +287,7 @@ Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启
 
 ```
 ├── locales/                     # ★ 公共语言包（zh.json / en.json）
-├── public/                      # 静态资源（favicon、赞赏二维码、_redirects / _headers）
+├── public/                      # 静态资源（favicon、赞赏二维码、_headers）
 ├── screenshots/                 # README 截图（仅文档使用，不打包进 dist）
 ├── src/
 │   ├── assets/                  # 图片、SVG 等资源
@@ -314,7 +316,7 @@ Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启
 │   └── themes.ts                # Naive UI 明 / 暗主题覆盖
 ├── .env.example                 # 环境变量示例（复制为 .env 使用）
 ├── .nvmrc                       # Node 版本（Cloudflare / 本地通用）
-├── wrangler.toml                # Cloudflare Pages 项目配置
+├── wrangler.toml                # Cloudflare Workers（静态资源）配置
 ├── esa.jsonc                    # 阿里云 ESA Pages 项目配置
 ├── unocss.config.ts             # UnoCSS 配置
 └── vite.config.ts               # Vite 配置（base、alias、manualChunks）

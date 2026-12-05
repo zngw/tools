@@ -3,7 +3,7 @@
     "http-request": {
       "title": "HTTP 接口测试",
       "description": "在浏览器中发送 GET、POST、PUT 等 HTTP 请求，查看状态码、响应头、响应体与耗时。默认使用本站内置代理转发，纯静态部署时自动回退为浏览器直连。",
-      "urlPlaceholder": "输入请求地址，例如 https://jsonplaceholder.typicode.com/posts/1",
+      "urlPlaceholder": "输入请求地址，例如 https://zengwu.com.cn/notify",
       "send": "发送",
       "sending": "请求中…",
       "cancel": "取消",

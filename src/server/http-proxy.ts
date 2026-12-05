@@ -1,9 +1,9 @@
 /**
  * HTTP 接口测试的自建代理核心（平台无关，只依赖 Web 标准 API）。
  *
- * 同一份逻辑同时供 Cloudflare Pages Functions 与阿里云 ESA 边缘函数使用：
- *   - Cloudflare: functions/api/http-proxy.ts 调用 handleHttpProxy(request, env)
- *   - ESA:        src/esa-entry.ts 的 default.fetch 调用 handleHttpProxy(request, env)
+ * 同一份逻辑同时供 Cloudflare Workers 与阿里云 ESA 边缘函数使用：
+ *   - Cloudflare Workers: src/worker-entry.ts 调用 handleHttpProxy(request, env)
+ *   - ESA:                src/esa-entry.ts 的 default.fetch 调用 handleHttpProxy(request, env)
  *
  * 前端统一用 POST 调用本函数，并通过请求头传递原始请求：
  *   X-Proxy-Target: 目标 URL
@@ -13,7 +13,7 @@
  * 响应会带 X-ZTools-Proxy: 1，前端据此判断代理是否真正生效；
  * 缺失该头时说明当前部署没有函数后端，前端会自动回退为浏览器直连。
  *
- * 环境变量（Cloudflare Pages 环境变量 / ESA 函数变量）：
+ * 环境变量（Cloudflare Worker 变量 / ESA 函数变量）：
  *   HTTP_PROXY_TOKEN                 可选，设置后要求前端携带相同令牌
  *   HTTP_PROXY_ALLOWED_ORIGINS       可选，逗号分隔的允许来源；缺省仅允许同源
  *   HTTP_PROXY_ALLOWED_HOSTS         可选，逗号分隔的目标域名白名单，支持 *.example.com

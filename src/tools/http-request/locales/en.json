@@ -3,7 +3,7 @@
     "http-request": {
       "title": "HTTP request tester",
       "description": "Send GET, POST, PUT and other HTTP requests from your browser and inspect the status code, response headers, body and timing. Requests use the built-in proxy by default and fall back to direct browser calls on static-only deployments.",
-      "urlPlaceholder": "Enter a request URL, e.g. https://jsonplaceholder.typicode.com/posts/1",
+      "urlPlaceholder": "Enter a request URL, e.g. https://zengwu.com.cn/notify",
       "send": "Send",
       "sending": "Sending…",
       "cancel": "Cancel",
