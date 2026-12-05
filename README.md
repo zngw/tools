@@ -13,7 +13,7 @@
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6.svg)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)
-![tools](https://img.shields.io/badge/tools-18-2080f0.svg)
+![tools](https://img.shields.io/badge/tools-19-2080f0.svg)
 
 </div>
 
@@ -22,7 +22,7 @@
 <details>
 <summary>English summary</summary>
 
-A self-hosted, privacy-first collection of 18 developer utilities (crypto, converters, web).
+A self-hosted, privacy-first collection of 19 developer utilities (crypto, converters, web).
 Everything runs locally in the browser — no data ever leaves your machine.
 Built with Vue 3 + TypeScript + Vite + Naive UI, bilingual UI (中文 / English), light & dark themes.
 Structure and visual style are inspired by [it-tools](https://github.com/CorentinTh/it-tools).
@@ -58,10 +58,11 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 - **明暗双主题**：默认蓝色主色 `#2080f0`，主题、收藏、菜单折叠状态持久化在 localStorage。
 - **命令面板搜索**：顶栏搜索框或 `Ctrl / Cmd + K`，fuse.js 模糊匹配，中文关键词可直接搜。
 - **响应式布局**：窄屏自动折叠侧边栏，工具内容区支持标准宽度与 `wide`（左右分栏 / 三栏）两种。
+- **RSS 与站点地图**：构建时根据工具注册表自动生成 `rss.xml` 和 `sitemap.xml`，侧边栏底部提供入口。
 
 ## 内置工具
 
-共 18 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
+共 19 个工具，分 3 个分类。工具名与页面标题一致，点击可跳到源码目录。
 
 ### 加密（Crypto）
 
@@ -92,6 +93,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 | 工具 | 说明 |
 | --- | --- |
 | [HTTP 接口测试](src/tools/http-request/) | 默认经内置代理转发（纯静态部署自动回退为浏览器直连）：GET / POST / PUT / PATCH / DELETE / HEAD / OPTIONS，查询参数、请求头、JSON / 文本 / 表单请求体与 Bearer / Basic 认证，展示状态码、耗时、大小、响应头与格式化响应体，支持复制为 cURL、复制与下载响应 |
+| [IP 查询](src/tools/ip-query/) | 查询 IPv4 / IPv6 地址的国家、省份、城市、区县与运营商，留空可查询当前访问 IP；展示原始 JSON，支持回车查询与一键复制 IP |
 | [URL 编码/解码](src/tools/url-encoder/) | `encodeURIComponent` / `encodeURI` / `escape` 及对应解码，编码解码两卡并排 |
 | [JWT 解析器](src/tools/jwt-parser/) | 解析 Header 与 Payload，标注标准声明含义、时间类声明转可读日期、是否过期 |
 | [SSL 证书检测](src/tools/ssl-certificate-checker/) | 粘贴或上传 PEM / CRT / CER / DER 证书，离线解析主体、颁发者、有效期、SAN、密钥用途与指纹，并检查域名是否被证书覆盖 |
@@ -256,13 +258,14 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `VITE_HTTP_PROXY_URL` | HTTP 接口测试的代理地址；留空默认使用内置 `/api/http-proxy`，填 `off` / `none` 可禁用代理只走直连，也可填自定义代理或独立 Worker 地址 | `/api/http-proxy` |
 | `VITE_HTTP_PROXY_TOKEN` | 可选的代理访问令牌，需与服务端 `HTTP_PROXY_TOKEN` 一致 | 不发送 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
+| `SITE_URL` | 生成 `rss.xml` / `sitemap.xml` 时使用的站点绝对地址；子路径部署时包含子路径，末尾不要带 `/` | `https://tools.zengwu.com.cn` |
 | `GIT_VERSION` | 覆盖侧边栏底部的编译期版本号 | 最近的 git 标签；无标签时用 `package.json` 的 `version`（如 `v1.0.0`） |
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
 部署到 Cloudflare Workers、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
 
-> 只有 `VITE_` 前缀的变量会暴露给浏览器端代码；`BASE_URL`、`GIT_VERSION` 只在构建阶段使用。
+> 只有 `VITE_` 前缀的变量会暴露给浏览器端代码；`BASE_URL`、`SITE_URL`、`GIT_VERSION` 只在构建阶段使用。
 
 ## 技术栈
 
@@ -287,8 +290,10 @@ Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启
 
 ```
 ├── locales/                     # ★ 公共语言包（zh.json / en.json）
-├── public/                      # 静态资源（favicon、赞赏二维码、_headers）
+├── public/                      # 静态资源（favicon、赞赏二维码、_headers；构建时生成 rss.xml / sitemap.xml）
 ├── screenshots/                 # README 截图（仅文档使用，不打包进 dist）
+├── scripts/
+│   └── generate-feeds.mjs       # 构建前根据工具注册表生成 RSS 与站点地图
 ├── src/
 │   ├── assets/                  # 图片、SVG 等资源
 │   ├── components/              # 通用组件（工具卡片、菜单、语言切换、赞赏按钮、可复制输入框等）

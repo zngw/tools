@@ -23,6 +23,8 @@
   },
   "footer": {
     "copyright": "© 2026 - {year} 过客",
+    "rss": "RSS",
+    "sitemap": "Sitemap",
     "icpNumber": "ICP filing: {number}"
   },
   "localeSelector": {

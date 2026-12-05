@@ -13,7 +13,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6.svg)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)
-![tools](https://img.shields.io/badge/tools-18-2080f0.svg)
+![tools](https://img.shields.io/badge/tools-19-2080f0.svg)
 
 </div>
 
@@ -55,10 +55,11 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 - **Light & dark themes**: blue primary color `#2080f0` by default; theme, favorites, and sidebar collapse state persist in localStorage.
 - **Command palette search**: top-bar search box or `Ctrl / Cmd + K`, fuzzy matching via fuse.js, and Chinese keywords are directly searchable.
 - **Responsive layout**: the sidebar collapses on narrow screens; tool content supports standard width and `wide` (two / three columns).
+- **RSS & sitemap**: `rss.xml` and `sitemap.xml` are generated at build time from the tool registry, with links in the sidebar footer.
 
 ## Built-in tools
 
-18 tools in 3 categories. Tool names match page titles; click a name to open its source directory.
+19 tools in 3 categories. Tool names match page titles; click a name to open its source directory.
 
 ### Crypto
 
@@ -89,6 +90,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 | Tool | Description |
 | --- | --- |
 | [HTTP request tester](src/tools/http-request/) | Forwarded through the built-in proxy by default (falls back to direct browser calls on static-only hosts): GET / POST / PUT / PATCH / DELETE / HEAD / OPTIONS, query params, headers, JSON / text / form bodies and Bearer / Basic auth; shows status, timing, size, response headers and a formatted body, and can copy as cURL, copy or download the response |
+| [IP lookup](src/tools/ip-query/) | Looks up the country, province, city, district, and ISP of an IPv4 / IPv6 address; empty input looks up the IP you are visiting from; shows the raw JSON, supports Enter to search, and copies the IP in one click |
 | [URL encode/decode](src/tools/url-encoder/) | `encodeURIComponent` / `encodeURI` / `escape` and their decoders, with encode and decode cards side by side |
 | [JWT parser](src/tools/jwt-parser/) | Parses the header and payload, annotates standard claims, converts time-related claims to readable dates, and checks expiry |
 | [SSL certificate checker](src/tools/ssl-certificate-checker/) | Paste or upload PEM / CRT / CER / DER certificates; offline parsing of subject, issuer, validity, SAN, key usage, and fingerprints, plus checks whether a domain is covered by the certificate |
@@ -253,13 +255,14 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 | `VITE_HTTP_PROXY_URL` | HTTP request tester proxy URL; empty uses the built-in `/api/http-proxy`, `off` / `none` disables the proxy for direct calls, or set a custom proxy / standalone Worker URL | `/api/http-proxy` |
 | `VITE_HTTP_PROXY_TOKEN` | Optional proxy access token; must match the server-side `HTTP_PROXY_TOKEN` | Not sent |
 | `BASE_URL` | Deployment sub-path (same as `BASE_URL` at build time) | `/` |
+| `SITE_URL` | Absolute site URL used to generate `rss.xml` / `sitemap.xml`; include the sub-path when deploying under one, without a trailing `/` | `https://tools.zengwu.com.cn` |
 | `GIT_VERSION` | Override the compile-time version shown at the bottom of the sidebar | The nearest git tag; when no tag is available, `version` from `package.json` (e.g. `v1.0.0`) |
 
 Umami analytics is enabled when **both** `VITE_UMAMI_URL` and `VITE_UMAMI_SITE_ID` are non-empty: the tracker script is injected after the page loads. The URL can be `https://cloud.umami.is` (appends `/script.js` automatically) or the full `https://cloud.umami.is/script.js`; Umami tracks SPA route changes automatically, so no extra instrumentation is needed.
 
 When deploying to Cloudflare Workers, Alibaba Cloud ESA Pages, or similar platforms, set the same variables in the platform's environment / build variables; values injected by the platform take precedence. `.env` is only for local use.
 
-> Only variables prefixed with `VITE_` are exposed to browser code; `BASE_URL` and `GIT_VERSION` are used only during the build.
+> Only variables prefixed with `VITE_` are exposed to browser code; `BASE_URL`, `SITE_URL`, and `GIT_VERSION` are used only during the build.
 
 ## Tech stack
 
@@ -284,8 +287,10 @@ Crypto libraries are large and used by only some tools; `manualChunks` splits th
 
 ```
 ├── locales/                     # ★ Shared locale files (zh.json / en.json)
-├── public/                      # Static assets (favicon, reward QR codes, _headers)
+├── public/                      # Static assets (favicon, reward QR codes, _headers; rss.xml / sitemap.xml generated at build time)
 ├── screenshots/                 # README screenshots (docs only, not bundled into dist)
+├── scripts/
+│   └── generate-feeds.mjs       # Generates RSS and sitemap from the tool registry before each build
 ├── src/
 │   ├── assets/                  # Images, SVG, and other assets
 │   ├── components/              # Shared components (tool card, menu, locale switcher, reward button, copyable input, etc.)

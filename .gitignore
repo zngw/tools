@@ -28,3 +28,7 @@ coverage
 .dev.vars
 .dev.vars.*
 .wrangler
+
+# 构建前生成的 RSS 与站点地图
+public/rss.xml
+public/sitemap.xml

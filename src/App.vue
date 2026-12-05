@@ -1,12 +1,26 @@
 <script setup lang="ts">
 import { RouterView, useRoute } from 'vue-router';
+import { useHead } from '@vueuse/head';
 import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme } from 'naive-ui';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
 import { layouts } from './layouts';
 import { isSupportedLocale } from './plugins/i18n.plugin';
 import { useStyleStore } from './stores/style.store';
+import { withBase } from './config';
 
 const route = useRoute();
+
+// 让浏览器和阅读器能自动发现 RSS。
+useHead({
+  link: [
+    {
+      rel: 'alternate',
+      type: 'application/rss+xml',
+      title: 'Z-TOOLS RSS',
+      href: withBase('rss.xml'),
+    },
+  ],
+});
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
 const styleStore = useStyleStore();
 

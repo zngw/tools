@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "ip-query": {
+      "title": "IP Lookup",
+      "description": "Look up the country, province, city, district, and ISP of an IPv4 / IPv6 address. Leave the field empty to look up the IP you are visiting from.",
+      "queryCardTitle": "Look up IP location",
+      "inputLabel": "IP address (optional)",
+      "inputPlaceholder": "e.g. 8.8.8.8, empty for your own IP",
+      "query": "Look up",
+      "querying": "Looking up…",
+      "myIp": "My IP",
+      "reset": "Clear",
+      "hint": "Supports IPv4 and IPv6. Leave empty to look up the IP you are visiting from; press Enter to search.",
+      "endpointLabel": "Endpoint",
+      "resultCardTitle": "Result",
+      "rawCardTitle": "Raw response",
+      "empty": "Enter an IP address and click Look up, or leave it empty to look up your own IP.",
+      "copyIp": "Copy IP",
+      "copiedIp": "Copied",
+      "success": "Success",
+      "errorTitle": "Lookup failed",
+      "fields": {
+        "query": "IP address",
+        "country": "Country / region",
+        "province": "Province",
+        "city": "City",
+        "district": "District",
+        "isp": "ISP",
+        "status": "Status"
+      },
+      "errors": {
+        "network": "Request failed: could not reach the IP lookup service. Check your network and try again.",
+        "http": "Request failed: the service returned HTTP {status}.",
+        "invalid": "Request failed: the service returned data that could not be parsed.",
+        "api": "Lookup failed: {message}",
+        "unknown": "Unknown error"
+      }
+    }
+  }
+}

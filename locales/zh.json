@@ -23,6 +23,8 @@
   },
   "footer": {
     "copyright": "© 2026 - {year} 过客",
+    "rss": "RSS",
+    "sitemap": "站点地图",
     "icpNumber": "备案号：{number}"
   },
   "localeSelector": {

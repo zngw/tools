@@ -18,8 +18,10 @@
   ],
   "scripts": {
     "dev": "vite",
+    "predev": "pnpm generate:feeds",
     "dev:worker": "pnpm build && pnpm dlx wrangler@latest dev",
-    "build": "vite build",
+    "build": "pnpm generate:feeds && vite build",
+    "generate:feeds": "node scripts/generate-feeds.mjs",
     "preview": "vite preview --port 5050",
     "typecheck": "vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.node.json"
   },

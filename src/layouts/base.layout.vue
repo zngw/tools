@@ -12,7 +12,7 @@ import LocaleSelector from '../components/LocaleSelector.vue';
 import RewardButton from '../components/RewardButton.vue';
 import CommandPalette from '@/modules/command-palette/command-palette.vue';
 import { useStyleStore } from '@/stores/style.store';
-import { config } from '@/config';
+import { config, withBase } from '@/config';
 import type { ToolCategory } from '@/tools/tools.types';
 import { useToolStore } from '@/tools/tools.store';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
@@ -66,6 +66,15 @@ const tools = computed<ToolCategory[]>(() => [
           <div>
             {{ $t('footer.copyright', { year: new Date().getFullYear() }) }}
           </div>
+          <div class="footer-links">
+            <a :href="withBase('rss.xml')" target="_blank" rel="noopener noreferrer">
+              {{ $t('footer.rss') }}
+            </a>
+            <span class="footer-divider" aria-hidden="true">·</span>
+            <a :href="withBase('sitemap.xml')" target="_blank" rel="noopener noreferrer">
+              {{ $t('footer.sitemap') }}
+            </a>
+          </div>
           <div v-if="config.app.icpNumber" class="icp">
             <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
               {{ $t('footer.icpNumber', { number: config.app.icpNumber }) }}
@@ -106,11 +115,41 @@ const tools = computed<ToolCategory[]>(() => [
 </template>
 
 <style lang="less" scoped>
+// 版本号、版权、RSS、站点地图、备案信息固定在侧边栏底部，
+// 与顶部 Z-TOOLS 标题一样不随工具菜单滚动。
 .footer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 100%;
+  box-sizing: border-box;
   text-align: center;
   color: #838587;
-  margin-top: 20px;
-  padding: 20px 0;
+  padding: 12px 8px;
+  background-color: var(--n-color);
+  border-top: 1px solid v-bind('themeVars.dividerColor');
+}
+
+.footer-links {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer-divider {
+  opacity: 0.5;
 }
 
 .icp {
@@ -128,7 +167,8 @@ const tools = computed<ToolCategory[]>(() => [
 
 .sider-content {
   padding-top: 160px;
-  padding-bottom: 200px;
+  // 底部固定信息栏的高度，保证菜单最后一项可以滚动到其上方
+  padding-bottom: 140px;
 }
 
 .hero-wrapper {

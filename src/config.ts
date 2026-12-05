@@ -54,3 +54,12 @@ export const config = {
     github: 'https://github.com/zngw/tools',
   },
 } as const;
+
+/**
+ * 把 public 下的静态文件路径拼到部署 base 上，兼容根路径与子路径部署。
+ * 例如 withBase('rss.xml') -> /rss.xml 或 /tools/rss.xml。
+ */
+export function withBase(path: string): string {
+  const base = config.app.baseUrl.endsWith('/') ? config.app.baseUrl : `${config.app.baseUrl}/`;
+  return `${base}${path.replace(/^\/+/, '')}`;
+}
