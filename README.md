@@ -142,13 +142,15 @@ BASE_URL=/tools/ pnpm build
 - Deploy command：`npx wrangler deploy`
 - Non-production deploy command：`npx wrangler versions upload`
 - Framework preset / 输出目录：无需填写（由 `wrangler.toml` 提供）
-- 环境变量：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`；如需启用代理访问令牌，再加 `VITE_HTTP_PROXY_TOKEN`（与服务端 `HTTP_PROXY_TOKEN` 一致）
+- 环境变量（Build variables and secrets）：需要「赞赏」按钮时加 `VITE_SHOW_REWARD_BUTTON=true`；子路径部署时加 `BASE_URL=/子路径/`；RSS / 站点地图里的站点地址用 `SITE_URL=https://你的域名` 指定；如需启用代理访问令牌，再加 `VITE_HTTP_PROXY_TOKEN`（与服务端 `HTTP_PROXY_TOKEN` 一致）
 
 > **Deploy command 选 `npx wrangler deploy` 即可**：仓库已经配置好 Worker 入口 `src/worker-entry.ts` 和静态资源目录 `dist`，`wrangler deploy` 会同时发布 Worker 与静态资源，不会再出现 `Missing entry-point to Worker script or to assets directory`。如果控制台只提供下拉选项，选这一项；非生产分支用 `npx wrangler versions upload` 生成预览而不覆盖生产。
 
 > **版本号回退**：Cloudflare 构建环境是浅克隆，通常拿不到历史标签，侧边栏版本号会回退到 `package.json` 的 `version`（`1.0.0` 显示为 `v1.0.0`）。发布新版本时记得同步修改 `package.json`，或在构建变量中设置 `GIT_VERSION=v1.0.0`。
 
 部署成功后地址是 `https://<你的 Worker 名>.<账号子域>.workers.dev`（或你绑定的自定义域名），之后每次推送到 `main` 都会自动构建发布；可在 Worker 的 Settings → Domains & Routes 中绑定域名。
+
+> **`rss.xml` / `sitemap.xml` 的站点地址在构建时写入**：这两个文件由 `pnpm build` 生成，只认构建阶段能读到的 `SITE_URL`。Cloudflare 的运行时变量（Settings → Variables and Secrets）不参与构建，必须写进 **Settings → Build → Build variables and secrets**；并且改完变量后要**重新触发一次构建**（推送提交，或在部署记录里点 Retry build），只改环境变量不会改变线上已有的旧文件。构建日志会打印实际使用的地址与来源，未设置时还会给出提示。
 
 **命令行部署**（可选，需要先 `npx wrangler login` 或设置 `CLOUDFLARE_API_TOKEN`，Git 集成部署不需要）：
 
@@ -258,12 +260,12 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `VITE_HTTP_PROXY_URL` | HTTP 接口测试的代理地址；留空默认使用内置 `/api/http-proxy`，填 `off` / `none` 可禁用代理只走直连，也可填自定义代理或独立 Worker 地址 | `/api/http-proxy` |
 | `VITE_HTTP_PROXY_TOKEN` | 可选的代理访问令牌，需与服务端 `HTTP_PROXY_TOKEN` 一致 | 不发送 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
-| `SITE_URL` | 生成 `rss.xml` / `sitemap.xml` 时使用的站点绝对地址；子路径部署时包含子路径，末尾不要带 `/` | `https://tools.zengwu.com.cn` |
+| `SITE_URL` | 生成 `rss.xml` / `sitemap.xml` 时使用的站点绝对地址；子路径部署时包含子路径，末尾不要带 `/`。构建时写入文件，修改后需重新构建（平台上是重新部署） | `https://tools.zengwu.com.cn` |
 | `GIT_VERSION` | 覆盖侧边栏底部的编译期版本号 | 最近的 git 标签；无标签时用 `package.json` 的 `version`（如 `v1.0.0`） |
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
 
-部署到 Cloudflare Workers、阿里云 ESA Pages 等平台时，在平台的「环境变量 / 构建变量」中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地。
+部署到 Cloudflare Workers、阿里云 ESA Pages 等平台时，在平台的**构建变量**中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地（不提交，平台构建读不到）。注意 Cloudflare Workers 有两套变量：`Settings → Build → Build variables and secrets` 参与构建，`Settings → Variables and Secrets` 是运行时变量、不参与构建，`SITE_URL` 与 `GIT_VERSION` 必须放在前者。
 
 > 只有 `VITE_` 前缀的变量会暴露给浏览器端代码；`BASE_URL`、`SITE_URL`、`GIT_VERSION` 只在构建阶段使用。
 

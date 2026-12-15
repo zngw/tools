@@ -80,16 +80,43 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
-const fileEnv = {
-  ...readEnvFile(join(rootDir, '.env')),
-  ...readEnvFile(join(rootDir, '.env.local')),
-  ...readEnvFile(join(rootDir, '.env.production')),
-  ...readEnvFile(join(rootDir, '.env.production.local')),
-};
+// 与 vite.config.ts 的读取顺序一致：后加载的 .env 文件覆盖前面的，平台注入的进程变量优先级最高。
+const ENV_FILES = ['.env', '.env.local', '.env.production', '.env.production.local'];
+const DEFAULT_SITE_URL = 'https://tools.zengwu.com.cn';
+
+const fileEnv = {};
+let siteUrlSource = '';
+for (const name of ENV_FILES) {
+  const parsed = readEnvFile(join(rootDir, name));
+  Object.assign(fileEnv, parsed);
+  if (parsed.SITE_URL || parsed.VITE_SITE_URL) {
+    siteUrlSource = name;
+  }
+}
+
 const env = { ...fileEnv, ...process.env };
-const siteUrl = (env.SITE_URL || env.VITE_SITE_URL || 'https://tools.zengwu.com.cn')
+if (process.env.SITE_URL || process.env.VITE_SITE_URL) {
+  siteUrlSource = '进程环境变量（平台构建变量 / 命令行）';
+}
+
+const siteUrl = (env.SITE_URL || env.VITE_SITE_URL || DEFAULT_SITE_URL)
   .trim()
   .replace(/\/+$/, '');
+
+// rss.xml / sitemap.xml 是构建产物，只在 pnpm build 时生成。
+// 平台上的运行时变量不参与构建，改完构建变量也必须重新部署才会重新生成文件，
+// 因此这里把「用了默认值」明确提示出来，避免线上一直是旧地址却看不出来。
+if (!env.SITE_URL && !env.VITE_SITE_URL) {
+  siteUrlSource = '默认值';
+  console.warn(
+    [
+      `[generate-feeds] 未检测到 SITE_URL，rss.xml / sitemap.xml 将使用默认站点地址 ${DEFAULT_SITE_URL}。`,
+      '  本地：在 .env 中设置 SITE_URL=https://你的域名（子路径部署要带上子路径，末尾不要带 /）。',
+      '  平台：必须放在「构建变量」中（Cloudflare Workers Builds 为 Settings → Build → Build variables and secrets，',
+      '  不是运行时的 Variables and Secrets），并且改完变量后要重新触发一次构建，否则线上仍是旧文件。',
+    ].join('\n'),
+  );
+}
 
 if (!/^https?:\/\//i.test(siteUrl)) {
   throw new Error(`SITE_URL must start with http:// or https://, got: ${siteUrl}`);
@@ -204,4 +231,7 @@ mkdirSync(publicDir, { recursive: true });
 writeFileSync(join(publicDir, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(publicDir, 'rss.xml'), rss, 'utf8');
 
-console.log(`Generated sitemap.xml (${sitemapEntries.length} URLs) and rss.xml (${tools.length} items) for ${siteUrl}`);
+console.log(
+  `Generated sitemap.xml (${sitemapEntries.length} URLs) and rss.xml (${tools.length} items) for ${siteUrl}`
+  + ` (SITE_URL 来源：${siteUrlSource})`,
+);
