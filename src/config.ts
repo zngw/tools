@@ -16,6 +16,15 @@ function normalizeUmamiUrl(value: string | undefined): string {
     : `${withProtocol.replace(/\/+$/, '')}/script.js`;
 }
 
+// AdSense 的 client 参数形如 ca-pub-xxxxxxxx；只填 pub-xxxxxxxx 时自动补上 ca- 前缀。
+function normalizeAdsenseClient(value: string | undefined): string {
+  const trimmed = (value ?? '').trim();
+  if (!trimmed) {
+    return '';
+  }
+  return /^pub-/i.test(trimmed) ? `ca-${trimmed}` : trimmed;
+}
+
 // 自建 HTTP 代理地址：默认使用内置函数 /api/http-proxy。
 // - 留空：使用内置代理（Cloudflare / ESA 部署时生效，纯静态部署会自动回退为直连）
 // - off / none / false / disabled / 0：完全禁用代理，只走浏览器直连
@@ -43,6 +52,8 @@ export const config = {
     icpNumber: (import.meta.env.VITE_ICP_NUMBER ?? '').trim(),
     umamiUrl: normalizeUmamiUrl(import.meta.env.VITE_UMAMI_URL),
     umamiSiteId: (import.meta.env.VITE_UMAMI_SITE_ID ?? '').trim(),
+    // AdSense 客户端 ID；留空则不加载 AdSense 脚本
+    adsenseClient: normalizeAdsenseClient(import.meta.env.VITE_ADSENSE_CLIENT),
   },
   httpProxy: {
     url: httpProxyUrl,

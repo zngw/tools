@@ -11,6 +11,8 @@ interface ImportMetaEnv {
   readonly VITE_UMAMI_URL?: string;
   /** Umami 站点 ID；与地址同时非空时启用统计 */
   readonly VITE_UMAMI_SITE_ID?: string;
+  /** AdSense 客户端 ID（ca-pub-xxxxxxxx），非空时加载 AdSense 脚本 */
+  readonly VITE_ADSENSE_CLIENT?: string;
   /**
    * 自建 HTTP 代理地址；留空默认使用内置函数 /api/http-proxy（Cloudflare / ESA 部署）。
    * 填 off / none / false / disabled / 0 可完全禁用代理，只走浏览器直连。

@@ -48,7 +48,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 
 ## Features
 
-- **Pure frontend**: no backend, database, or tracking. The build output is plain static files that run on any static host.
+- **Pure frontend**: no backend or database. The build output is plain static files that run on any static host.
 - **Register and ship**: a new tool only needs to be registered in `src/tools/index.ts`; routes, sidebar menu entries, home page cards, and command-palette search entries are all generated automatically.
 - **Each tool ships its own locale files**: `src/tools/<tool>/locales/zh.json` and `en.json` are discovered and deep-merged by the plugin — adding a tool never requires touching the shared locale files.
 - **Bilingual**: follows the browser language by default, and remembers a manual choice.
@@ -56,6 +56,7 @@ The architecture and page style are inspired by [it-tools](https://github.com/Co
 - **Command palette search**: top-bar search box or `Ctrl / Cmd + K`, fuzzy matching via fuse.js, and Chinese keywords are directly searchable.
 - **Responsive layout**: the sidebar collapses on narrow screens; tool content supports standard width and `wide` (two / three columns).
 - **RSS & sitemap**: `rss.xml` and `sitemap.xml` are generated at build time from the tool registry, with links in the sidebar footer.
+- **Optional analytics & ads**: Umami analytics and Google AdSense are opt-in via environment variables; no third-party scripts load unless configured.
 
 ## Built-in tools
 
@@ -254,6 +255,7 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 | `VITE_ICP_NUMBER` | ICP filing number; when non-empty, shown below the copyright in the sidebar footer and linked to the MIIT filing system | Hidden |
 | `VITE_UMAMI_URL` | Umami URL, either the site root or the full script URL; analytics is enabled when both this and the site ID are non-empty | Disabled |
 | `VITE_UMAMI_SITE_ID` | Umami site ID; analytics is enabled when both this and the URL are non-empty | Disabled |
+| `VITE_ADSENSE_CLIENT` | Google AdSense client ID (`ca-pub-xxxxxxxx`; a bare `pub-xxxxxxxx` is prefixed with `ca-` automatically); loads `adsbygoogle.js` when non-empty and nothing when empty | Disabled |
 | `VITE_HTTP_PROXY_URL` | HTTP request tester proxy URL; empty uses the built-in `/api/http-proxy`, `off` / `none` disables the proxy for direct calls, or set a custom proxy / standalone Worker URL | `/api/http-proxy` |
 | `VITE_HTTP_PROXY_TOKEN` | Optional proxy access token; must match the server-side `HTTP_PROXY_TOKEN` | Not sent |
 | `BASE_URL` | Deployment sub-path (same as `BASE_URL` at build time) | `/` |
@@ -261,6 +263,8 @@ Copy `.env.example` to `.env` (`.env` is gitignored and never committed) and adj
 | `GIT_VERSION` | Override the compile-time version shown at the bottom of the sidebar | The nearest git tag; when no tag is available, `version` from `package.json` (e.g. `v1.0.0`) |
 
 Umami analytics is enabled when **both** `VITE_UMAMI_URL` and `VITE_UMAMI_SITE_ID` are non-empty: the tracker script is injected after the page loads. The URL can be `https://cloud.umami.is` (appends `/script.js` automatically) or the full `https://cloud.umami.is/script.js`; Umami tracks SPA route changes automatically, so no extra instrumentation is needed.
+
+Google AdSense is enabled when `VITE_ADSENSE_CLIENT` is non-empty: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<client ID>` is injected after the page loads, and nothing from AdSense is requested when it is empty. Auto ads and ad units are configured in the AdSense account, so no code changes are needed.
 
 When deploying to Cloudflare Workers, Alibaba Cloud ESA Pages, or similar platforms, set the same variables in the platform's **build variables**; values injected by the platform take precedence. `.env` is only for local use (it is not committed, so platform builds cannot see it). Note that Cloudflare Workers has two separate places: `Settings → Build → Build variables and secrets` is available during the build, while `Settings → Variables and Secrets` holds runtime variables and is not; `SITE_URL` and `GIT_VERSION` must go in the former.
 

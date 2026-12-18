@@ -51,7 +51,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 
 ## 特性
 
-- **纯前端**：无后端、无数据库、无埋点，构建产物是纯静态文件，任何静态托管都能跑。
+- **纯前端**：无后端、无数据库，构建产物是纯静态文件，任何静态托管都能跑。
 - **注册即上线**：新工具只需在 `src/tools/index.ts` 注册，路由、侧边栏菜单、首页卡片、命令面板搜索项全部自动生成。
 - **每个工具自带语言包**：`src/tools/<工具>/locales/zh.json`、`en.json` 由插件自动发现并深合并，加工具不用改公共语言文件。
 - **中英双语**：优先跟随浏览器语言，用户手动切换后记住选择。
@@ -59,6 +59,7 @@ Structure and visual style are inspired by [it-tools](https://github.com/Corenti
 - **命令面板搜索**：顶栏搜索框或 `Ctrl / Cmd + K`，fuse.js 模糊匹配，中文关键词可直接搜。
 - **响应式布局**：窄屏自动折叠侧边栏，工具内容区支持标准宽度与 `wide`（左右分栏 / 三栏）两种。
 - **RSS 与站点地图**：构建时根据工具注册表自动生成 `rss.xml` 和 `sitemap.xml`，侧边栏底部提供入口。
+- **可选的统计与广告**：Umami 统计与 Google AdSense 都由环境变量控制，未配置时不加载任何第三方脚本。
 
 ## 内置工具
 
@@ -257,6 +258,7 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `VITE_ICP_NUMBER` | ICP 备案号，非空时显示在侧边栏底部版权信息下方，并链接到工信部备案系统 | 不显示 |
 | `VITE_UMAMI_URL` | Umami 地址，可填站点根地址或完整脚本地址；与站点 ID 同时非空时启用统计 | 不启用 |
 | `VITE_UMAMI_SITE_ID` | Umami 站点 ID；与地址同时非空时启用统计 | 不启用 |
+| `VITE_ADSENSE_CLIENT` | Google AdSense 客户端 ID（`ca-pub-xxxxxxxx`，只填 `pub-xxxxxxxx` 会自动补 `ca-`）；非空时加载 `adsbygoogle.js`，留空不加载 | 不启用 |
 | `VITE_HTTP_PROXY_URL` | HTTP 接口测试的代理地址；留空默认使用内置 `/api/http-proxy`，填 `off` / `none` 可禁用代理只走直连，也可填自定义代理或独立 Worker 地址 | `/api/http-proxy` |
 | `VITE_HTTP_PROXY_TOKEN` | 可选的代理访问令牌，需与服务端 `HTTP_PROXY_TOKEN` 一致 | 不发送 |
 | `BASE_URL` | 部署子路径（等同构建时的 `BASE_URL`） | `/` |
@@ -264,6 +266,8 @@ Netlify 放一个 `_redirects`：`/* /index.html 200`；Vercel 用 `vercel.json`
 | `GIT_VERSION` | 覆盖侧边栏底部的编译期版本号 | 最近的 git 标签；无标签时用 `package.json` 的 `version`（如 `v1.0.0`） |
 
 Umami 统计在 `VITE_UMAMI_URL` 与 `VITE_UMAMI_SITE_ID` **同时非空**时启用：页面加载后注入跟踪脚本。地址可以填 `https://cloud.umami.is`（自动补 `/script.js`）或完整的 `https://cloud.umami.is/script.js`；Umami 会自动跟踪 SPA 路由切换，无需额外埋点。
+
+Google AdSense 在 `VITE_ADSENSE_CLIENT` 非空时启用：页面加载后注入 `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<客户端 ID>`；未配置时不会请求任何 AdSense 资源。自动广告与版位在 AdSense 账号内配置，代码无需改动。
 
 部署到 Cloudflare Workers、阿里云 ESA Pages 等平台时，在平台的**构建变量**中设置同名变量即可，构建时会优先使用平台注入的值；`.env` 只用于本地（不提交，平台构建读不到）。注意 Cloudflare Workers 有两套变量：`Settings → Build → Build variables and secrets` 参与构建，`Settings → Variables and Secrets` 是运行时变量、不参与构建，`SITE_URL` 与 `GIT_VERSION` 必须放在前者。
 
